@@ -7,7 +7,7 @@ import {
   User as UserIcon, LogIn, Sparkles, ChevronDown, 
   FileText, Image as ImageIcon, FileOutput, Layers, 
   Minimize2, FileCheck, Crop, RefreshCw, Menu, X, ArrowRight,
-  Scissors, Lock, Unlock, RotateCw, Wand2, ShieldCheck
+  Scissors, Lock, Unlock, RotateCw, Wand2, ShieldCheck, BookOpen
 } from 'lucide-react';
 import { User } from '@supabase/supabase-js';
 
@@ -49,22 +49,20 @@ export default function Navbar() {
 
   const pdfTools = [
     { name: 'PDF to Image', desc: 'Convert PDF to JPG/PNG images', href: '/tools/pdf-to-image', icon: FileOutput },
-    { name: 'Image to PDF', desc: 'Convert photos to PDF doc', href: '/#tools', icon: FileCheck },
-    { name: 'Merge PDF', desc: 'Combine multiple PDFs into one', href: '/#tools', icon: Layers },
-    { name: 'Split PDF', desc: 'Extract specific pages from PDF', href: '/#tools', icon: Scissors },
-    { name: 'Compress PDF', desc: 'Reduce PDF file size easily', href: '/#tools', icon: Minimize2 },
-    { name: 'Protect PDF', desc: 'Add password encryption', href: '/#tools', icon: Lock },
-    { name: 'Unlock PDF', desc: 'Remove PDF password security', href: '/#tools', icon: Unlock },
-    { name: 'Rotate PDF', desc: 'Change PDF page orientation', href: '/#tools', icon: RotateCw },
+    { name: 'Image to PDF', desc: 'Convert photos to PDF doc', href: '/tools/image-to-pdf', icon: FileCheck },
+    { name: 'Merge PDF', desc: 'Combine multiple PDFs into one', href: '/tools/pdf-merger', icon: Layers },
+    { name: 'Split PDF', desc: 'Extract specific pages from PDF', href: '/tools/pdf-splitter', icon: Scissors },
+    { name: 'Compress PDF', desc: 'Reduce PDF file size easily', href: '/tools/pdf-compressor', icon: Minimize2 },
+    { name: 'Protect PDF', desc: 'Add password encryption', href: '/tools/protect-pdf', icon: Lock },
+    { name: 'PDF Editor', desc: 'Edit PDF content & text', href: '/tools/pdf-editor', icon: Unlock },
+    { name: 'Organize PDF', desc: 'Reorder or delete PDF pages', href: '/tools/pdf-organizer', icon: RotateCw },
   ];
 
   const imageTools = [
-    { name: 'Image Converter', desc: 'Convert between PNG, JPG, WEBP', href: '/#tools', icon: RefreshCw },
-    { name: 'Compress Image', desc: 'Reduce image file size fast', href: '/#tools', icon: Minimize2 },
-    { name: 'Resize Image', desc: 'Change dimensions accurately', href: '/#tools', icon: Crop },
-    { name: 'Crop Image', desc: 'Crop custom areas easily', href: '/#tools', icon: Crop },
-    { name: 'Background Remover', desc: 'Remove photo background AI', href: '/#tools', icon: Wand2 },
-    { name: 'Watermark Image', desc: 'Add logo or text overlay', href: '/#tools', icon: ShieldCheck },
+    { name: 'Image Converter', desc: 'Convert between PNG, JPG, WEBP', href: '/tools/image-converter', icon: RefreshCw },
+    { name: 'Compress Image', desc: 'Reduce image file size fast', href: '/tools/image-compressor', icon: Minimize2 },
+    { name: 'Resize Image', desc: 'Change dimensions accurately', href: '/tools/image-resizer', icon: Crop },
+    { name: 'EXIF Cleaner', desc: 'Remove image metadata safely', href: '/tools/exif-cleaner', icon: ShieldCheck },
   ];
 
   return (
@@ -162,7 +160,7 @@ export default function Navbar() {
                     <span className="text-sm font-bold text-white tracking-wide">Image Processing & Optimization</span>
                   </div>
                   <span className="text-[10px] uppercase tracking-wider font-semibold text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/20">
-                    6 Online Tools
+                    4 Online Tools
                   </span>
                 </div>
 
@@ -193,7 +191,7 @@ export default function Navbar() {
           </div>
 
           {/* PAGE LINKS */}
-          <Link href="/#pricing" className="px-3.5 py-2 text-sm font-semibold rounded-xl hover:bg-white/10 hover:text-white transition-all">
+          <Link href="/pricing" className="px-3.5 py-2 text-sm font-semibold rounded-xl hover:bg-white/10 hover:text-white transition-all">
             Pricing
           </Link>
           <Link href="/about" className="px-3.5 py-2 text-sm font-semibold rounded-xl hover:bg-white/10 hover:text-white transition-all">
@@ -201,6 +199,9 @@ export default function Navbar() {
           </Link>
           <Link href="/contact" className="px-3.5 py-2 text-sm font-semibold rounded-xl hover:bg-white/10 hover:text-white transition-all">
             Contact Us
+          </Link>
+          <Link href="/blog" className="px-3.5 py-2 text-sm font-semibold text-amber-400 rounded-xl hover:bg-amber-500/10 transition-all border border-amber-500/20">
+            Blog
           </Link>
 
         </nav>
@@ -275,7 +276,7 @@ export default function Navbar() {
           </div>
 
           <div className="pt-2 border-t border-white/5 flex flex-col gap-2 text-xs font-semibold">
-            <Link href="/#pricing" onClick={() => setMobileMenuOpen(false)} className="p-2 text-gray-300 hover:text-white">
+            <Link href="/pricing" onClick={() => setMobileMenuOpen(false)} className="p-2 text-gray-300 hover:text-white">
               Pricing Plans
             </Link>
             <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="p-2 text-gray-300 hover:text-white">
@@ -283,6 +284,9 @@ export default function Navbar() {
             </Link>
             <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="p-2 text-gray-300 hover:text-white">
               Contact Us
+            </Link>
+            <Link href="/blog" onClick={() => setMobileMenuOpen(false)} className="p-2 text-amber-400 hover:text-white font-bold">
+              Blog
             </Link>
           </div>
 

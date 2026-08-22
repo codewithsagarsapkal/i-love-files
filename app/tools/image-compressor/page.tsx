@@ -4,7 +4,8 @@ import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import { 
   Upload, Download, RefreshCw, Trash2, Archive, 
-  ArrowLeft, Sparkles, Image as ImageIcon, Zap 
+  ArrowLeft, Sparkles, Image as ImageIcon, Zap,
+  ShieldCheck, HelpCircle, CheckCircle2, ChevronDown, Lock, Gauge, Layers
 } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import UpgradeModal from '@/components/UpgradeModal';
@@ -24,8 +25,9 @@ export default function ImageCompressorPage() {
   const [images, setImages] = useState<CompressedImage[]>([]);
   const [qualityPreset, setQualityPreset] = useState<'high' | 'balanced' | 'max'>('balanced');
   const [isCompressingAll, setIsCompressingAll] = useState(false);
-  const [isCheckingLimit, setIsCheckingLimit] = useState(false); // Naya state
+  const [isCheckingLimit, setIsCheckingLimit] = useState(false);
   const [isZipping, setIsZipping] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [limitMessage, setLimitMessage] = useState('');
@@ -142,18 +144,16 @@ export default function ImageCompressorPage() {
   const processCompression = async (preset = qualityPreset, skipLimitCheck = false) => {
     if (images.length === 0 || isCompressingAll) return;
 
-    // 1. Limit Check Step (Spin start)
     setIsCheckingLimit(true);
     if (!skipLimitCheck) {
       const canProceed = await checkAndConsumeLimit(images.length);
       if (!canProceed) {
-        setIsCheckingLimit(false); // Stop spin if failed
+        setIsCheckingLimit(false);
         return;
       }
     }
-    setIsCheckingLimit(false); // Finished checking
+    setIsCheckingLimit(false);
 
-    // 2. Compression Step (Spin continue)
     setIsCompressingAll(true);
     const qualityVal = qualityMap[preset];
 
@@ -240,17 +240,48 @@ export default function ImageCompressorPage() {
     setImages([]);
   };
 
+  const toggleFaq = (index: number) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
+
   const totalOriginal = images.reduce((acc, img) => acc + img.originalSize, 0);
   const totalCompressed = images.reduce((acc, img) => acc + (img.compressedSize || img.originalSize), 0);
   const totalSavedPercent = totalOriginal > 0 && totalCompressed < totalOriginal 
     ? Math.round(((totalOriginal - totalCompressed) / totalOriginal) * 100) 
     : 0;
 
+  const faqs = [
+    {
+      question: "How can I reduce image size using I Love Files free image compressor online?",
+      answer: "Simply drag and drop your images into I Love Files or click the upload box. Select your preferred compression level (High Quality, Balanced, or Max Compression) and click 'Compress Images'. You can compress images down to 10kb, 20kb, 50kb, 100kb, 200kb, or 1mb depending on your original file."
+    },
+    {
+      question: "Can I compress images to specific sizes like 20kb, 50kb, or 100kb for government forms?",
+      answer: "Yes! Online job applications, government portals, and university admission forms often require photo sizes under 20kb, 50kb, or 100kb. By choosing 'Max Compression' or 'Balanced' on I Love Files, your images are reduced to meet these exact limit requirements."
+    },
+    {
+      question: "Is I Love Files Image Compressor safe and private?",
+      answer: "100% safe and confidential. I Love Files operates completely inside your web browser using modern web tech. Your images are never uploaded to remote servers or cloud storage, guaranteeing maximum security for personal documents, ID cards, and photos."
+    },
+    {
+      question: "Why should I use I Love Files Image Compressor over other online compressors?",
+      answer: "Unlike traditional online compressors that require uploading files to external servers, I Love Files processes all photos locally on your device. This delivers zero upload waiting times, works offline once loaded, preserves original quality, and protects your privacy completely without watermarks."
+    },
+    {
+      question: "Which image formats are supported on I Love Files?",
+      answer: "I Love Files image compressor supports all major image formats including JPG, JPEG, PNG, and WebP. You can easily compress photos taken from mobile phones, cameras, or digital graphics."
+    },
+    {
+      question: "Can I batch compress and download all images together?",
+      answer: "Yes! You can upload multiple images simultaneously and compress them in one click. Once processed, you can download images individually or click 'Download All as ZIP' to download all optimized files in a single archive."
+    }
+  ];
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       
       {/* HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div className="flex items-center gap-3">
           <Link href="/" className="p-2.5 rounded-xl glass-card hover:bg-white/10 text-gray-300 transition-all">
             <ArrowLeft className="w-5 h-5" />
@@ -350,7 +381,6 @@ export default function ImageCompressorPage() {
 
                 <button
                   onClick={() => processCompression()}
-                  // BUTTON UPDATED HERE: check both loading states
                   disabled={isCompressingAll || isCheckingLimit || images.length === 0}
                   className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-xs font-semibold hover:opacity-90 transition-all duration-300 ease-in-out active:scale-95 disabled:active:scale-100 flex items-center gap-2 disabled:opacity-50 shadow-md shadow-violet-600/20"
                 >
@@ -471,6 +501,259 @@ export default function ImageCompressorPage() {
         onClose={() => setShowUpgradeModal(false)} 
         message={limitMessage} 
       />
+
+      {/* ==================== LARGE GAP + SEO CONTENT SECTION ==================== */}
+      <section className="mt-28 sm:mt-40 pt-16 sm:pt-24 border-t border-white/10 space-y-20 text-gray-300">
+        
+        {/* TARGET SIZE QUICK TAGS */}
+        <div className="glass-card p-6 sm:p-8 rounded-2xl border border-violet-500/20 text-center space-y-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400 text-xs font-semibold">
+            <Gauge className="w-4 h-4" />
+            <span>Target Size Presets</span>
+          </div>
+          <h2 className="text-xl sm:text-2xl font-bold text-white">
+            Compress Images to 10KB, 20KB, 50KB, 100KB, 200KB & 1MB Online - I Love Files
+          </h2>
+          <p className="text-xs sm:text-sm text-gray-400 max-w-3xl mx-auto leading-relaxed">
+            Need to shrink photos for government portals, online job application forms, passports, or website optimization? Our <strong className="text-white">I Love Files Image Compressor</strong> handles target sizes with high precision while keeping clarity crisp.
+          </p>
+          <div className="flex flex-wrap justify-center gap-2 pt-2">
+            {[
+              'image compressor to 10kb',
+              'image compressor to 20kb',
+              'image compressor to 30kb',
+              'image compressor to 50kb',
+              'image compressor to 100kb',
+              'image compressor to 200kb',
+              'image compressor to 500kb',
+              'image compressor to 1mb',
+              'i love files image compressor',
+              'i love files compressor',
+            ].map((tag) => (
+              <span key={tag} className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-violet-300 font-medium">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* 1. HOW TO USE SECTION */}
+        <div className="space-y-8">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              <span>Step-by-Step Guide</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+              How to Use I Love Files Image Compressor
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-400 max-w-2xl mx-auto">
+              Follow 3 simple steps to compress images to your exact required file size without installing software.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="glass-card p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 text-violet-300 font-black text-lg flex items-center justify-center">
+                1
+              </div>
+              <h3 className="text-base font-bold text-white">Upload Images</h3>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Drag and drop your photos or click the upload box to select JPG, PNG, JPEG, or WebP files. You can upload multiple files for batch compression.
+              </p>
+            </div>
+
+            <div className="glass-card p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 text-violet-300 font-black text-lg flex items-center justify-center">
+                2
+              </div>
+              <h3 className="text-base font-bold text-white">Choose Compression Level</h3>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Select between High Quality, Balanced, or Max Compression to target limits like <strong className="text-gray-200">image compressor to 20kb</strong> or <strong className="text-gray-200">image compressor to 100kb</strong> effortlessly.
+              </p>
+            </div>
+
+            <div className="glass-card p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3">
+              <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 text-violet-300 font-black text-lg flex items-center justify-center">
+                3
+              </div>
+              <h3 className="text-base font-bold text-white">Download Optimized Files</h3>
+              <p className="text-xs text-gray-400 leading-relaxed">
+                Instantly check reduced file sizes. Download photos individually or click &quot;Download All as ZIP&quot; to save all compressed images in one archive.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* 2. KEY FEATURES SECTION */}
+        <div className="space-y-8">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-400 text-xs font-semibold">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Features Overview</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+              Why Choose I Love Files Image Compressor?
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-400 max-w-2xl mx-auto">
+              Built for speed, maximum size reduction, and total browser-based data privacy.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="glass-card p-6 rounded-2xl flex items-start gap-4">
+              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-400 flex-shrink-0">
+                <Lock className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-white mb-1">100% Browser-Based Security</h3>
+                <p className="text-xs text-gray-400 leading-relaxed">
+                  I Love Files processes images locally inside your browser canvas. Your sensitive files and personal documents are never uploaded to cloud servers.
+                </p>
+              </div>
+            </div>
+
+            <div className="glass-card p-6 rounded-2xl flex items-start gap-4">
+              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-400 flex-shrink-0">
+                <Zap className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-white mb-1">Instant Speed & Zero Delays</h3>
+                <p className="text-xs text-gray-400 leading-relaxed">
+                  No server upload queues! Process heavy images in milliseconds with real-time original vs compressed file size indicators.
+                </p>
+              </div>
+            </div>
+
+            <div className="glass-card p-6 rounded-2xl flex items-start gap-4">
+              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-400 flex-shrink-0">
+                <Gauge className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-white mb-1">Strict Target Size Support</h3>
+                <p className="text-xs text-gray-400 leading-relaxed">
+                  Reduce photos with quality presets designed for <strong className="text-gray-200">20kb, 50kb, 100kb, 200kb, 500kb, and 1mb</strong> file upload restrictions.
+                </p>
+              </div>
+            </div>
+
+            <div className="glass-card p-6 rounded-2xl flex items-start gap-4">
+              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-400 flex-shrink-0">
+                <Layers className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-white mb-1">Batch Compression & ZIP Download</h3>
+                <p className="text-xs text-gray-400 leading-relaxed">
+                  Add multiple photos at once and compress them together. Download all your compressed files in a neat ZIP archive with one click.
+                </p>
+              </div>
+            </div>
+
+            <div className="glass-card p-6 rounded-2xl flex items-start gap-4">
+              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-400 flex-shrink-0">
+                <ShieldCheck className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-white mb-1">Clean & Watermark Free</h3>
+                <p className="text-xs text-gray-400 leading-relaxed">
+                  Enjoy clean, professional, watermark-free images completely free of charge. No account registration or credit card required.
+                </p>
+              </div>
+            </div>
+
+            <div className="glass-card p-6 rounded-2xl flex items-start gap-4">
+              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-400 flex-shrink-0">
+                <ImageIcon className="w-6 h-6" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-white mb-1">Supports All Formats</h3>
+                <p className="text-xs text-gray-400 leading-relaxed">
+                  Compress high-resolution JPG, PNG, JPEG, and WebP images seamlessly while maintaining aspect ratio and image clarity.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 3. IN-DEPTH SEO ARTICLE SECTION */}
+        <div className="glass-card p-8 rounded-3xl space-y-6 border border-white/10 leading-relaxed text-xs sm:text-sm text-gray-300">
+          <h2 className="text-xl sm:text-2xl font-bold text-white">
+            The Complete Online Image Compression Solution by I Love Files
+          </h2>
+          <p>
+            Large photo file sizes slow down website page speed, consume mobile data, and frequently get rejected when uploading to job recruitment portals, university admission forms, or visa applications. Whether you need an <strong className="text-white">image compressor to 20kb</strong> for signature uploads or an <strong className="text-white">image compressor to 100kb</strong> for passport photos, <strong className="text-white">I Love Files</strong> provides an easy, browser-first solution.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-4">
+            <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
+              <h3 className="text-base font-bold text-violet-300">Target Sizes for Online Applications & Exams</h3>
+              <p className="text-xs text-gray-400">
+                Most portal forms (UPSC, SSC, Banking, College admissions) have strict photo size constraints:
+              </p>
+              <ul className="list-disc list-inside text-xs text-gray-400 space-y-1 pt-1">
+                <li><strong className="text-gray-200">Image compressor to 10kb / 20kb / 30kb:</strong> Ideal for digital signature uploads.</li>
+                <li><strong className="text-gray-200">Image compressor to 50kb / 100kb:</strong> Standard for passport photos and government IDs.</li>
+                <li><strong className="text-gray-200">Image compressor to 200kb / 500kb / 1mb:</strong> Perfect for certificates, marksheets, and web graphics.</li>
+              </ul>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
+              <h3 className="text-base font-bold text-violet-300">Why Browser-First Compression Matters</h3>
+              <p className="text-xs text-gray-400">
+                Traditional online image tools force you to upload photos to cloud servers, creating privacy risks and using up mobile data. <strong className="text-gray-200">I Love Files Image Compressor</strong> runs directly on your device canvas. Your files stay 100% private, never leaving your phone or computer.
+              </p>
+            </div>
+          </div>
+
+          <p>
+            By leveraging browser-native HTML5 canvas compression, <strong className="text-white">I Love Files</strong> intelligently strips bloated metadata while preserving visual clarity, ensuring your photos remain sharp even after heavy size reduction.
+          </p>
+        </div>
+
+        {/* 4. FAQ SECTION */}
+        <div className="space-y-8 max-w-3xl mx-auto pb-8">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400 text-xs font-semibold">
+              <HelpCircle className="w-3.5 h-3.5" />
+              <span>Questions & Answers</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-400">
+              Got questions about using I Love Files Image Compressor? Here are quick answers.
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            {faqs.map((faq, idx) => (
+              <div
+                key={idx}
+                className="glass-card rounded-2xl overflow-hidden transition-all border border-white/10 hover:border-violet-500/30"
+              >
+                <button
+                  onClick={() => toggleFaq(idx)}
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 font-semibold text-white hover:text-violet-300 text-sm"
+                >
+                  <span>{faq.question}</span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-violet-400 transition-transform duration-200 flex-shrink-0 ${
+                      openFaq === idx ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+
+                {openFaq === idx && (
+                  <div className="px-5 pb-5 text-xs text-gray-400 border-t border-white/5 pt-3 leading-relaxed">
+                    {faq.answer}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+      </section>
 
     </div>
   );
