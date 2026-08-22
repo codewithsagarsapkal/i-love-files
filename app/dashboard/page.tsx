@@ -88,18 +88,96 @@ export default function UserDashboardPage() {
     router.refresh();
   };
 
-  // 📄 Invoice Download Handler
+  // 📄 Professional Print/Save-as-PDF Invoice Handler
   const handleDownloadInvoice = (payment: any) => {
-    const invoiceText = `INVOICE\nOrder ID: ${payment.razorpay_order_id || 'N/A'}\nPayment ID: ${payment.razorpay_payment_id || 'N/A'}\nPlan: ${payment.plan_type}\nAmount: ₹${payment.amount}\nDate: ${new Date(payment.created_at).toLocaleDateString()}`;
-    const blob = new Blob([invoiceText], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `Invoice-${payment.razorpay_order_id || 'mediacraft'}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    const invoiceWindow = window.open('', '_blank');
+    if (!invoiceWindow) return;
+
+    const formattedDate = payment.created_at
+      ? new Date(payment.created_at).toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        })
+      : 'N/A';
+
+    invoiceWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <title>Invoice - ${payment.razorpay_payment_id || 'I Love Files'}</title>
+          <style>
+            body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; color: #1e293b; max-width: 800px; margin: 0 auto; }
+            .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; }
+            .brand { font-size: 28px; font-weight: 800; color: #7c3aed; letter-spacing: -0.5px; }
+            .invoice-title { font-size: 20px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+            .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px; }
+            .info-block p { margin: 4px 0; font-size: 14px; color: #475569; }
+            .info-block strong { color: #0f172a; }
+            table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+            th, td { border: 1px solid #cbd5e1; padding: 12px 16px; text-align: left; font-size: 14px; }
+            th { background-color: #f8fafc; font-weight: 600; color: #334155; }
+            .total-box { margin-top: 30px; text-align: right; font-size: 18px; font-weight: 700; color: #0f172a; }
+            .footer { margin-top: 50px; text-align: center; font-size: 12px; color: #94a3b8; border-top: 1px solid #f1f5f9; padding-top: 20px; }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <div>
+              <div class="brand">I Love Files</div>
+              <p style="margin:2px 0 0 0; font-size:13px; color:#64748b;">All-In-One Media & PDF Workspace</p>
+            </div>
+            <div style="text-align: right;">
+              <div class="invoice-title">INVOICE</div>
+              <p style="margin:4px 0 0 0; font-size:13px; color:#64748b;"># ${payment.razorpay_payment_id || 'N/A'}</p>
+            </div>
+          </div>
+
+          <div class="details-grid">
+            <div class="info-block">
+              <p><strong>Billed To:</strong></p>
+              <p>${profile?.full_name || user?.email?.split('@')[0] || 'Valued Customer'}</p>
+              <p>${user?.email || ''}</p>
+            </div>
+            <div class="info-block" style="text-align: right;">
+              <p><strong>Date:</strong> ${formattedDate}</p>
+              <p><strong>Order ID:</strong> ${payment.razorpay_order_id || 'N/A'}</p>
+              <p><strong>Status:</strong> <span style="color: #16a34a; font-weight: 600;">PAID</span></p>
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Plan Type</th>
+                <th style="text-align: right;">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>I Love Files Pro Subscription Plan</td>
+                <td style="text-transform: capitalize;">${(payment.plan_type || 'Pro').replace('_', ' ')}</td>
+                <td style="text-align: right;">₹${payment.amount}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="total-box">
+            Total Paid: ₹${payment.amount} INR
+          </div>
+
+          <div class="footer">
+            Thank you for subscribing to I Love Files!
+          </div>
+
+          <script>
+            window.onload = function() { window.print(); }
+          </script>
+        </body>
+      </html>
+    `);
+    invoiceWindow.document.close();
   };
 
   if (loading) {
@@ -113,7 +191,7 @@ export default function UserDashboardPage() {
     );
   }
 
-  // 🔥 PRO CHECK LOGIC (Fixed for Database String Mismatches & Expiry Dates)
+  // 🔥 PRO CHECK LOGIC
   const isNotFree = profile?.plan && profile?.plan.toLowerCase() !== 'free';
   const isExpired = profile?.plan_expires_at ? new Date(profile.plan_expires_at) < new Date() : false;
   
@@ -182,7 +260,11 @@ export default function UserDashboardPage() {
               <div className="flex items-center justify-between text-[11px]">
                 <span className="text-gray-400">Plan Expiry</span>
                 <span className="text-amber-300 font-medium">
-                  {new Date(profile.plan_expires_at).toLocaleDateString()}
+                  {new Date(profile.plan_expires_at).toLocaleDateString('en-IN', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric'
+                  })}
                 </span>
               </div>
             )}
@@ -196,8 +278,8 @@ export default function UserDashboardPage() {
               <span className="text-xs uppercase tracking-wider text-gray-400 font-semibold">Current Membership</span>
               <div className="flex items-center gap-2">
                 {isPro ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold">
-                    <Crown className="w-4 h-4 text-amber-400" /> Pro Plan ({profile?.plan || 'Active'})
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-extrabold capitalize">
+                    <Crown className="w-4 h-4 text-amber-400" /> Pro Plan ({(profile?.plan || 'Active').replace('_', ' ')})
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300 text-xs font-extrabold">
@@ -209,7 +291,7 @@ export default function UserDashboardPage() {
 
             {!isPro && (
               <Link
-                href="/pricing"
+                href="/#pricing"
                 className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white text-xs font-bold hover:opacity-90 transition-all shadow-lg shadow-amber-600/30 flex items-center gap-1.5"
               >
                 <Zap className="w-4 h-4 fill-white" />
@@ -248,7 +330,7 @@ export default function UserDashboardPage() {
               </p>
             </div>
           ) : (
-            <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 flex items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <Sparkles className="w-6 h-6 text-amber-400 shrink-0" />
                 <p>Enjoy unlimited file conversions, processing, and downloads without any restriction!</p>
@@ -272,20 +354,26 @@ export default function UserDashboardPage() {
               <Receipt className="w-5 h-5 text-amber-400" />
               <h3 className="text-sm font-bold text-white">Payment History & Invoices</h3>
             </div>
-            <p className="text-xs text-gray-400">View your past transactions and download invoices.</p>
+            <p className="text-xs text-gray-400">View your past transactions and download printable invoices.</p>
           </div>
 
           <div className="space-y-3 pt-2 max-h-60 overflow-y-auto">
             {payments.length > 0 ? (
               payments.map((payment, idx) => (
-                <div key={idx} className="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5 text-xs">
+                <div key={idx} className="flex items-center justify-between p-3 rounded-xl bg-black/30 border border-white/5 text-xs gap-2">
                   <div>
-                    <p className="font-bold text-white capitalize">{payment.plan_type || 'Pro'} Plan</p>
-                    <p className="text-[10px] text-gray-400">{new Date(payment.created_at).toLocaleDateString()} • ₹{payment.amount}</p>
+                    <p className="font-bold text-white capitalize">{(payment.plan_type || 'Pro').replace('_', ' ')} Plan</p>
+                    <p className="text-[10px] text-gray-400">
+                      {new Date(payment.created_at).toLocaleDateString('en-IN', {
+                        day: '2-digit',
+                        month: 'short',
+                        year: 'numeric'
+                      })} • ₹{payment.amount}
+                    </p>
                   </div>
                   <button
                     onClick={() => handleDownloadInvoice(payment)}
-                    className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-amber-400 border border-white/10 flex items-center gap-1.5 transition-all text-[11px] font-semibold"
+                    className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-amber-500/20 text-amber-400 border border-white/10 flex items-center gap-1.5 transition-all text-[11px] font-semibold shrink-0"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Invoice</span>
@@ -322,7 +410,7 @@ export default function UserDashboardPage() {
             </Link>
 
             <Link 
-              href="/pricing"
+              href="/#pricing"
               className="p-3 rounded-xl glass-card hover:bg-white/10 border border-white/5 transition-all flex flex-col gap-2 group"
             >
               <div className="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400 group-hover:scale-110 transition-transform">
@@ -335,7 +423,7 @@ export default function UserDashboardPage() {
             </Link>
 
             <Link 
-              href="/"
+              href="/#tools"
               className="p-3 rounded-xl glass-card hover:bg-white/10 border border-white/5 transition-all flex flex-col gap-2 group"
             >
               <div className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">

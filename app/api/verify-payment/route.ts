@@ -11,6 +11,7 @@ export async function POST(req: Request) {
   try {
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature, planType, userId } = await req.json();
 
+    // 1. Signature Verification
     const body = razorpay_order_id + "|" + razorpay_payment_id;
     const expectedSignature = crypto
       .createHmac('sha256', process.env.RAZORPAY_KEY_SECRET || '')
@@ -21,7 +22,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: "Invalid signature" }, { status: 400 });
     }
 
-    // Expiry Date Calculate karein (Fixed 'six_months' instead of 'quarterly')
+    // 2. Expiry Date & Amount Calculate karein
     const expiresAt = new Date();
     if (planType === 'monthly') {
       expiresAt.setMonth(expiresAt.getMonth() + 1);
@@ -31,8 +32,34 @@ export async function POST(req: Request) {
       expiresAt.setFullYear(expiresAt.getFullYear() + 1);
     }
 
-    // Database mein update karein
-    const { error } = await supabaseAdmin
+    const planPrices: Record<string, number> = {
+      monthly: 99,
+      six_months: 299,
+      yearly: 599,
+    };
+    const amount = planPrices[planType] || 0;
+
+    // 3. 'payments' Table mein Entry Insert karein (Payment History & Invoice ke liye)
+    const { error: paymentError } = await supabaseAdmin
+      .from('payments')
+      .insert({
+        user_id: userId,
+        razorpay_order_id: razorpay_order_id,
+        razorpay_payment_id: razorpay_payment_id,
+        plan_type: planType,
+        amount: amount,
+        currency: 'INR',
+        status: 'success',
+        created_at: new Date().toISOString(),
+      });
+
+    if (paymentError) {
+      console.error('Payment Table Insert Error:', paymentError);
+      throw paymentError;
+    }
+
+    // 4. 'profiles' Table mein Plan & Expiry Update karein
+    const { error: profileError } = await supabaseAdmin
       .from('profiles')
       .update({
         plan: planType,
@@ -40,7 +67,10 @@ export async function POST(req: Request) {
       })
       .eq('id', userId);
 
-    if (error) throw error;
+    if (profileError) {
+      console.error('Profile Update Error:', profileError);
+      throw profileError;
+    }
 
     return NextResponse.json({ success: true });
   } catch (error: any) {

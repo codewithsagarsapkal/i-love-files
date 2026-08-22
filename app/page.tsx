@@ -6,7 +6,8 @@ import { createClient } from '@/lib/supabase/client';
 import { 
   Minimize2, RefreshCw, Maximize2, ShieldAlert, 
   Combine, Scissors, Image as ImageIcon, FileText, 
-  Sparkles, Check, ArrowRight, Loader2
+  Sparkles, Check, ArrowRight, Loader2,
+  Lock, FileArchive, Layers, Trash2, Edit3, FileType
 } from 'lucide-react';
 
 export default function Home() {
@@ -121,7 +122,7 @@ export default function Home() {
     }
   ];
 
-  // PDF Tools List
+  // PDF Tools List (Includes all active tools from folder)
   const pdfTools = [
     {
       name: "PDF Merger",
@@ -150,6 +151,48 @@ export default function Home() {
       icon: FileText,
       link: "/tools/pdf-to-image",
       badge: "HD Output"
+    },
+    {
+      name: "PDF Compressor",
+      desc: "Reduce PDF file size while maintaining optimum quality.",
+      icon: FileArchive,
+      link: "/tools/pdf-compressor",
+      badge: "Optimize"
+    },
+    {
+      name: "Protect PDF",
+      desc: "Set strong password encryption to secure sensitive PDFs.",
+      icon: Lock,
+      link: "/tools/protect-pdf",
+      badge: "Secure"
+    },
+    {
+      name: "Organize PDF",
+      desc: "Reorder, rotate, or re-arrange PDF pages effortlessly.",
+      icon: Layers,
+      link: "/tools/organize-pdf",
+      badge: "Organize"
+    },
+    {
+      name: "Remove PDF Pages",
+      desc: "Delete unwanted pages directly from your PDF file.",
+      icon: Trash2,
+      link: "/tools/remove-pdf-pages",
+      badge: "Clean"
+    },
+    {
+      name: "PDF Editor",
+      desc: "Annotate, draw, highlight, and edit content in PDF.",
+      icon: Edit3,
+      link: "/tools/pdf-editor",
+      badge: "Editor"
+    },
+    {
+      name: "Word to PDF",
+      desc: "Convert Word documents (.doc/.docx) to PDF format.",
+      icon: FileType,
+      link: "/tools/word-to-pdf",
+      badge: "Convert"
     }
   ];
 
@@ -234,7 +277,7 @@ export default function Home() {
             </div>
             <div>
               <h2 className="text-2xl font-bold text-white">PDF Utility Tools</h2>
-              <p className="text-xs text-gray-400">Combine, split, and convert PDF documents</p>
+              <p className="text-xs text-gray-400">Combine, split, edit, compress and convert PDF documents</p>
             </div>
           </div>
 
