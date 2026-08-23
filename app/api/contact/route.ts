@@ -1,17 +1,26 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(req: Request) {
   try {
+    const apiKey = process.env.RESEND_API_KEY;
+
+    if (!apiKey) {
+      console.error('RESEND_API_KEY is not defined in environment variables.');
+      return NextResponse.json(
+        { error: 'Server email service configuration missing.' },
+        { status: 500 }
+      );
+    }
+
+    const resend = new Resend(apiKey);
     const { name, email, subject, message } = await req.json();
 
     if (!name || !email || !message) {
-      return NextResponse.json({ error: 'All fields are required.' }, { status: 400 });
+      return NextResponse.json({ error: 'All required fields must be filled.' }, { status: 400 });
     }
 
-    // 1. Send details to Support Team (support@ilovefiles.in)
+    // 1. Send email to support team
     await resend.emails.send({
       from: 'I Love Files Contact <support@ilovefiles.in>',
       to: 'support@ilovefiles.in',
@@ -27,7 +36,7 @@ export async function POST(req: Request) {
       `,
     });
 
-    // 2. Send Thank You Auto-Responder to User
+    // 2. Send Auto-Response email to user
     await resend.emails.send({
       from: 'I Love Files <support@ilovefiles.in>',
       to: email,
