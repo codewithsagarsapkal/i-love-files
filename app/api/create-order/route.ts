@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     // 6 Months Pro: ₹299 -> 29900 paise
     // Yearly Pro: ₹599 -> 59900 paise
 
-    let amount = 500; // Default Monthly price (₹99)
+    let amount = 9900; // Default Monthly price (₹99)
 
     if (planType === 'six_months') {
       amount = 29900; // 6 Months price in paise (₹299)
