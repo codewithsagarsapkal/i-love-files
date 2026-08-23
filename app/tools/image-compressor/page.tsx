@@ -220,7 +220,7 @@ export default function ImageCompressorPage() {
 
       const a = document.createElement('a');
       a.href = zipUrl;
-      a.download = `MediaCraft_Compressed_Images.zip`;
+      a.download = `ilovefiles_Compressed_Images.zip`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

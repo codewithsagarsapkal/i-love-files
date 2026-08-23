@@ -261,7 +261,7 @@ export default function ExifCleanerPage() {
 
       const a = document.createElement('a');
       a.href = zipUrl;
-      a.download = `MediaCraft_Cleaned_Photos.zip`;
+      a.download = `ilovefiles_Cleaned_Photos.zip`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

@@ -47,7 +47,7 @@ export default function Home() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: data.amount,
         currency: "INR",
-        name: "MediaCraft",
+        name: "I Love Files",
         description: `${planType.toUpperCase()} Pro Subscription`,
         order_id: data.orderId,
         handler: async function (response: any) {

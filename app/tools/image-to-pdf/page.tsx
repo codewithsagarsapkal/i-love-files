@@ -276,7 +276,7 @@ export default function ImageToPdfPage() {
     if (!pdfUrl) return;
     const a = document.createElement('a');
     a.href = pdfUrl;
-    a.download = `MediaCraft_Images_Converted.pdf`;
+    a.download = `ilovefiles_Images_Converted.pdf`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

@@ -10,7 +10,7 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "MediaCraft - High Speed Image & PDF Tools",
+  title: "I Love Files - High Speed Image & PDF Tools",
   description: "Fast, private and modern image compressor, converter, and PDF tools in browser.",
 };
 
