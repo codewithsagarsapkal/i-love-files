@@ -45,14 +45,14 @@ export async function POST(req: Request) {
     }
 
     // 4. Universal Limit Check (Free plan = 5 files)
-    const FREE_LIMIT = 50;
+    const FREE_LIMIT = 5;
     const currentUsage = profile?.daily_usage || 0;
 
     if (currentUsage >= FREE_LIMIT) {
       return NextResponse.json({ 
         allowed: false, 
         limitReached: true, 
-        message: "Free limit reached (50/50). Please upgrade to Pro." 
+        message: "Free limit reached (5/5). Please upgrade to Pro." 
       });
     }
 
