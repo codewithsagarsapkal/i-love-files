@@ -32,7 +32,7 @@ export const LimitProvider = ({ children }: { children: React.ReactNode }) => {
     // 2. Agar user Guest hai
     else {
       let guestUsage = parseInt(localStorage.getItem("guest_usage") || "0");
-      if (guestUsage >= 10) {
+      if (guestUsage >= 20) {
         setIsModalOpen(true);
         return false;
       }
