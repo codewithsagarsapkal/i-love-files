@@ -98,6 +98,15 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body suppressHydrationWarning className="min-h-screen flex flex-col justify-between antialiased bg-[#060911] text-gray-100">
+        {/* Google AdSense Script */}
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9634982923123722"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
+
+        {/* Razorpay Script */}
         <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
         
         {/* Poori website ko LimitProvider se wrap kiya */}
