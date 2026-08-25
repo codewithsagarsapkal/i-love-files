@@ -1,11 +1,19 @@
 import React from 'react';
 import Link from 'next/link';
-import { Sparkles, ShieldCheck, Zap, Users, Lock, Heart, ArrowRight } from 'lucide-react';
+import { Sparkles, ShieldCheck, Zap, Lock, ArrowRight } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About Us - I Love Files',
+  title: 'About Us',
   description: 'Learn more about I Love Files, your all-in-one platform for fast, secure, and free online PDF and media file conversions.',
+  alternates: {
+    canonical: '/about',
+  },
+  openGraph: {
+    title: 'About Us - ILoveFiles',
+    description: 'Learn more about I Love Files, your all-in-one platform for fast, secure, and free online PDF and media file conversions.',
+    url: 'https://ilovefiles.in/about',
+  },
 };
 
 export default function AboutPage() {

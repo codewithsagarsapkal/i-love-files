@@ -18,8 +18,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://ilovefiles.in"),
   title: {
-    default: "I Love Files - Fast, Private & Free Online Image & PDF Tools",
-    template: "%s | I Love Files",
+    default: "ILoveFiles - Fast, Private & Free Online Image & PDF Tools",
+    template: "%s - ILoveFiles",
   },
   description:
     "Convert, compress, merge, split, and edit PDF & image files directly in your browser. 100% secure, ultra-fast client-side processing without uploading files to servers.",
@@ -43,6 +43,9 @@ export const metadata: Metadata = {
   },
   verification: {
     google: "08loZJ_ToNV1V0lO0GZ97JYpbgFmrq5A8MbaShH5Yp4",
+  },
+  other: {
+    "google-adsense-account": "ca-pub-9634982923123722",
   },
   openGraph: {
     title: "I Love Files - High Speed Image & PDF Tools",
@@ -98,6 +101,20 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body suppressHydrationWarning className="min-h-screen flex flex-col justify-between antialiased bg-[#060911] text-gray-100">
+        {/* Google Analytics Scripts */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-M8MCRQVFDK"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-M8MCRQVFDK');
+          `}
+        </Script>
+
         {/* Google AdSense Script */}
         <Script
           async

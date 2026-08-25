@@ -3,7 +3,7 @@ import { FileText } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Terms & Conditions - I Love Files',
+  title: 'Terms & Conditions - ILoveFiles',
   description: 'Read the terms and conditions for using the web tools and subscription services on I Love Files.',
 };
 

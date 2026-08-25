@@ -3,8 +3,16 @@ import { blogPosts } from '@/lib/blog';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Blog & Tutorials | Free File Tools & Guides - ILoveFiles',
-  description: 'Read the latest guides on PDF compression, image resizing, file conversion, and SEO optimization tools.',
+  title: 'Blog & Tutorials',
+  description: 'Explore step-by-step guides and tutorials on PDF compression, image resizing, file conversions, and digital asset management on I Love Files.',
+  alternates: {
+    canonical: '/blog',
+  },
+  openGraph: {
+    title: 'Blog & Tutorials - ILoveFiles',
+    description: 'Explore step-by-step guides and tutorials on PDF compression, image resizing, file conversions, and digital asset management on I Love Files.',
+    url: 'https://ilovefiles.in/blog',
+  },
 };
 
 export default function BlogListingPage() {
