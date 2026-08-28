@@ -132,19 +132,30 @@ export default function PdfCompressorClient() {
   };
 
   // Limit Check Logic
+  // Guest Auto-Reset + Limit Check Logic
   const checkAndConsumeLimit = async (count: number = 1): Promise<boolean> => {
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
       const GUEST_LIMIT = 5;
-      const usage = parseInt(localStorage.getItem('ilovefiles_guest_compress_usage') || '0', 10);
+      const today = new Date().toISOString().split('T')[0];
+      
+      const storedDate = localStorage.getItem('ilovefiles_guest_pdf_date');
+      let usage = parseInt(localStorage.getItem('ilovefiles_guest_pdf_usage') || '0', 10);
+
+      // Agar date badal gayi hai toh usage 0 reset karo
+      if (storedDate !== today) {
+        usage = 0;
+        localStorage.setItem('ilovefiles_guest_pdf_date', today);
+      }
       
       if (usage >= GUEST_LIMIT) {
-        setLimitMessage('Free guest compression limit reached. Please log in to continue.');
+        setLimitMessage('Free guest daily limit reached (5/5). Please log in for up to 20 free daily uses.');
         setShowUpgradeModal(true);
         return false;
       }
-      localStorage.setItem('ilovefiles_guest_compress_usage', (usage + count).toString());
+
+      localStorage.setItem('ilovefiles_guest_pdf_usage', (usage + 1).toString());
       return true;
     }
 
@@ -152,12 +163,12 @@ export default function PdfCompressorClient() {
       const response = await fetch('/api/check-limit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id, type: 'pdf_compress', count }),
+        body: JSON.stringify({ userId: user.id, type: 'pdf', count }),
       });
       const data = await response.json();
       
       if (!data.allowed) {
-        setLimitMessage(data.message || 'Daily compression limit reached. Please upgrade.');
+        setLimitMessage(data.message || 'Daily limit reached. Please upgrade.');
         setShowUpgradeModal(true);
         return false;
       }

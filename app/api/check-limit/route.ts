@@ -4,7 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 export async function POST(req: Request) {
   try {
     const body = await req.json();
-    const { userId } = body; 
+    const { userId, count = 1 } = body; 
 
     // 1. Validate User
     if (!userId) {
@@ -20,10 +20,13 @@ export async function POST(req: Request) {
 
     const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey);
 
-    // 2. Fetch Profile (Sirf daily_usage aur plan chahiye)
+    // Aaj ki date (YYYY-MM-DD format)
+    const today = new Date().toISOString().split('T')[0];
+
+    // 2. Fetch Profile
     let { data: profile, error: fetchError } = await supabaseAdmin
       .from('profiles')
-      .select('plan, daily_usage')
+      .select('plan, daily_usage, last_reset_date')
       .eq('id', userId)
       .single();
 
@@ -31,8 +34,8 @@ export async function POST(req: Request) {
     if (fetchError) {
       const { data: newProfile, error: createError } = await supabaseAdmin
         .from('profiles')
-        .insert([{ id: userId, plan: 'free', daily_usage: 0 }])
-        .select('plan, daily_usage')
+        .insert([{ id: userId, plan: 'free', daily_usage: 0, last_reset_date: today }])
+        .select('plan, daily_usage, last_reset_date')
         .single();
 
       if (createError) return NextResponse.json({ allowed: true });
@@ -44,22 +47,32 @@ export async function POST(req: Request) {
       return NextResponse.json({ allowed: true });
     }
 
-    // 4. Universal Limit Check (Free plan = 5 files)
-    const FREE_LIMIT = 5;
-    const currentUsage = profile?.daily_usage || 0;
+    // 4. Daily Reset Logic
+    let currentUsage = profile?.daily_usage || 0;
+    const lastReset = profile?.last_reset_date;
 
-    if (currentUsage >= FREE_LIMIT) {
+    if (lastReset !== today) {
+      currentUsage = 0; // Naye din me reset ho jayega
+    }
+
+    // 5. Universal Limit Check for Logged-in Users (Limit = 20 files)
+    const LOGGED_IN_LIMIT = 20;
+
+    if (currentUsage + count > LOGGED_IN_LIMIT) {
       return NextResponse.json({ 
         allowed: false, 
         limitReached: true, 
-        message: "Free limit reached (5/5). Please upgrade to Pro." 
+        message: `Daily free limit reached (${LOGGED_IN_LIMIT}/${LOGGED_IN_LIMIT} files). Please upgrade to Pro.` 
       });
     }
 
-    // 5. Increment Usage
+    // 6. Increment Usage & Update Today's Date
     const { error: updateError } = await supabaseAdmin
       .from('profiles')
-      .update({ daily_usage: currentUsage + 1 })
+      .update({ 
+        daily_usage: currentUsage + count,
+        last_reset_date: today 
+      })
       .eq('id', userId);
 
     if (updateError) {

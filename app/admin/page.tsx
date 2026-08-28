@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { 
   ShieldAlert, Users, Crown, Activity, ArrowLeft, 
-  Search, Loader2, Sparkles, TrendingUp, DollarSign, CheckCircle2, XCircle
+  Search, Loader2, Sparkles, TrendingUp, DollarSign, Calendar
 } from 'lucide-react';
 
 export default function AdminDashboard() {
@@ -172,18 +172,18 @@ export default function AdminDashboard() {
     }
   };
 
-  // Toggle activation status
-  const handleToggleActivation = async (userId: string, currentStatus: boolean) => {
+  // Helper function to format date
+  const formatDate = (dateString?: string | null) => {
+    if (!dateString) return '-';
     try {
-      const newStatus = currentStatus === false ? true : false;
-      const { error } = await supabase
-        .from('profiles')
-        .update({ is_active: newStatus })
-        .eq('id', userId);
-
-      setUsers(users.map(u => u.id === userId ? { ...u, is_active: newStatus } : u));
-    } catch (err) {
-      console.error('Error toggling activation:', err);
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      });
+    } catch {
+      return dateString;
     }
   };
 
@@ -336,14 +336,13 @@ export default function AdminDashboard() {
               <tr className="border-b border-white/10 text-gray-400 font-semibold">
                 <th className="py-3 px-4">User Email / Name</th>
                 <th className="py-3 px-4">Current Plan</th>
-                <th className="py-3 px-4">Status</th>
+                <th className="py-3 px-4">Plan Expiry</th>
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
               {filteredUsers.length > 0 ? (
                 filteredUsers.map((u) => {
-                  const isActive = u.is_active !== false;
                   const isProUser = u.plan && u.plan !== 'free';
 
                   return (
@@ -364,29 +363,17 @@ export default function AdminDashboard() {
                         )}
                       </td>
                       <td className="py-3.5 px-4">
-                        {isActive ? (
-                          <span className="text-emerald-400 font-semibold flex items-center gap-1">
-                            <CheckCircle2 className="w-3.5 h-3.5" /> Active
+                        {u.plan_expires_at ? (
+                          <span className="text-gray-300 font-mono text-[11px] flex items-center gap-1.5">
+                            <Calendar className="w-3.5 h-3.5 text-indigo-400" />
+                            {formatDate(u.plan_expires_at)}
                           </span>
                         ) : (
-                          <span className="text-red-400 font-semibold flex items-center gap-1">
-                            <XCircle className="w-3.5 h-3.5" /> Deactivated
-                          </span>
+                          <span className="text-gray-500 font-mono text-[11px]">-</span>
                         )}
                       </td>
                       <td className="py-3.5 px-4 text-right">
                         <div className="flex items-center justify-end gap-2 flex-wrap">
-                          <button
-                            onClick={() => handleToggleActivation(u.id, isActive)}
-                            className={`px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition-all ${
-                              isActive 
-                                ? 'bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20' 
-                                : 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/20'
-                            }`}
-                          >
-                            {isActive ? 'Deactivate' : 'Activate'}
-                          </button>
-
                           <button
                             onClick={() => handleUpdatePlan(u.id, 'Pro (1 Month)', 1)}
                             className="px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400 hover:bg-amber-500/20 font-bold text-[10px] transition-all"

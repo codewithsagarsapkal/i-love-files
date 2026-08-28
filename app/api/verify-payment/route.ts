@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import crypto from 'crypto';
 import { createClient } from '@supabase/supabase-js';
+import { sendPlanPurchaseEmail, sendAdminPaymentNotification } from '@/lib/email';
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL || '',
@@ -22,7 +23,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: "Invalid signature" }, { status: 400 });
     }
 
-    // 2. Expiry Date & Amount Calculate karein
+    // 2. Expiry Date & Amount Calculation
     const expiresAt = new Date();
     if (planType === 'monthly') {
       expiresAt.setMonth(expiresAt.getMonth() + 1);
@@ -39,7 +40,7 @@ export async function POST(req: Request) {
     };
     const amount = planPrices[planType] || 0;
 
-    // 3. 'payments' Table mein Entry Insert karein (Payment History & Invoice ke liye)
+    // 3. 'payments' Table mein Entry Insert karein
     const { error: paymentError } = await supabaseAdmin
       .from('payments')
       .insert({
@@ -58,18 +59,45 @@ export async function POST(req: Request) {
       throw paymentError;
     }
 
-    // 4. 'profiles' Table mein Plan & Expiry Update karein
-    const { error: profileError } = await supabaseAdmin
+    // 4. 'profiles' Table mein Plan & Expiry Update karein aur Email fetch karein
+    const { data: updatedProfile, error: profileError } = await supabaseAdmin
       .from('profiles')
       .update({
         plan: planType,
         plan_expires_at: expiresAt.toISOString(),
       })
-      .eq('id', userId);
+      .eq('id', userId)
+      .select('email')
+      .single();
 
     if (profileError) {
       console.error('Profile Update Error:', profileError);
       throw profileError;
+    }
+
+    // 5. Automated Email Triggers
+    if (updatedProfile?.email) {
+      const formattedExpiryDate = expiresAt.toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+
+      // User Confirmation Email
+      await sendPlanPurchaseEmail(
+        updatedProfile.email,
+        planType,
+        amount,
+        formattedExpiryDate
+      );
+
+      // Admin Alert Email -> Sent to support@ilovefiles.in
+      await sendAdminPaymentNotification({
+        userEmail: updatedProfile.email,
+        planName: planType,
+        amount: amount,
+        paymentId: razorpay_payment_id,
+      });
     }
 
     return NextResponse.json({ success: true });

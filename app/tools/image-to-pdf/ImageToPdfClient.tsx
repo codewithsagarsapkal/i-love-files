@@ -52,19 +52,30 @@ export default function ImageToPdfClient() {
   };
 
   // Limit Check Logic
+  // Guest Auto-Reset + Limit Check Logic
   const checkAndConsumeLimit = async (count: number = 1): Promise<boolean> => {
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
-      const GUEST_IMAGE_LIMIT = 10;
-      const usage = parseInt(localStorage.getItem('ilovefiles_guest_image_usage') || '0', 10);
+      const GUEST_LIMIT = 5;
+      const today = new Date().toISOString().split('T')[0];
       
-      if (usage >= GUEST_IMAGE_LIMIT) {
-        setLimitMessage('Free guest limit reached. Please log in to continue.');
+      const storedDate = localStorage.getItem('ilovefiles_guest_pdf_date');
+      let usage = parseInt(localStorage.getItem('ilovefiles_guest_pdf_usage') || '0', 10);
+
+      // Agar date badal gayi hai toh usage 0 reset karo
+      if (storedDate !== today) {
+        usage = 0;
+        localStorage.setItem('ilovefiles_guest_pdf_date', today);
+      }
+      
+      if (usage >= GUEST_LIMIT) {
+        setLimitMessage('Free guest daily limit reached (5/5). Please log in for up to 20 free daily uses.');
         setShowUpgradeModal(true);
         return false;
       }
-      localStorage.setItem('ilovefiles_guest_image_usage', (usage + count).toString());
+
+      localStorage.setItem('ilovefiles_guest_pdf_usage', (usage + 1).toString());
       return true;
     }
 
@@ -72,7 +83,7 @@ export default function ImageToPdfClient() {
       const response = await fetch('/api/check-limit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id, type: 'image', count }),
+        body: JSON.stringify({ userId: user.id, type: 'pdf', count }),
       });
       const data = await response.json();
       

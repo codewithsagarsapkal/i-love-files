@@ -12,7 +12,6 @@ import { useRouter } from 'next/navigation';
 export default function UserDashboardPage() {
   const [user, setUser] = useState<any>(null);
   const [profile, setProfile] = useState<any>(null);
-  const [usage, setUsage] = useState<any>(null);
   const [payments, setPayments] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [loggingOut, setLoggingOut] = useState(false);
@@ -41,25 +40,24 @@ export default function UserDashboardPage() {
           .single();
 
         if (profileData) {
+          const today = new Date().toISOString().split('T')[0];
+          
+          // 🔄 AUTO RESET LOGIC: Agar Naya Din hai toh UI + DB dono me instant 0 reset karo
+          if (profileData.last_reset_date !== today) {
+            profileData.daily_usage = 0;
+            profileData.last_reset_date = today;
+
+            // Background DB update
+            await supabase
+              .from('profiles')
+              .update({ daily_usage: 0, last_reset_date: today })
+              .eq('id', session.user.id);
+          }
+
           setProfile(profileData);
         }
 
-        // 3. Fetch Today's Usage
-        const today = new Date().toISOString().split('T')[0];
-        const { data: usageData } = await supabase
-          .from('user_usage')
-          .select('*')
-          .eq('user_id', session.user.id)
-          .eq('date', today)
-          .single();
-
-        if (usageData) {
-          setUsage(usageData);
-        } else {
-          setUsage({ count: 0 });
-        }
-
-        // 4. Fetch Payment History
+        // 3. Fetch Payment History
         const { data: paymentData } = await supabase
           .from('payments')
           .select('*')
@@ -197,8 +195,8 @@ export default function UserDashboardPage() {
   
   const isPro = profile?.is_pro || (isNotFree && !isExpired);
 
-  const currentUsageCount = profile?.daily_usage ?? usage?.count ?? 0;
-  const maxFreeLimit = 5;
+  const currentUsageCount = profile?.daily_usage ?? 0;
+  const maxFreeLimit = 20;
   const usagePercentage = isPro ? 0 : Math.min((currentUsageCount / maxFreeLimit) * 100, 100);
 
   return (
@@ -243,7 +241,7 @@ export default function UserDashboardPage() {
             
             <div className="text-center space-y-1">
               <h3 className="text-sm font-bold text-white truncate">
-                {profile?.full_name || user?.email?.split('@')[0]}
+                {user?.email ? user.email.split('@')[0] : 'User'}
               </h3>
               <p className="text-xs text-gray-400 truncate">{user?.email}</p>
             </div>
@@ -291,7 +289,7 @@ export default function UserDashboardPage() {
 
             {!isPro && (
               <Link
-                href="/#pricing"
+                href="/pricing"
                 className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 text-white text-xs font-bold hover:opacity-90 transition-all shadow-lg shadow-amber-600/30 flex items-center gap-1.5"
               >
                 <Zap className="w-4 h-4 fill-white" />
@@ -410,7 +408,7 @@ export default function UserDashboardPage() {
             </Link>
 
             <Link 
-              href="/#pricing"
+              href="/pricing"
               className="p-3 rounded-xl glass-card hover:bg-white/10 border border-white/5 transition-all flex flex-col gap-2 group"
             >
               <div className="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-400 group-hover:scale-110 transition-transform">

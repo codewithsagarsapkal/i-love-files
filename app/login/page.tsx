@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
-import { Mail, KeyRound, Loader2, ArrowLeft, Sparkles } from 'lucide-react';
+import { Mail, Loader2, ArrowLeft, Sparkles } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -35,7 +35,7 @@ export default function LoginPage() {
     }
   };
 
-  // Step 2: Verify OTP and Upsert Profile (with Email)
+  // Step 2: Verify OTP
   const handleVerifyOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -54,22 +54,22 @@ export default function LoginPage() {
     }
 
     if (data?.user) {
-      // Profile table mein upsert karein (email ke sath)
-      const { error: profileError } = await supabase
-        .from('profiles')
-        .upsert({
-          id: data.user.id,
-          full_name: email.split('@')[0], 
-          email: email, // IMPORTANT: Email save karna zaroori hai
-          role: 'user',
-          is_admin: email === 'hello@technosagar.in' ? true : false,
-        }, { onConflict: 'id' });
-
-      if (profileError) {
-        console.error('Profile save error:', profileError.message);
+      // Trigger API route to handle welcome email sending once per user
+      try {
+        await fetch('/api/send-welcome', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            email: data.user.email,
+            userId: data.user.id
+          }),
+        });
+      } catch (emailErr) {
+        console.error('Failed to trigger welcome email endpoint:', emailErr);
       }
     }
 
+    // Direct redirect to dashboard
     router.push('/dashboard');
     router.refresh();
   };
