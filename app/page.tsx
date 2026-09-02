@@ -6,7 +6,8 @@ import {
   Minimize2, RefreshCw, Maximize2, ShieldAlert, 
   Combine, Scissors, Image as ImageIcon, FileText, 
   Sparkles, ArrowRight, Lock, Unlock, FileArchive, 
-  Layers, Trash2, Edit3, FileType, ShieldCheck, Zap, HardDrive
+  Layers, Trash2, Edit3, FileType, ShieldCheck, Zap,
+  HelpCircle, ChevronDown, CheckCircle2, Cpu, LockKeyhole
 } from 'lucide-react';
 
 export default function Home() {
@@ -123,22 +124,36 @@ export default function Home() {
     }
   ];
 
-  // Schema.org Structured Data for Google Rich Snippets
+  // FAQ Content Array
+  const faqs = [
+    {
+      q: "Are my sensitive files uploaded to your servers?",
+      a: "Absolutely not. All processing happens 100% locally inside your web browser using WebAssembly. Your documents and photos never cross over the internet or touch any remote server, guaranteeing absolute privacy."
+    },
+    {
+      q: "Is there any daily limit or subscription cost?",
+      a: "Zero limits and zero fees. You can process unlimited files, compress images to any target size, and merge endless PDF pages without paying a single rupee or creating an account."
+    },
+    {
+      q: "How does ILoveFiles process files so quickly?",
+      a: "Because your files aren't uploaded or downloaded over slow internet connections, your computer's own CPU handles the tasks directly. This results in instant, zero-latency execution."
+    },
+    {
+      q: "Can I use ILoveFiles on mobile or offline?",
+      a: "Yes! ILoveFiles is fully responsive for Mobile/Tablet devices. Once the page is loaded, most processing tools will function even without an active internet connection."
+    }
+  ];
+
+  // Structured Data Schema
   const webAppSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
     "name": "I Love Files",
     "url": "https://ilovefiles.in",
-    "description": "Fast, private and modern image compressor, converter, and PDF tools in your browser without server upload.",
+    "description": "Fast, private and modern 100% free image compressor, converter, and PDF tools in your browser without server upload or daily limits.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "All",
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "INR",
-      "lowPrice": "0",
-      "highPrice": "599",
-      "offerCount": "4"
-    }
+    "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "0" }
   };
 
   const itemListSchema = {
@@ -153,43 +168,44 @@ export default function Home() {
     }))
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(item => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": { "@type": "Answer", "text": item.a }
+    }))
+  };
+
   return (
     <>
-      {/* Google Structured Data Script Inject */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
         
         {/* HERO SECTION */}
         <section className="text-center space-y-6 pt-8">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs sm:text-sm text-violet-300 border border-violet-500/30">
-            <Sparkles className="w-4 h-4 text-violet-400" />
-            <span>100% Secure • Private • Runs Directly in Browser</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs sm:text-sm text-violet-600 dark:text-violet-300 border border-violet-500/30">
+            <Sparkles className="w-4 h-4 text-violet-500 dark:text-violet-400" />
+            <span>100% Free • No Registration Required • Runs Directly in Browser</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-tight">
-            All-In-One <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-400 via-pink-400 to-indigo-400">Image & PDF Tools</span> Workspace
+          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white max-w-4xl mx-auto leading-tight">
+            All-In-One <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 via-pink-600 to-indigo-600 dark:from-violet-400 dark:via-pink-400 dark:to-indigo-400">Free Image & PDF Tools</span> Workspace
           </h1>
 
-          <p className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto">
-            Process unlimited files locally without uploading to server. Compress, convert, merge, and edit instantly with extreme speed.
+          <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg max-w-2xl mx-auto font-normal">
+            Process unlimited files locally without uploading to server. Compress, convert, merge, and edit instantly with zero limits.
           </p>
 
-          <div className="flex flex-wrap justify-center gap-4 pt-4">
+          <div className="flex justify-center gap-4 pt-4">
             <a href="#tools" className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white font-semibold hover:opacity-90 transition-all shadow-lg shadow-violet-600/30 flex items-center gap-2">
-              <span>Explore Tools</span>
+              <span>Explore All Free Tools</span>
               <ArrowRight className="w-4 h-4" />
             </a>
-            <Link href="/pricing" className="px-8 py-3.5 rounded-xl glass-card text-white font-semibold hover:bg-white/10 transition-all border border-white/10">
-              View Pricing
-            </Link>
           </div>
         </section>
 
@@ -199,12 +215,12 @@ export default function Home() {
           {/* IMAGE TOOLS */}
           <div className="space-y-6">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-pink-500/10 text-pink-400">
+              <div className="p-2 rounded-lg bg-pink-500/10 text-pink-600 dark:text-pink-400">
                 <ImageIcon className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-white">Image Processing Tools</h2>
-                <p className="text-xs text-gray-400">Super fast client-side image editing and format conversion</p>
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Image Processing Tools</h2>
+                <p className="text-sm font-normal text-gray-600 dark:text-gray-400">Super fast client-side image editing and format conversion</p>
               </div>
             </div>
 
@@ -212,22 +228,26 @@ export default function Home() {
               {imageTools.map((tool, idx) => {
                 const Icon = tool.icon;
                 return (
-                  <Link key={idx} href={tool.link} className="glass-card glass-card-hover p-6 flex flex-col justify-between group">
+                  <Link 
+                    key={idx} 
+                    href={tool.link} 
+                    className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/50 dark:hover:border-violet-500/50 shadow-sm hover:shadow-md dark:shadow-none transition-all flex flex-col justify-between group"
+                  >
                     <div className="space-y-4">
                       <div className="flex justify-between items-start">
-                        <div className="p-3 rounded-xl bg-violet-500/10 text-violet-400 group-hover:scale-110 transition-transform">
+                        <div className="p-3 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform">
                           <Icon className="w-6 h-6" />
                         </div>
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-white/5 text-violet-300 border border-white/10">
+                        <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 text-violet-700 dark:text-violet-300 border border-gray-200 dark:border-white/10">
                           {tool.badge}
                         </span>
                       </div>
                       <div>
-                        <h3 className="text-lg font-semibold text-white group-hover:text-violet-300 transition-colors">{tool.name}</h3>
-                        <p className="text-xs text-gray-400 mt-2 line-clamp-2 leading-relaxed">{tool.desc}</p>
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors">{tool.name}</h3>
+                        <p className="text-sm font-normal text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">{tool.desc}</p>
                       </div>
                     </div>
-                    <div className="mt-6 flex items-center gap-1 text-xs font-semibold text-violet-400 group-hover:translate-x-1 transition-transform">
+                    <div className="mt-6 flex items-center gap-1 text-xs font-semibold text-violet-600 dark:text-violet-400 group-hover:translate-x-1 transition-transform">
                       <span>Open Tool</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
@@ -240,12 +260,12 @@ export default function Home() {
           {/* PDF TOOLS */}
           <div className="space-y-6 pt-6">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-400">
+              <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
                 <FileText className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-white">PDF Utility Tools</h2>
-                <p className="text-xs text-gray-400">Combine, split, edit, compress and convert PDF documents</p>
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">PDF Utility Tools</h2>
+                <p className="text-sm font-normal text-gray-600 dark:text-gray-400">Combine, split, edit, compress and convert PDF documents</p>
               </div>
             </div>
 
@@ -253,22 +273,26 @@ export default function Home() {
               {pdfTools.map((tool, idx) => {
                 const Icon = tool.icon;
                 return (
-                  <Link key={idx} href={tool.link} className="glass-card glass-card-hover p-6 flex flex-col justify-between group">
+                  <Link 
+                    key={idx} 
+                    href={tool.link} 
+                    className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-indigo-500/50 dark:hover:border-indigo-500/50 shadow-sm hover:shadow-md dark:shadow-none transition-all flex flex-col justify-between group"
+                  >
                     <div className="space-y-4">
                       <div className="flex justify-between items-start">
-                        <div className="p-3 rounded-xl bg-indigo-500/10 text-indigo-400 group-hover:scale-110 transition-transform">
+                        <div className="p-3 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform">
                           <Icon className="w-6 h-6" />
                         </div>
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-white/5 text-indigo-300 border border-white/10">
+                        <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 text-indigo-700 dark:text-indigo-300 border border-gray-200 dark:border-white/10">
                           {tool.badge}
                         </span>
                       </div>
                       <div>
-                        <h3 className="text-lg font-semibold text-white group-hover:text-indigo-300 transition-colors">{tool.name}</h3>
-                        <p className="text-xs text-gray-400 mt-2 line-clamp-2 leading-relaxed">{tool.desc}</p>
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">{tool.name}</h3>
+                        <p className="text-sm font-normal text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">{tool.desc}</p>
                       </div>
                     </div>
-                    <div className="mt-6 flex items-center gap-1 text-xs font-semibold text-indigo-400 group-hover:translate-x-1 transition-transform">
+                    <div className="mt-6 flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform">
                       <span>Open Tool</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>
@@ -280,45 +304,85 @@ export default function Home() {
 
         </section>
 
-        {/* SEO CONTENT & FEATURES SECTION */}
-        <section className="pt-12 border-t border-white/10 space-y-12">
-          <div className="text-center space-y-3">
-            <h2 className="text-3xl font-bold text-white">Why Choose I Love Files?</h2>
-            <p className="text-gray-400 text-sm max-w-2xl mx-auto">
-              Fastest, most secure WebAssembly & WebGPU powered browser tools for all your document & image processing needs.
+        {/* IMPROVED FEATURES SECTION */}
+        <section className="pt-16 border-t border-gray-200 dark:border-white/10 space-y-12">
+          <div className="text-center space-y-4 max-w-3xl mx-auto">
+            <span className="text-xs font-bold uppercase tracking-widest text-violet-600 dark:text-violet-400 bg-violet-500/10 px-3 py-1 rounded-full">
+              Engineered for Privacy
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">
+              Why Choose <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">I Love Files?</span>
+            </h2>
+            <p className="text-gray-600 dark:text-gray-400 text-sm sm:text-base font-normal">
+              Say goodbye to risky server uploads and annoying daily limits. Modern WebAssembly tech powers complete client-side processing right in your browser.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="glass-card p-6 space-y-3">
-              <div className="p-3 w-fit rounded-xl bg-violet-500/10 text-violet-400">
-                <ShieldCheck className="w-6 h-6" />
+            <div className="p-8 rounded-3xl bg-gradient-to-b from-violet-500/5 to-transparent bg-white dark:bg-white/[0.02] border border-gray-200/90 dark:border-white/5 relative overflow-hidden group hover:border-violet-500/40 transition-all">
+              <div className="p-4 w-fit rounded-2xl bg-violet-500/10 text-violet-600 dark:text-violet-400 mb-6 group-hover:scale-110 transition-transform">
+                <LockKeyhole className="w-7 h-7" />
               </div>
-              <h3 className="text-lg font-semibold text-white">100% Client-Side Privacy</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Your files never touch remote servers. All compression, conversion, merging, and editing happen right inside your browser memory.
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Zero Server Uploads</h3>
+              <p className="text-sm font-normal text-gray-600 dark:text-gray-400 leading-relaxed">
+                Your financial reports, passport photos, and sensitive PDFs never leave your hardware. Everything runs within local browser RAM.
               </p>
             </div>
 
-            <div className="glass-card p-6 space-y-3">
-              <div className="p-3 w-fit rounded-xl bg-pink-500/10 text-pink-400">
-                <Zap className="w-6 h-6" />
+            <div className="p-8 rounded-3xl bg-gradient-to-b from-pink-500/5 to-transparent bg-white dark:bg-white/[0.02] border border-gray-200/90 dark:border-white/5 relative overflow-hidden group hover:border-pink-500/40 transition-all">
+              <div className="p-4 w-fit rounded-2xl bg-pink-500/10 text-pink-600 dark:text-pink-400 mb-6 group-hover:scale-110 transition-transform">
+                <Zap className="w-7 h-7" />
               </div>
-              <h3 className="text-lg font-semibold text-white">Lightning Fast Speed</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Say goodbye to upload and download waiting times. Process multi-megabyte PDFs and batch images in milliseconds.
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Instant Execution</h3>
+              <p className="text-sm font-normal text-gray-600 dark:text-gray-400 leading-relaxed">
+                Eliminate waiting times. Compress, convert, or merge gigabytes of files instantly without waiting for network transfers.
               </p>
             </div>
 
-            <div className="glass-card p-6 space-y-3">
-              <div className="p-3 w-fit rounded-xl bg-indigo-500/10 text-indigo-400">
-                <HardDrive className="w-6 h-6" />
+            <div className="p-8 rounded-3xl bg-gradient-to-b from-indigo-500/5 to-transparent bg-white dark:bg-white/[0.02] border border-gray-200/90 dark:border-white/5 relative overflow-hidden group hover:border-indigo-500/40 transition-all">
+              <div className="p-4 w-fit rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 mb-6 group-hover:scale-110 transition-transform">
+                <Cpu className="w-7 h-7" />
               </div>
-              <h3 className="text-lg font-semibold text-white">No File Size Limitations</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Pro members get zero restriction on file count or size. Effortlessly convert HEIC photos, compress PDFs, and organize multi-page docs.
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Browser-Native WASM</h3>
+              <p className="text-sm font-normal text-gray-600 dark:text-gray-400 leading-relaxed">
+                Powered by compiled C++ & Rust WebAssembly modules to give you desktop-grade compression performance inside modern web apps.
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* ACCORDION FAQ SECTION */}
+        <section className="space-y-8 max-w-4xl mx-auto pt-4">
+          <div className="text-center space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              <HelpCircle className="w-4 h-4" />
+              <span>Got Questions?</span>
+            </div>
+            <h3 className="text-3xl font-extrabold text-gray-900 dark:text-white">
+              Frequently Asked Questions
+            </h3>
+            <p className="text-sm font-normal text-gray-600 dark:text-gray-400">
+              Everything you need to know about our browser tools and privacy model.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => (
+              <details 
+                key={idx} 
+                className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer"
+              >
+                <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[14px] sm:text-[16px] list-none">
+                  <span>{faq.q}</span>
+                  <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+                    <ChevronDown className="w-5 h-5" />
+                  </span>
+                </summary>
+                <p className="mt-4 text-sm font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
           </div>
         </section>
 

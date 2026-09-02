@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import EditPdfClient from './EditPdfClient';
 
 export const metadata: Metadata = {
-  title: 'Edit PDF Online Free',
+  title: 'Free PDF Editor Online',
   description: 'Edit PDF files online for free. Add text, images, shapes, emojis, draw freehand, and adjust positions effortlessly. The best free alternative to Sejda, Canva, and iLovePDF.',
   alternates: {
     canonical: 'https://ilovefiles.in/tools/edit-pdf',
   },
   openGraph: {
-    title: 'Edit PDF Online Free - ILoveFiles',
+    title: 'Free PDF Editor Online | iLoveFiles',
     description: 'Edit PDF text online, add images, draw annotations, and insert shapes directly in your browser with zero registration required.',
     url: 'https://ilovefiles.in/tools/edit-pdf',
     type: 'website',

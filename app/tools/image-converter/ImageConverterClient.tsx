@@ -7,8 +7,16 @@ import {
   ArrowLeft, Sparkles, Image as ImageIcon, Zap,
   ShieldCheck, HelpCircle, CheckCircle2, ChevronDown, Lock, Layers, FileImage
 } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
-import UpgradeModal from '@/components/UpgradeModal';
+import AdBanner from '@/components/AdBanner'; // AdBanner Component Import
+
+// 🔴 APNI ADSENSE SLOT IDs YAHA ADD KAREIN
+const AD_SLOTS = {
+  ACTION_BANNER: '8432264569',
+  MIDDLE_BANNER: '3076101302',
+};
+
+// Toggle for Ads Visibility
+const SHOW_ADS = false; // Live hone par true kar dein
 
 interface ConvertedImage {
   id: string;
@@ -29,15 +37,9 @@ export default function ImageConverterClient() {
   const [images, setImages] = useState<ConvertedImage[]>([]);
   const [targetFormat, setTargetFormat] = useState<OutputFormat>('png');
   const [isConvertingAll, setIsConvertingAll] = useState(false);
-  const [isCheckingLimit, setIsCheckingLimit] = useState(false);
   const [isZipping, setIsZipping] = useState(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-  
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [limitMessage, setLimitMessage] = useState('');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const supabase = createClient();
 
   const formatSize = (bytes: number) => {
     if (bytes === 0) return '0 Bytes';
@@ -45,52 +47,6 @@ export default function ImageConverterClient() {
     const sizes = ['Bytes', 'KB', 'MB', 'GB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-  };
-
-  // Limit Check with Auto-Reset Logic for Guests
-  const checkAndConsumeLimit = async (count: number = 1): Promise<boolean> => {
-    const { data: { user } } = await supabase.auth.getUser();
-
-    if (!user) {
-      const GUEST_LIMIT = 5;
-      const today = new Date().toISOString().split('T')[0];
-      const storedDate = localStorage.getItem('ilovefiles_guest_converter_date');
-      let usage = parseInt(localStorage.getItem('ilovefiles_guest_converter_usage') || '0', 10);
-
-      if (storedDate !== today) {
-        usage = 0;
-        localStorage.setItem('ilovefiles_guest_converter_date', today);
-        localStorage.setItem('ilovefiles_guest_converter_usage', '0');
-      }
-
-      if (usage >= GUEST_LIMIT) {
-        setLimitMessage('Free guest daily limit reached (5/5). Please log in for up to 20 free daily conversions.');
-        setShowUpgradeModal(true);
-        return false;
-      }
-
-      localStorage.setItem('ilovefiles_guest_converter_usage', (usage + count).toString());
-      return true;
-    }
-
-    try {
-      const response = await fetch('/api/check-limit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id, type: 'image_converter', count }),
-      });
-      const data = await response.json();
-      
-      if (!data.allowed) {
-        setLimitMessage(data.message || 'Daily limit reached. Please upgrade to continue.');
-        setShowUpgradeModal(true);
-        return false;
-      }
-      return true;
-    } catch (e) {
-      console.error('Limit check failed', e);
-      return true;
-    }
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -109,6 +65,7 @@ export default function ImageConverterClient() {
     });
 
     setImages((prev) => [...prev, ...newImages]);
+    if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const convertSingleImage = (imgItem: ConvertedImage, format: OutputFormat): Promise<ConvertedImage> => {
@@ -168,18 +125,8 @@ export default function ImageConverterClient() {
     });
   };
 
-  const processConversion = async (skipLimitCheck = false) => {
+  const processConversion = async () => {
     if (images.length === 0 || isConvertingAll) return;
-
-    setIsCheckingLimit(true);
-    if (!skipLimitCheck) {
-      const canProceed = await checkAndConsumeLimit(images.length);
-      if (!canProceed) {
-        setIsCheckingLimit(false);
-        return;
-      }
-    }
-    setIsCheckingLimit(false);
 
     setIsConvertingAll(true);
     setImages((prev) => prev.map((img) => ({ ...img, isProcessing: true })));
@@ -257,60 +204,67 @@ export default function ImageConverterClient() {
   };
 
   const removeImage = (id: string) => {
-    setImages((prev) => prev.filter((img) => img.id !== id));
+    setImages((prev) => {
+      const filtered = prev.filter((img) => img.id !== id);
+      const removedItem = prev.find((img) => img.id === id);
+      if (removedItem?.previewUrl) URL.revokeObjectURL(removedItem.previewUrl);
+      if (removedItem?.convertedUrl) URL.revokeObjectURL(removedItem.convertedUrl);
+      return filtered;
+    });
   };
 
   const clearAll = () => {
+    images.forEach((img) => {
+      if (img.previewUrl) URL.revokeObjectURL(img.previewUrl);
+      if (img.convertedUrl) URL.revokeObjectURL(img.convertedUrl);
+    });
     setImages([]);
-  };
-
-  const toggleFaq = (index: number) => {
-    setOpenFaq(openFaq === index ? null : index);
+    if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const faqs = [
     {
-      question: "How to convert images using I Love Files Image Converter?",
-      answer: "Upload your images (JPG, PNG, WebP, etc.) into I Love Files, select your desired output format (PNG, JPG, WEBP, or ICO), and click the 'Convert Images' button. Once converted, download files individually or as a single ZIP folder."
+      q: "How to convert images using I Love Files Image Converter?",
+      a: "Upload your images (JPG, PNG, WebP, etc.) into I Love Files, select your desired output format (PNG, JPG, WEBP, or ICO), and click the 'Convert' button. Once converted, download files individually or as a single ZIP folder."
     },
     {
-      question: "Can I convert WebP to JPG, WEBP to PNG, or JPG to PNG for free?",
-      answer: "Yes! I Love Files allows unlimited free conversion between all popular image formats including WEBP to JPG, WEBP to PNG, JPEG to PNG, PNG to JPG, and PNG to ICO without quality loss."
+      q: "Can I convert WebP to JPG, WEBP to PNG, or JPG to PNG for free?",
+      a: "Yes! I Love Files allows unlimited free conversion between all popular image formats including WEBP to JPG, WEBP to PNG, JPEG to PNG, PNG to JPG, and PNG to ICO without quality loss."
     },
     {
-      question: "Is high resolution and 4K image quality preserved during conversion?",
-      answer: "Absolutely. I Love Files HD image converter uses browser-native high quality rendering engine to preserve maximum resolution, color depth, and sharpness even for 4K images and 3000x3000px photos."
+      q: "Is high resolution and 4K image quality preserved during conversion?",
+      a: "Absolutely. I Love Files HD image converter uses browser-native high quality rendering engine to preserve maximum resolution, color depth, and sharpness even for 4K images and 3000x3000px photos."
     },
     {
-      question: "Are my uploaded photos safe and private on I Love Files?",
-      answer: "Yes, 100% private and secure. All image conversion happens locally inside your browser memory. Your files are never uploaded to any cloud server or stored anywhere."
+      q: "Are my uploaded photos safe and private on I Love Files?",
+      a: "Yes, 100% private and secure. All image conversion happens locally inside your browser memory. Your files are never uploaded to any cloud server or stored anywhere."
     },
     {
-      question: "Can I convert images to PDF or Vector format?",
-      answer: "I Love Files provides dedicated tools for Image to PDF conversion and Vector graphics. You can convert any uploaded JPG or PNG image into PDF document format instantly using our Image to PDF Converter."
+      q: "Can I convert images to PDF or Vector format?",
+      a: "I Love Files provides dedicated tools for Image to PDF conversion and Vector graphics. You can convert any uploaded JPG or PNG image into PDF document format instantly using our Image to PDF Converter."
     },
     {
-      question: "Why should I use I Love Files over other online image converters?",
-      answer: "Unlike traditional converters that require waiting for server uploads, I Love Files processes files instantly inside your web browser. It is faster, completely private, watermark-free, and works on PC, mobile, and tablets seamlessly."
+      q: "Why should I use I Love Files over other online image converters?",
+      a: "Unlike traditional converters that require waiting for server uploads, I Love Files processes files instantly inside your web browser. It is faster, completely private, watermark-free, and works on PC, mobile, and tablets seamlessly."
     }
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 text-gray-900 dark:text-gray-100">
       
-      {/* HEADER */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      {/* TOOL HEADER */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Link href="/" className="p-2.5 rounded-xl glass-card hover:bg-white/10 text-gray-300 transition-all">
+          <Link href="/" className="p-2.5 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/50 text-gray-700 dark:text-gray-300 transition-all shadow-sm">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
               <span>Universal Image Converter</span>
-              <Sparkles className="w-5 h-5 text-violet-400" />
+              <Sparkles className="w-5 h-5 text-violet-500" />
             </h1>
-            <p className="text-xs text-gray-400 mt-1">
-              Convert JPG, PNG, WEBP, ICO & HD images instantly with zero quality loss.
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 mt-1 font-normal">
+              Convert JPG, PNG, WEBP, ICO & HD images instantly with zero quality loss on <span className="text-violet-600 dark:text-violet-400 font-semibold">ilovefiles</span>.
             </p>
           </div>
         </div>
@@ -318,10 +272,10 @@ export default function ImageConverterClient() {
         {images.length > 0 && (
           <button 
             onClick={clearAll}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-semibold hover:bg-red-500/25 transition-all"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
           >
             <Trash2 className="w-4 h-4" />
-            <span>Clear All Files</span>
+            <span>Clear All</span>
           </button>
         )}
       </div>
@@ -330,7 +284,7 @@ export default function ImageConverterClient() {
       {images.length === 0 ? (
         <div 
           onClick={() => fileInputRef.current?.click()}
-          className="glass-card border-2 border-dashed border-violet-500/30 hover:border-violet-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-violet-950/10 group space-y-4"
+          className="bg-white dark:bg-white/[0.02] border-2 border-dashed border-violet-500/30 hover:border-violet-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-violet-50 dark:hover:bg-violet-950/10 group flex flex-col items-center justify-center gap-4 shadow-sm min-h-[260px]"
         >
           <input 
             type="file" 
@@ -340,27 +294,30 @@ export default function ImageConverterClient() {
             accept="image/*" 
             className="hidden" 
           />
-          <div className="w-16 h-16 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center mx-auto text-violet-400 group-hover:scale-110 transition-transform">
-            <Upload className="w-8 h-8" />
+          
+          <div className="w-16 h-16 shrink-0 min-w-[64px] min-h-[64px] rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform">
+            <Upload className="w-8 h-8 shrink-0" />
           </div>
+
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-white">Click or Drag & Drop Images Here</h3>
-            <p className="text-xs text-gray-400">Supports PNG, JPG, JPEG, WebP, GIF, BMP, HEIC (Batch convert up to 4K resolution)</p>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white">Click or Drag & Drop Images Here</h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">Supports PNG, JPG, JPEG, WebP, GIF, BMP, HEIC (Batch convert up to 4K resolution)</p>
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
-            <Zap className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
-            <span>100% Private Browser Conversion • No Upload Needed</span>
+
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs text-gray-700 dark:text-gray-300">
+            <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
+            <span>100% Free & Secure browser conversion — No uploads needed</span>
           </div>
         </div>
       ) : (
         <div className="space-y-6">
           
           {/* FORMAT CONTROLS */}
-          <div className="glass-card p-6 space-y-6">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl shadow-sm space-y-5">
+            <div className="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4 pb-4 border-b border-gray-100 dark:border-white/5">
               
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider block">
+                <label className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider block">
                   Select Output Format
                 </label>
                 <div className="flex flex-wrap items-center gap-2">
@@ -373,10 +330,10 @@ export default function ImageConverterClient() {
                     <button
                       key={fmt.id}
                       onClick={() => handleFormatChange(fmt.id as OutputFormat)}
-                      className={`px-4 py-2.5 rounded-xl text-xs font-semibold transition-all border flex flex-col items-start ${
+                      className={`px-4 py-2 rounded-xl text-xs font-semibold transition-all border flex flex-col items-start ${
                         targetFormat === fmt.id
                           ? 'bg-violet-600 border-violet-500 text-white shadow-lg shadow-violet-600/30'
-                          : 'glass-card text-gray-400 hover:text-white border-white/10'
+                          : 'bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white border-gray-200 dark:border-white/10'
                       }`}
                     >
                       <span className="font-bold">{fmt.label}</span>
@@ -386,12 +343,12 @@ export default function ImageConverterClient() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 w-full xl:w-auto justify-end">
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2.5 rounded-xl glass-card hover:bg-white/10 text-xs font-semibold text-gray-300 transition-all border border-white/10 flex items-center gap-2"
+                  className="px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-xs font-semibold text-gray-700 dark:text-gray-300 transition-all border border-gray-200 dark:border-white/10 flex items-center gap-1.5"
                 >
-                  <Upload className="w-4 h-4" />
+                  <Upload className="w-3.5 h-3.5" />
                   <span>Add More</span>
                 </button>
                 <input 
@@ -405,117 +362,147 @@ export default function ImageConverterClient() {
 
                 <button
                   onClick={() => processConversion()}
-                  disabled={isConvertingAll || isCheckingLimit || images.length === 0}
-                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-all duration-300 ease-in-out active:scale-95 disabled:active:scale-100 flex items-center gap-2 disabled:opacity-50 shadow-md shadow-violet-600/30"
+                  disabled={isConvertingAll || images.length === 0}
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center gap-2 disabled:opacity-50 shadow-lg shadow-violet-600/20"
                 >
-                  <RefreshCw className={`w-4 h-4 ${(isConvertingAll || isCheckingLimit) ? 'animate-spin' : ''}`} />
-                  <span>{(isConvertingAll || isCheckingLimit) ? 'Converting...' : `Convert to ${targetFormat.toUpperCase()}`}</span>
+                  <RefreshCw className={`w-4 h-4 ${isConvertingAll ? 'animate-spin' : ''}`} />
+                  <span>{isConvertingAll ? 'Converting...' : `Convert to ${targetFormat.toUpperCase()}`}</span>
                 </button>
+
+                {images.some(img => img.convertedUrl) && (
+                  <button
+                    onClick={downloadAllAsZip}
+                    disabled={isZipping}
+                    className="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 transition-all flex items-center gap-2 shadow-lg shadow-emerald-600/30 disabled:opacity-50"
+                  >
+                    <Archive className={`w-4 h-4 ${isZipping ? 'animate-bounce' : ''}`} />
+                    <span>{isZipping ? 'Creating ZIP...' : 'Download All ZIP'}</span>
+                  </button>
+                )}
               </div>
 
             </div>
           </div>
 
-          <div className="flex justify-between items-center">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <ImageIcon className="w-5 h-5 text-violet-400" />
-              <span>Images List ({images.length})</span>
-            </h2>
+          {/* AD SLOT 1: BELOW TOOL CONTROLS */}
+          {SHOW_ADS && (
+            <div className="w-full flex flex-col items-center justify-center">
+              <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+                Advertisement
+              </div>
+              <AdBanner
+                key="tool-action-horizontal-ad"
+                slotId={AD_SLOTS.ACTION_BANNER}
+                className="w-full h-[90px] sm:h-[120px]"
+                format="horizontal"
+              />
+            </div>
+          )}
 
-            <button
-              onClick={downloadAllAsZip}
-              disabled={isZipping || images.some(img => !img.convertedUrl)}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-violet-600 text-white text-xs font-semibold hover:opacity-90 transition-all shadow-lg shadow-pink-600/20 flex items-center gap-2 disabled:opacity-50"
-            >
-              <Archive className={`w-4 h-4 ${isZipping ? 'animate-bounce' : ''}`} />
-              <span>{isZipping ? 'Creating ZIP...' : 'Download All as ZIP'}</span>
-            </button>
-          </div>
+          {/* PREVIEW GRID */}
+          <div className="space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+              Uploaded Images ({images.length})
+            </h3>
 
-          {/* GRID PREVIEW */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {images.map((img) => (
-              <div key={img.id} className="glass-card p-3 rounded-2xl flex flex-col justify-between space-y-3 relative group border border-white/10 hover:border-violet-500/40 transition-all">
-                
-                <div className="w-full h-32 rounded-xl overflow-hidden bg-black/40 border border-white/10 relative flex items-center justify-center">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img.previewUrl} alt={img.file.name} className="w-full h-full object-cover" />
-                  <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-black/70 border border-white/10 text-[10px] font-bold text-gray-200 uppercase">
-                    {img.originalFormat}
-                  </span>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+              {images.map((img) => (
+                <div 
+                  key={img.id} 
+                  className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-3 rounded-2xl relative group hover:border-violet-500/50 transition-all space-y-2 flex flex-col justify-between shadow-sm"
+                >
                   <button
                     onClick={() => removeImage(img.id)}
-                    className="absolute top-2 right-2 p-1.5 rounded-lg bg-red-500/80 text-white hover:bg-red-600 transition-all opacity-90 sm:opacity-0 group-hover:opacity-100"
-                    title="Remove Image"
+                    className="absolute top-2 right-2 p-1 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-600 dark:text-red-400 transition-all border border-red-500/30 z-10"
+                    title="Remove"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-3 h-3" />
                   </button>
-                </div>
 
-                <div className="space-y-1">
-                  <h4 className="text-xs font-semibold text-white truncate" title={img.file.name}>
-                    {img.file.name}
-                  </h4>
-                  <p className="text-[11px] text-gray-400">
-                    Original: <span className="text-gray-300 font-medium">{formatSize(img.originalSize)}</span>
-                  </p>
-                </div>
+                  <div className="w-full aspect-square rounded-xl bg-gray-100 dark:bg-black/40 overflow-hidden border border-gray-200 dark:border-white/10 flex items-center justify-center p-1 relative">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img 
+                      src={img.previewUrl} 
+                      alt={img.file.name} 
+                      className="max-h-full max-w-full object-contain rounded" 
+                    />
+                    <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded-md bg-black/70 border border-white/10 text-[9px] font-bold text-gray-200 uppercase">
+                      {img.originalFormat}
+                    </span>
+                  </div>
 
-                <div className="pt-2 border-t border-white/5">
-                  {img.isProcessing ? (
-                    <div className="flex items-center justify-center gap-1.5 py-1 text-[11px] text-violet-400 animate-pulse">
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                      <span>Converting...</span>
+                  <div className="space-y-1 text-xs">
+                    <p className="font-semibold text-gray-900 dark:text-white truncate" title={img.file.name}>
+                      {img.file.name}
+                    </p>
+                    <div className="flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400">
+                      <span>Original: {formatSize(img.originalSize)}</span>
                     </div>
-                  ) : img.convertedUrl ? (
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="text-emerald-400 font-bold">
-                          {img.convertedFormat}: {formatSize(img.convertedSize || 0)}
-                        </span>
+                    {img.convertedSize !== undefined && (
+                      <div className="flex items-center justify-between text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                        <span>New: {formatSize(img.convertedSize)}</span>
+                        <span>{img.convertedFormat}</span>
                       </div>
+                    )}
+                  </div>
+
+                  <div className="pt-1">
+                    {img.isProcessing ? (
+                      <div className="flex items-center justify-center gap-1.5 py-1.5 text-xs text-violet-600 dark:text-violet-400 font-medium">
+                        <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                        <span>Converting...</span>
+                      </div>
+                    ) : img.convertedUrl ? (
                       <button
                         onClick={() => downloadSingle(img)}
-                        className="w-full py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-white transition-all text-xs font-semibold border border-emerald-500/30 flex items-center justify-center gap-1.5"
+                        className="w-full py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
                       >
                         <Download className="w-3.5 h-3.5" />
                         <span>Download</span>
                       </button>
-                    </div>
-                  ) : (
-                    <div className="text-center text-[11px] text-gray-400 italic py-1">
-                      Ready to convert
-                    </div>
-                  )}
-                </div>
+                    ) : (
+                      <div className="text-center text-[11px] text-gray-400 italic py-1">
+                        Ready to convert
+                      </div>
+                    )}
+                  </div>
 
-              </div>
-            ))}
+                </div>
+              ))}
+            </div>
           </div>
 
         </div>
       )}
 
-      {/* Upgrade Modal Integration */}
-      <UpgradeModal 
-        isOpen={showUpgradeModal} 
-        onClose={() => setShowUpgradeModal(false)} 
-        message={limitMessage} 
-      />
+      {/* AD SLOT 2: MIDDLE CONTENT HORIZONTAL AD */}
+      {SHOW_ADS && (
+        <div className="w-full flex flex-col items-center justify-center my-6">
+          <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+            Advertisement
+          </div>
+          <AdBanner
+            key="tool-middle-horizontal-ad"
+            slotId={AD_SLOTS.MIDDLE_BANNER}
+            className="w-full h-[90px] sm:h-[120px]"
+            format="horizontal"
+          />
+        </div>
+      )}
 
-      {/* SEO CONTENT SECTION BELOW TOOL */}
-      <section className="mt-28 sm:mt-50 pt-16 sm:pt-24 border-t border-white/10 space-y-20 text-gray-300">
+      {/* SEO & INFORMATIONAL CONTENT SECTION */}
+      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
         
-        <div className="glass-card p-6 sm:p-8 rounded-2xl border border-violet-500/20 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400 text-xs font-semibold">
+        <div className="text-center space-y-4 max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-semibold">
             <FileImage className="w-4 h-4" />
             <span>All-In-One Image Format Converter</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-white">
-            Free Online Image Converter to JPG, PNG, WEBP, ICO & PDF - I Love Files
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+            Free Online Image Converter to <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">JPG, PNG, WEBP, ICO & PDF</span>
           </h2>
-          <p className="text-xs sm:text-sm text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            Convert JPG to PNG, WEBP to JPG, PNG to ICO, or HD 4K photos into high resolution standard formats easily. <strong className="text-white">I Love Files Image Converter</strong> runs directly inside your web browser for 100% fast, free, and secure processing.
+          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+            Convert JPG to PNG, WEBP to JPG, PNG to ICO, or HD 4K photos into high-resolution standard formats easily. <strong className="text-gray-900 dark:text-white">ILoveFiles Image Converter</strong> runs directly inside your web browser for 100% fast, free, and secure client-side processing.
           </p>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             {[
@@ -526,13 +513,11 @@ export default function ImageConverterClient() {
               'png to ico converter',
               '4k image converter',
               'high resolution image converter',
-              'higher quality image converter',
               '3000x3000 image converter',
-              'image converter to pdf',
               'image converter free',
               'i love files image converter'
             ].map((tag) => (
-              <span key={tag} className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-violet-300 font-medium">
+              <span key={tag} className="px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs text-violet-700 dark:text-violet-300 font-medium">
                 {tag}
               </span>
             ))}
@@ -542,46 +527,46 @@ export default function ImageConverterClient() {
         {/* HOW TO USE SECTION */}
         <div className="space-y-8">
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Simple Steps</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-              How to Convert Images on I Love Files
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-400 max-w-2xl mx-auto">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              How to Convert Images on ILoveFiles
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 max-w-2xl mx-auto font-normal">
               Convert single or multiple images in 3 easy steps without registering or installing software.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="glass-card p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 text-violet-300 font-black text-lg flex items-center justify-center">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 font-black text-lg flex items-center justify-center">
                 1
               </div>
-              <h3 className="text-base font-bold text-white">Select Your Images</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Select Your Images</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
                 Click or drag & drop your photos (JPG, PNG, WebP, HEIC, etc.) into the converter box. You can upload multiple files at once.
               </p>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 text-violet-300 font-black text-lg flex items-center justify-center">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 font-black text-lg flex items-center justify-center">
                 2
               </div>
-              <h3 className="text-base font-bold text-white">Choose Output Format</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Choose Output Format</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
                 Select your target format: PNG (Lossless), JPG (Lightweight), WEBP (Web optimized), or ICO (Favicon).
               </p>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 text-violet-300 font-black text-lg flex items-center justify-center">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 font-black text-lg flex items-center justify-center">
                 3
               </div>
-              <h3 className="text-base font-bold text-white">Click Convert & Download</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Click the <strong className="text-white">&quot;Convert&quot;</strong> button to process images. Download files individually or grab all converted images in a single ZIP file.
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Click Convert & Download</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Click the <strong className="text-gray-900 dark:text-white">&quot;Convert&quot;</strong> button to process images. Download files individually or grab all converted images in a single ZIP file.
               </p>
             </div>
           </div>
@@ -590,86 +575,86 @@ export default function ImageConverterClient() {
         {/* KEY FEATURES */}
         <div className="space-y-8">
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-400 text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 text-pink-600 dark:text-pink-400 text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Features & Advantages</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-              Why Use I Love Files Image Converter?
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-400 max-w-2xl mx-auto">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Why Use ILoveFiles Image Converter?
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 max-w-2xl mx-auto font-normal">
               Engineered for lightning-fast image conversion while preserving HD image resolution.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="glass-card p-6 rounded-2xl flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-400 flex-shrink-0">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl flex items-start gap-4 shadow-sm">
+              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex-shrink-0">
                 <Lock className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white mb-1">100% Client-Side Privacy</h3>
-                <p className="text-xs text-gray-400 leading-relaxed">
-                  Your files never touch remote servers. Conversion runs completely inside your browser memory using WebAssembly & HTML5 Canvas.
+                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">100% Client-Side Privacy</h4>
+                <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                  Your files never touch remote servers. Conversion runs completely inside your browser memory using Canvas APIs.
                 </p>
               </div>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-400 flex-shrink-0">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl flex items-start gap-4 shadow-sm">
+              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex-shrink-0">
                 <Zap className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white mb-1">Instant Batch Processing</h3>
-                <p className="text-xs text-gray-400 leading-relaxed">
+                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">Instant Batch Processing</h4>
+                <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
                   Convert dozens of photos in seconds with zero waiting times, no upload queues, and no speed limits.
                 </p>
               </div>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-400 flex-shrink-0">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl flex items-start gap-4 shadow-sm">
+              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex-shrink-0">
                 <ImageIcon className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white mb-1">HD & 4K Image Resolution</h3>
-                <p className="text-xs text-gray-400 leading-relaxed">
+                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">HD & 4K Image Resolution</h4>
+                <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
                   Convert high resolution photos, 4K wallpapers, and large 3000x3000px graphics without reducing visual quality.
                 </p>
               </div>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-400 flex-shrink-0">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl flex items-start gap-4 shadow-sm">
+              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex-shrink-0">
                 <Layers className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white mb-1">Multi-Format Flexibility</h3>
-                <p className="text-xs text-gray-400 leading-relaxed">
+                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">Multi-Format Flexibility</h4>
+                <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
                   Seamlessly convert between JPG, PNG, WEBP, ICO, and easily export images to PDF documents on demand.
                 </p>
               </div>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-400 flex-shrink-0">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl flex items-start gap-4 shadow-sm">
+              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex-shrink-0">
                 <Archive className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white mb-1">Download as ZIP</h3>
-                <p className="text-xs text-gray-400 leading-relaxed">
+                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">Download as ZIP</h4>
+                <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
                   Export all converted photos at once in a neatly packaged ZIP archive with a single click.
                 </p>
               </div>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl flex items-start gap-4">
-              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-400 flex-shrink-0">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl flex items-start gap-4 shadow-sm">
+              <div className="p-3 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex-shrink-0">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-sm font-bold text-white mb-1">Watermark Free & Free Download</h3>
-                <p className="text-xs text-gray-400 leading-relaxed">
+                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">Watermark Free & Free Download</h4>
+                <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
                   Enjoy clean converted images free of branding watermarks, restrictions, or hidden fees.
                 </p>
               </div>
@@ -678,33 +663,41 @@ export default function ImageConverterClient() {
         </div>
 
         {/* ACCORDION FAQ SECTION */}
-        <div className="glass-card p-8 rounded-3xl space-y-6 border border-white/10">
-          <div className="flex items-center gap-3 pb-4 border-b border-white/10">
-            <HelpCircle className="w-6 h-6 text-violet-400" />
-            <h2 className="text-xl font-bold text-white">Frequently Asked Questions (FAQs)</h2>
+        <div className="space-y-8 max-w-4xl mx-auto pt-4">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              <HelpCircle className="w-4 h-4" />
+              <span>Got Questions?</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Frequently Asked Questions
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+              Everything you need to know about converting images on ILoveFiles.
+            </p>
           </div>
 
           <div className="space-y-4">
             {faqs.map((faq, idx) => (
-              <div key={idx} className="border-b border-white/5 pb-4">
-                <button
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full flex justify-between items-center text-left py-2 text-sm font-semibold text-white hover:text-violet-300 transition-colors"
-                >
-                  <span>{faq.question}</span>
-                  <ChevronDown className={`w-4 h-4 text-violet-400 transition-transform ${openFaq === idx ? 'rotate-180' : ''}`} />
-                </button>
-                {openFaq === idx && (
-                  <p className="text-xs text-gray-400 mt-2 leading-relaxed pl-2 border-l-2 border-violet-500/50">
-                    {faq.answer}
-                  </p>
-                )}
-              </div>
+              <details 
+                key={idx} 
+                className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm"
+              >
+                <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+                  <span>{faq.q}</span>
+                  <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+                    <ChevronDown className="w-5 h-5" />
+                  </span>
+                </summary>
+                <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+                  {faq.a}
+                </p>
+              </details>
             ))}
           </div>
         </div>
 
-      </section>
+      </div>
 
     </div>
   );

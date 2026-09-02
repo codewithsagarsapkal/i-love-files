@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import ImageToPdfClient from './ImageToPdfClient';
 
 export const metadata: Metadata = {
-  title: 'Image to PDF Converter Online Free',
+  title: 'Free Image to PDF Converter Online',
   description: 'Convert image to PDF free online. Fast JPG, PNG, WebP to PDF maker and joiner with custom page sizes, zero quality loss, and instant download under 200KB.',
   alternates: {
     canonical: 'https://ilovefiles.in/tools/image-to-pdf',
   },
   openGraph: {
-    title: 'Image to PDF Converter Online Free - ILoveFiles',
+    title: 'Free Image to PDF Converter Online | iLoveFiles',
     description: 'Convert multiple images into a clean PDF document instantly. 100% secure client-side online image to pdf converter.',
     url: 'https://ilovefiles.in/tools/image-to-pdf',
     type: 'website',

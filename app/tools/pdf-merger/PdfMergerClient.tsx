@@ -3,12 +3,20 @@
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import { 
-  Upload, Download, RefreshCw, Trash2, 
+  Download, RefreshCw, Trash2, 
   ArrowLeft, Sparkles, FileText, Zap, CheckCircle,
-  GripVertical, Plus, ArrowUp, ArrowDown, Merge, Shield, Clock, Layers, HelpCircle
+  GripVertical, Plus, ArrowUp, ArrowDown, Merge, Shield, Clock, Layers, HelpCircle, ChevronDown
 } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
-import UpgradeModal from '@/components/UpgradeModal';
+import AdBanner from '@/components/AdBanner';
+
+// 🔴 APNI ADSENSE SLOT IDs YAHA ADD KAREIN
+const AD_SLOTS = {
+  ACTION_BANNER: '8432264569',
+  MIDDLE_BANNER: '3076101302',
+};
+
+// Toggle for Ads Visibility
+const SHOW_ADS = false; // Live/Production par true karein
 
 interface PdfFileItem {
   id: string;
@@ -24,19 +32,12 @@ export default function PdfMergerClient() {
   const [pdfFiles, setPdfFiles] = useState<PdfFileItem[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [loadingText, setLoadingText] = useState('');
-  const [isCheckingLimit, setIsCheckingLimit] = useState(false);
-  
   const [mergedPdfUrl, setMergedPdfUrl] = useState<string | null>(null);
 
   // Drag and Drop State
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
 
-  // Universal Upgrade Modal States
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [limitMessage, setLimitMessage] = useState('');
-
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const supabase = createClient();
 
   // Format File Size
   const formatSize = (bytes: number) => {
@@ -74,55 +75,7 @@ export default function PdfMergerClient() {
     });
   };
 
-  // Limit Check Logic
-  // Guest Auto-Reset + Limit Check Logic
-  const checkAndConsumeLimit = async (count: number = 1): Promise<boolean> => {
-    const { data: { user } } = await supabase.auth.getUser();
-
-    if (!user) {
-      const GUEST_LIMIT = 5;
-      const today = new Date().toISOString().split('T')[0];
-      
-      const storedDate = localStorage.getItem('ilovefiles_guest_pdf_date');
-      let usage = parseInt(localStorage.getItem('ilovefiles_guest_pdf_usage') || '0', 10);
-
-      // Agar date badal gayi hai toh usage 0 reset karo
-      if (storedDate !== today) {
-        usage = 0;
-        localStorage.setItem('ilovefiles_guest_pdf_date', today);
-      }
-      
-      if (usage >= GUEST_LIMIT) {
-        setLimitMessage('Free guest daily limit reached (5/5). Please log in for up to 20 free daily uses.');
-        setShowUpgradeModal(true);
-        return false;
-      }
-
-      localStorage.setItem('ilovefiles_guest_pdf_usage', (usage + 1).toString());
-      return true;
-    }
-
-    try {
-      const response = await fetch('/api/check-limit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id, type: 'pdf', count }),
-      });
-      const data = await response.json();
-      
-      if (!data.allowed) {
-        setLimitMessage(data.message || 'Daily limit reached. Please upgrade.');
-        setShowUpgradeModal(true);
-        return false;
-      }
-      return true;
-    } catch (e) {
-      console.error('Limit check failed', e);
-      return true;
-    }
-  };
-
-  // Optimized Instant File Selection + Background Thumbnail Rendering
+  // Handle File Select & Render Thumbnails
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files || e.target.files.length === 0) return;
 
@@ -132,6 +85,11 @@ export default function PdfMergerClient() {
 
     if (selectedFiles.length === 0) {
       alert('Please upload valid PDF files.');
+      return;
+    }
+
+    if (pdfFiles.length + selectedFiles.length > 30) {
+      alert('Browser stability ke liye ek baar me maximum 30 PDFs hi merge karein.');
       return;
     }
 
@@ -214,7 +172,6 @@ export default function PdfMergerClient() {
     setDraggedIndex(null);
   };
 
-  // Move Item Up
   const moveUp = (index: number) => {
     if (index === 0) return;
     const updated = [...pdfFiles];
@@ -224,7 +181,6 @@ export default function PdfMergerClient() {
     setPdfFiles(updated);
   };
 
-  // Move Item Down
   const moveDown = (index: number) => {
     if (index === pdfFiles.length - 1) return;
     const updated = [...pdfFiles];
@@ -234,12 +190,10 @@ export default function PdfMergerClient() {
     setPdfFiles(updated);
   };
 
-  // Remove Single File
   const removeFile = (id: string) => {
     setPdfFiles((prev) => prev.filter((item) => item.id !== id));
   };
 
-  // Clear All
   const clearAll = () => {
     setPdfFiles([]);
     setMergedPdfUrl(null);
@@ -252,15 +206,7 @@ export default function PdfMergerClient() {
       return;
     }
 
-    if (isProcessing || isCheckingLimit) return;
-
-    setIsCheckingLimit(true);
-    const canProceed = await checkAndConsumeLimit(1);
-    if (!canProceed) {
-      setIsCheckingLimit(false);
-      return;
-    }
-    setIsCheckingLimit(false);
+    if (isProcessing) return;
 
     setIsProcessing(true);
     setLoadingText('Merging PDF files...');
@@ -297,7 +243,6 @@ export default function PdfMergerClient() {
     }
   };
 
-  // Download Merged PDF
   const downloadMergedPdf = () => {
     if (!mergedPdfUrl) return;
     const a = document.createElement('a');
@@ -310,22 +255,37 @@ export default function PdfMergerClient() {
 
   const totalPagesCount = pdfFiles.reduce((acc, curr) => acc + curr.pageCount, 0);
 
+  const faqs = [
+    {
+      q: "Is PDF Merge online completely free to use?",
+      a: "Yes, our PDF merger on ilovefiles is completely free with no usage limits, paywalls, or account registrations required."
+    },
+    {
+      q: "Are my sensitive PDF files secure?",
+      a: "Absolutely. All processing occurs locally in your web browser. Your private documents are never uploaded to any remote server."
+    },
+    {
+      q: "Can I reorder PDF files before merging?",
+      a: "Yes! You can drag and drop file cards or use the quick arrow buttons to set the exact sequence before combining."
+    }
+  ];
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 text-gray-900 dark:text-gray-100">
       
-      {/* TOOL HEADER */}
+      {/* 1. TOOL HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Link href="/" className="p-2.5 rounded-xl glass-card hover:bg-white/10 text-gray-300 transition-all">
+          <Link href="/" className="p-2.5 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/50 text-gray-700 dark:text-gray-300 transition-all shadow-sm">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
               <span>PDF Merge Online</span>
-              <Sparkles className="w-5 h-5 text-indigo-400" />
+              <Sparkles className="w-5 h-5 text-violet-500" />
             </h1>
-            <p className="text-xs text-gray-400 mt-1">
-              Combine multiple PDF files, photos, and JPG images into one single organized PDF document.
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 mt-1 font-normal">
+              Combine multiple PDF files into one single organized document on <span className="text-violet-600 dark:text-violet-400 font-semibold">ilovefiles</span>.
             </p>
           </div>
         </div>
@@ -333,7 +293,7 @@ export default function PdfMergerClient() {
         {pdfFiles.length > 0 && (
           <button 
             onClick={clearAll}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
           >
             <Trash2 className="w-4 h-4" />
             <span>Clear All</span>
@@ -341,11 +301,11 @@ export default function PdfMergerClient() {
         )}
       </div>
 
-      {/* DROPZONE */}
+      {/* 2. DROPZONE OR CONTROL STATE */}
       {pdfFiles.length === 0 ? (
         <div 
           onClick={() => fileInputRef.current?.click()}
-          className="glass-card border-2 border-dashed border-indigo-500/30 hover:border-indigo-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-indigo-950/10 group space-y-4"
+          className="bg-white dark:bg-white/[0.02] border-2 border-dashed border-violet-500/30 hover:border-violet-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-violet-50 dark:hover:bg-violet-950/10 group flex flex-col items-center justify-center gap-4 shadow-sm min-h-[260px]"
         >
           <input 
             type="file" 
@@ -355,43 +315,46 @@ export default function PdfMergerClient() {
             accept="application/pdf" 
             className="hidden" 
           />
-          <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto text-indigo-400 group-hover:scale-110 transition-transform">
-            <Merge className="w-8 h-8" />
+          
+          <div className="w-16 h-16 shrink-0 min-w-[64px] min-h-[64px] rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform">
+            <Merge className="w-8 h-8 shrink-0" />
           </div>
+
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-white">Select or Drag & Drop PDF Files</h3>
-            <p className="text-xs text-gray-400">Combine 2 or more PDF documents effortlessly with PDF Merge online</p>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white">Select or Drag & Drop PDF Files</h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">Combine 2 or more PDF documents effortlessly</p>
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
-            <Zap className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
-            <span>100% Secure & Ultra-Fast client-side PDF merger free</span>
+
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs text-gray-700 dark:text-gray-300">
+            <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
+            <span>100% Free, Secure & Ultra-Fast client-side PDF merger</span>
           </div>
         </div>
       ) : (
         /* CONTROLS & PDF GRID VIEW */
         <div className="space-y-6">
           
-          {/* OPTIONS BAR */}
-          <div className="glass-card p-6 space-y-4">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+          {/* TOOL CONTROLS BAR */}
+          <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-gray-100 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">
+                  <h4 className="text-sm font-bold text-gray-900 dark:text-white">
                     {pdfFiles.length} PDF Files Selected
                   </h4>
-                  <p className="text-xs text-gray-400">Total {totalPagesCount} Pages across all files</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Total {totalPagesCount} Pages across all files</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 w-full sm:w-auto">
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-4 py-2.5 rounded-xl glass-card hover:bg-white/10 text-xs font-semibold text-gray-300 transition-all border border-white/10 flex items-center justify-center gap-2 flex-1 sm:flex-initial"
+                  className="px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-xs font-semibold text-gray-700 dark:text-gray-300 transition-all border border-gray-200 dark:border-white/10 flex items-center justify-center gap-2 flex-1 sm:flex-initial"
                 >
-                  <Plus className="w-4 h-4 text-indigo-400" />
+                  <Plus className="w-4 h-4 text-violet-500" />
                   <span>Add More PDFs</span>
                 </button>
                 <input 
@@ -405,31 +368,31 @@ export default function PdfMergerClient() {
 
                 <button
                   onClick={processMerge}
-                  disabled={isProcessing || isCheckingLimit || pdfFiles.length < 2}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-50 shadow-lg shadow-indigo-600/20 flex-1 sm:flex-initial"
+                  disabled={isProcessing || pdfFiles.length < 2}
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-50 shadow-lg shadow-violet-600/20 flex-1 sm:flex-initial"
                 >
-                  <RefreshCw className={`w-4 h-4 ${(isProcessing || isCheckingLimit) ? 'animate-spin' : ''}`} />
-                  <span>{(isProcessing || isCheckingLimit) ? (loadingText || 'Processing...') : 'Merge PDFs'}</span>
+                  <RefreshCw className={`w-4 h-4 ${isProcessing ? 'animate-spin' : ''}`} />
+                  <span>{isProcessing ? (loadingText || 'Processing...') : 'Merge PDFs'}</span>
                 </button>
               </div>
             </div>
 
-            <p className="text-xs text-gray-400 flex items-center gap-2">
-              <GripVertical className="w-4 h-4 text-indigo-400" />
+            <p className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2">
+              <GripVertical className="w-4 h-4 text-violet-500" />
               <span>Drag and drop PDF cards to reorder the sequence before merging files.</span>
             </p>
           </div>
 
           {/* SUCCESS DOWNLOAD CARD */}
           {mergedPdfUrl && (
-            <div className="glass-card p-6 border border-emerald-500/30 bg-emerald-500/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-emerald-500/10 border border-emerald-500/30 p-6 rounded-2xl shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                   <CheckCircle className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">PDFs Merged Successfully!</h4>
-                  <p className="text-xs text-emerald-300">Your combined PDF document is ready for instant free download.</p>
+                  <h4 className="text-sm font-bold text-gray-900 dark:text-white">PDFs Merged Successfully!</h4>
+                  <p className="text-xs text-emerald-600 dark:text-emerald-300">Your combined PDF document is ready for instant free download.</p>
                 </div>
               </div>
 
@@ -445,16 +408,31 @@ export default function PdfMergerClient() {
 
           {/* LOADING STATE */}
           {isProcessing && (
-            <div className="glass-card p-8 text-center text-gray-300 space-y-3">
-              <RefreshCw className="w-8 h-8 animate-spin mx-auto text-indigo-400" />
-              <p className="text-sm font-semibold">{loadingText}</p>
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-8 rounded-2xl text-center space-y-3">
+              <RefreshCw className="w-8 h-8 animate-spin mx-auto text-violet-500" />
+              <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">{loadingText}</p>
             </div>
           )}
 
-          {/* GRID PREVIEW OF UPLOADED PDFS (5 items per row) */}
+          {/* AD SLOT 1: BELOW CONTROLS BAR */}
+          {SHOW_ADS && (
+            <div className="w-full flex flex-col items-center justify-center">
+              <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+                Advertisement
+              </div>
+              <AdBanner
+                key="pdf-action-horizontal-ad"
+                slotId={AD_SLOTS.ACTION_BANNER}
+                className="w-full h-[90px] sm:h-[120px]"
+                format="horizontal"
+              />
+            </div>
+          )}
+
+          {/* GRID PREVIEW OF UPLOADED PDFS */}
           {pdfFiles.length > 0 && (
             <div className="space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                 Merge Sequence ({pdfFiles.length} Files)
               </h3>
 
@@ -466,15 +444,15 @@ export default function PdfMergerClient() {
                     onDragStart={() => handleDragStart(index)}
                     onDragOver={handleDragOver}
                     onDrop={() => handleDrop(index)}
-                    className={`glass-card p-3 rounded-2xl relative group transition-all duration-200 cursor-grab active:cursor-grabbing border ${
+                    className={`bg-white dark:bg-white/[0.03] p-3 rounded-2xl relative group transition-all duration-200 cursor-grab active:cursor-grabbing border ${
                       draggedIndex === index 
-                        ? 'opacity-40 border-indigo-500 scale-95' 
-                        : 'border-white/10 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10'
+                        ? 'opacity-40 border-violet-500 scale-95' 
+                        : 'border-gray-200/90 dark:border-white/5 hover:border-violet-500/50 hover:shadow-xl'
                     }`}
                   >
                     {/* CARD HEADER / INDEX & ACTIONS */}
                     <div className="flex items-center justify-between mb-2">
-                      <span className="px-2 py-0.5 rounded-md bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-[10px] font-extrabold">
+                      <span className="px-2 py-0.5 rounded-md bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20 text-[10px] font-extrabold">
                         #{index + 1}
                       </span>
                       
@@ -482,7 +460,7 @@ export default function PdfMergerClient() {
                         <button
                           onClick={() => moveUp(index)}
                           disabled={index === 0}
-                          className="p-1 rounded bg-white/5 hover:bg-white/20 text-gray-300 disabled:opacity-20 transition-all"
+                          className="p-1 rounded bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-gray-600 dark:text-gray-300 disabled:opacity-20 transition-all"
                           title="Move Left/Up"
                         >
                           <ArrowUp className="w-3 h-3" />
@@ -490,14 +468,14 @@ export default function PdfMergerClient() {
                         <button
                           onClick={() => moveDown(index)}
                           disabled={index === pdfFiles.length - 1}
-                          className="p-1 rounded bg-white/5 hover:bg-white/20 text-gray-300 disabled:opacity-20 transition-all"
+                          className="p-1 rounded bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-gray-600 dark:text-gray-300 disabled:opacity-20 transition-all"
                           title="Move Right/Down"
                         >
                           <ArrowDown className="w-3 h-3" />
                         </button>
                         <button
                           onClick={() => removeFile(item.id)}
-                          className="p-1 rounded bg-red-500/20 hover:bg-red-500/40 text-red-400 transition-all border border-red-500/30"
+                          className="p-1 rounded bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 transition-all border border-red-500/20"
                           title="Remove File"
                         >
                           <Trash2 className="w-3 h-3" />
@@ -505,10 +483,10 @@ export default function PdfMergerClient() {
                       </div>
                     </div>
 
-                    {/* THUMBNAIL PREVIEW WITH NON-BLOCKING SPINNER */}
-                    <div className="w-full aspect-[1/1.3] rounded-xl bg-black/40 overflow-hidden border border-white/10 flex items-center justify-center p-1 relative">
+                    {/* THUMBNAIL PREVIEW */}
+                    <div className="w-full aspect-[1/1.3] rounded-xl bg-gray-50 dark:bg-black/40 overflow-hidden border border-gray-200 dark:border-white/10 flex items-center justify-center p-1 relative">
                       {item.isLoadingPreview ? (
-                        <div className="flex flex-col items-center gap-1.5 text-indigo-400">
+                        <div className="flex flex-col items-center gap-1.5 text-violet-500">
                           <RefreshCw className="w-5 h-5 animate-spin" />
                           <span className="text-[10px] text-gray-400">Loading...</span>
                         </div>
@@ -517,23 +495,23 @@ export default function PdfMergerClient() {
                         <img 
                           src={item.previewUrl} 
                           alt={item.name} 
-                          className="max-h-full max-w-full object-contain rounded shadow"
+                          className="max-h-full max-w-full object-contain rounded shadow-sm"
                         />
                       ) : (
-                        <FileText className="w-10 h-10 text-gray-500" />
+                        <FileText className="w-10 h-10 text-gray-400" />
                       )}
                       
-                      <div className="absolute inset-0 bg-indigo-950/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center justify-center">
-                        <GripVertical className="w-6 h-6 text-white/80" />
+                      <div className="absolute inset-0 bg-violet-950/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center justify-center">
+                        <GripVertical className="w-6 h-6 text-white" />
                       </div>
                     </div>
 
                     {/* FILE DETAILS */}
                     <div className="mt-2.5 space-y-0.5">
-                      <h4 className="text-xs font-semibold text-white truncate" title={item.name}>
+                      <h4 className="text-xs font-semibold text-gray-900 dark:text-white truncate" title={item.name}>
                         {item.name}
                       </h4>
-                      <div className="flex items-center justify-between text-[10px] text-gray-400">
+                      <div className="flex items-center justify-between text-[10px] text-gray-500 dark:text-gray-400">
                         <span>{item.pageCount > 0 ? `${item.pageCount} ${item.pageCount === 1 ? 'Page' : 'Pages'}` : 'PDF'}</span>
                         <span>{formatSize(item.size)}</span>
                       </div>
@@ -547,140 +525,131 @@ export default function PdfMergerClient() {
         </div>
       )}
 
-      {/* Upgrade Modal Integration */}
-      <UpgradeModal 
-        isOpen={showUpgradeModal} 
-        onClose={() => setShowUpgradeModal(false)} 
-        message={limitMessage} 
-      />
+      {/* AD SLOT 2: MIDDLE CONTENT HORIZONTAL AD */}
+      {SHOW_ADS && (
+        <div className="w-full flex flex-col items-center justify-center my-6">
+          <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+            Advertisement
+          </div>
+          <AdBanner
+            key="pdf-middle-horizontal-ad"
+            slotId={AD_SLOTS.MIDDLE_BANNER}
+            className="w-full h-[90px] sm:h-[120px]"
+            format="horizontal"
+          />
+        </div>
+      )}
 
-      {/* GAP & SEO CONTENT SECTION BELOW THE TOOL */}
-      <div className="mt-50 pt-8 border-t border-white/10 space-y-12 text-gray-300">
+      {/* 3. SEO & INFORMATIONAL CONTENT SECTION */}
+      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
         
         {/* SEO HERO SECTION */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-            Fast, Free & Secure <span className="text-indigo-400">PDF Merge Online</span> Tool
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+            Fast, Free & Secure <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">PDF Merge Online</span>
           </h2>
-          <p className="text-sm text-gray-300 leading-relaxed">
-            Need to combine multiple PDF files into one single organized document? Our free online PDF merger allows you to seamlessly join 2 or more PDF documents, convert images to PDF, and arrange pages in your preferred order — all inside your browser without installing heavy software.
+          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+            Need to combine multiple PDF files into one single organized document? Our free online PDF merger on <span className="text-violet-600 dark:text-violet-400 font-semibold">ilovefiles</span> allows you to seamlessly join 2 or more PDF documents inside your browser without installing software or creating an account.
           </p>
         </div>
 
         {/* HOW TO USE / STEPS */}
         <div className="space-y-6">
-          <h3 className="text-xl font-bold text-white text-center">
+          <h3 className="text-xl font-bold text-gray-900 dark:text-white text-center">
             How to Merge PDF Files Online in 3 Steps
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-base">
+            <div className="bg-white dark:bg-white/[0.03] p-6 rounded-2xl border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-base border border-violet-500/20">
                 1
               </div>
-              <h4 className="text-base font-bold text-white">Upload PDF Files</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Click <span className="text-gray-200">Select PDF Files</span> or drag & drop multiple documents, photos, or scan files into the dropzone.
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Upload PDF Files</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Click <span className="text-gray-900 dark:text-white font-semibold">Select PDF Files</span> or drag & drop multiple documents into the dropzone.
               </p>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-base">
+            <div className="bg-white dark:bg-white/[0.03] p-6 rounded-2xl border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center font-bold text-base border border-pink-500/20">
                 2
               </div>
-              <h4 className="text-base font-bold text-white">Reorder & Organize</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Drag and drop cards or use quick controls to reorder pages and set the perfect sequence for your combined PDF document.
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Reorder & Organize</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Drag and drop cards or use quick controls to reorder pages and set the perfect sequence for your combined PDF.
               </p>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-base">
+            <div className="bg-white dark:bg-white/[0.03] p-6 rounded-2xl border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-base border border-emerald-500/20">
                 3
               </div>
-              <h4 className="text-base font-bold text-white">Merge & Download Free</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Click <span className="text-gray-200">Merge PDFs</span> to generate your unified file and hit download instantly with zero quality loss.
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Merge & Download Free</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Click <span className="text-gray-900 dark:text-white font-semibold">Merge PDFs</span> to generate your unified file and hit download instantly with zero quality loss.
               </p>
             </div>
           </div>
         </div>
 
         {/* FEATURES GRID */}
-        <div className="space-y-6">
-          <h3 className="text-xl font-bold text-white text-center">
-            Why Choose Our PDF Merge Tool over iLovePDF or 11zon?
-          </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Privacy Protected</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              All merging happens locally inside your browser. Your sensitive files never leave your device.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Shield className="w-6 h-6 text-indigo-400" />
-              <h4 className="text-sm font-bold text-white">100% Privacy Protected</h4>
-              <p className="text-xs text-gray-400">
-                All merging happens locally inside your browser. Your sensitive files and private documents never leave your device.
-              </p>
-            </div>
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Zap className="w-6 h-6 text-amber-500" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Lightning Fast Engine</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              Powered by modern WebAssembly technology, merging multiple PDF files takes just seconds without lag.
+            </p>
+          </div>
 
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Zap className="w-6 h-6 text-yellow-400" />
-              <h4 className="text-sm font-bold text-white">Lightning Fast Engine</h4>
-              <p className="text-xs text-gray-400">
-                Powered by modern WebAssembly technology, merging multiple PDF files takes just seconds without lag.
-              </p>
-            </div>
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Unlimited Usage</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              No daily limits, no hidden paywalls, and no account required to merge your PDF files.
+            </p>
+          </div>
 
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Layers className="w-6 h-6 text-purple-400" />
-              <h4 className="text-sm font-bold text-white">JPG & Image Support</h4>
-              <p className="text-xs text-gray-400">
-                Combine JPG, PNG, and photo scans into your final PDF document alongside existing PDF files.
-              </p>
-            </div>
-
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Clock className="w-6 h-6 text-emerald-400" />
-              <h4 className="text-sm font-bold text-white">No Installation Needed</h4>
-              <p className="text-xs text-gray-400">
-                Access PDF Merge online free from any PC, Mac, Android, or iPhone with no software download required.
-              </p>
-            </div>
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">No Installation Needed</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              Access PDF Merge online free from any PC, Mac, Android, or iPhone with no software download required.
+            </p>
           </div>
         </div>
 
-        {/* FREQUENTLY ASKED QUESTIONS (FAQS) */}
-        <div className="glass-card p-8 rounded-2xl border border-white/10 space-y-6">
-          <h3 className="text-xl font-bold text-white flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-indigo-400" />
-            <span>Frequently Asked Questions (FAQs)</span>
-          </h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-gray-300">
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">Is PDF Merge online free to use?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Yes, our PDF merger is completely free. You can combine multiple PDF files into one without paying subscription fees or creating an account.
-              </p>
+        {/* ACCORDION FAQS */}
+        <div className="space-y-8 max-w-4xl mx-auto pt-4">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              <HelpCircle className="w-4 h-4" />
+              <span>Got Questions?</span>
             </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">Frequently Asked Questions</h3>
+          </div>
 
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">Can I merge JPG images and photos with PDF documents?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Absolutely! Our tool allows you to perform JPG to PDF merge, PNG to PDF merge, and photos to PDF merge all in one seamless workflow.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">How does this compare to iLovePDF merge or Adobe PDFMerge?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Unlike traditional online converters like iLovePDF or Adobe PDFMerge that upload your files to server clouds, our engine works client-side in your browser for maximum speed and data confidentiality.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">Is there a limit to how many PDF files I can merge into one?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                You can upload and merge multiple PDF documents into a single file easily. If you have very large documents, you can also compress PDF files after combining them.
-              </p>
-            </div>
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => (
+              <details key={idx} className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+                <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+                  <span>{faq.q}</span>
+                  <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+                    <ChevronDown className="w-5 h-5" />
+                  </span>
+                </summary>
+                <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
 

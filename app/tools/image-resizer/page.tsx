@@ -6,7 +6,7 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ilovefiles.com';
 
 // 1. Next.js App Router Metadata Export (SEO)
 export const metadata = {
-  title: 'Free Online Image Resizer in KB, MB, CM & Pixels | I Love Files',
+  title: 'Free Image Resizer Online in KB, MB',
   description: 'Resize image to 20kb, 50kb, 100kb, or 200kb instantly. Free online bulk image resizer in pixels, cm & inches with zero quality loss. 100% private browser processing.',
   keywords: [
     'image resizer in kb',
@@ -27,10 +27,10 @@ export const metadata = {
     'i love files image resizer'
   ],
   alternates: {
-    canonical: `${baseUrl}/image-resizer`,
+    canonical: `${baseUrl}/tools/image-resizer`,
   },
   openGraph: {
-    title: 'Free Online Image Resizer in KB, MB, CM & Pixels - I Love Files',
+    title: 'Free Image Resizer Online in KB, MB, CM & Pixels | iLoveFiles',
     description: 'Resize single or bulk photos in KB, MB, CM, or pixels instantly. Private in-browser image resizing tool.',
     url: `${baseUrl}/image-resizer`,
     siteName: 'I Love Files',

@@ -5,10 +5,18 @@ import Link from 'next/link';
 import { 
   Upload, Download, RefreshCw, Trash2, 
   ArrowLeft, Sparkles, FileText, Zap, CheckCircle,
-  GripVertical, Layers, Shield, Clock, HelpCircle, Eye
+  GripVertical, Layers, Shield, Clock, HelpCircle, Eye, ChevronDown
 } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
-import UpgradeModal from '@/components/UpgradeModal';
+import AdBanner from '@/components/AdBanner'; // AdBanner Component Import
+
+// 🔴 APNI ADSENSE SLOT IDs YAHA ADD KAREIN (Jab Approval Mil Jaye)
+const AD_SLOTS = {
+  ACTION_BANNER: '8432264569',
+  MIDDLE_BANNER: '3076101302',
+};
+
+// Toggle for Ads Visibility
+const SHOW_ADS = false; // Live hone par true kar dein
 
 interface PdfPageItem {
   id: string;
@@ -22,18 +30,12 @@ export default function OrganizePdfClient() {
   const [pages, setPages] = useState<PdfPageItem[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [loadingText, setLoadingText] = useState('');
-  const [isCheckingLimit, setIsCheckingLimit] = useState(false);
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
 
   // Drag and Drop State
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
 
-  // Universal Upgrade Modal States
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [limitMessage, setLimitMessage] = useState('');
-
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const supabase = createClient();
 
   // Format File Size
   const formatSize = (bytes: number) => {
@@ -76,54 +78,6 @@ export default function OrganizePdfClient() {
       script.onerror = () => reject(new Error('Failed to load PDF preview engine.'));
       document.body.appendChild(script);
     });
-  };
-
-  // Limit Check Logic
-  // Guest Auto-Reset + Limit Check Logic
-  const checkAndConsumeLimit = async (count: number = 1): Promise<boolean> => {
-    const { data: { user } } = await supabase.auth.getUser();
-
-    if (!user) {
-      const GUEST_LIMIT = 5;
-      const today = new Date().toISOString().split('T')[0];
-      
-      const storedDate = localStorage.getItem('ilovefiles_guest_pdf_date');
-      let usage = parseInt(localStorage.getItem('ilovefiles_guest_pdf_usage') || '0', 10);
-
-      // Agar date badal gayi hai toh usage 0 reset karo
-      if (storedDate !== today) {
-        usage = 0;
-        localStorage.setItem('ilovefiles_guest_pdf_date', today);
-      }
-      
-      if (usage >= GUEST_LIMIT) {
-        setLimitMessage('Free guest daily limit reached (5/5). Please log in for up to 20 free daily uses.');
-        setShowUpgradeModal(true);
-        return false;
-      }
-
-      localStorage.setItem('ilovefiles_guest_pdf_usage', (usage + 1).toString());
-      return true;
-    }
-
-    try {
-      const response = await fetch('/api/check-limit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id, type: 'pdf', count }),
-      });
-      const data = await response.json();
-      
-      if (!data.allowed) {
-        setLimitMessage(data.message || 'Daily limit reached. Please upgrade.');
-        setShowUpgradeModal(true);
-        return false;
-      }
-      return true;
-    } catch (e) {
-      console.error('Limit check failed', e);
-      return true;
-    }
   };
 
   // Handle PDF Selection and Render Page Thumbnails
@@ -212,19 +166,12 @@ export default function OrganizePdfClient() {
     setFile(null);
     setPages([]);
     setPdfUrl(null);
+    if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   // Save Organized PDF
   const processOrganization = async () => {
-    if (!file || pages.length === 0 || isProcessing || isCheckingLimit) return;
-
-    setIsCheckingLimit(true);
-    const canProceed = await checkAndConsumeLimit(1);
-    if (!canProceed) {
-      setIsCheckingLimit(false);
-      return;
-    }
-    setIsCheckingLimit(false);
+    if (!file || pages.length === 0 || isProcessing) return;
 
     setIsProcessing(true);
     setLoadingText('Saving your organized PDF...');
@@ -267,22 +214,41 @@ export default function OrganizePdfClient() {
     document.body.removeChild(a);
   };
 
+  const faqs = [
+    {
+      q: "How can I organize PDF pages online for free?",
+      a: "Simply upload your document to our tool, drag and drop the page thumbnails to rearrange them into your ideal order, delete any unwanted pages, and click 'Save Organized PDF' to download your file."
+    },
+    {
+      q: "Are my PDF files safe and private?",
+      a: "Yes, 100%! All processing happens locally in your browser memory using client-side JavaScript APIs. Your documents are never uploaded, transferred, or stored on remote cloud servers."
+    },
+    {
+      q: "Can I remove individual pages from my PDF?",
+      a: "Yes! Hover over any page thumbnail in the grid view and click the trash/delete icon to remove unnecessary pages before saving your final document."
+    },
+    {
+      q: "Is there any limit on how many pages or PDFs I can organize?",
+      a: "No! This tool is 100% free with unlimited usage. There are no daily limits, paywalls, watermarks, or account registration requirements."
+    }
+  ];
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 text-gray-900 dark:text-gray-100">
       
-      {/* HEADER */}
+      {/* TOOL HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Link href="/" className="p-2.5 rounded-xl glass-card hover:bg-white/10 text-gray-300 transition-all">
+          <Link href="/" className="p-2.5 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/50 text-gray-700 dark:text-gray-300 transition-all shadow-sm">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2">
-              <span>Organize PDF</span>
-              <Sparkles className="w-5 h-5 text-indigo-400" />
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
+              <span>Organize PDF Online</span>
+              <Sparkles className="w-5 h-5 text-violet-500" />
             </h1>
-            <p className="text-xs text-gray-400 mt-1">
-              Drag and drop pages to reorder or remove unnecessary pages easily.
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 mt-1 font-normal">
+              Drag and drop pages to reorder or remove unnecessary pages easily on <span className="text-violet-600 dark:text-violet-400 font-semibold">ilovefiles</span>.
             </p>
           </div>
         </div>
@@ -290,7 +256,7 @@ export default function OrganizePdfClient() {
         {pages.length > 0 && (
           <button 
             onClick={clearAll}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
           >
             <Trash2 className="w-4 h-4" />
             <span>Clear All</span>
@@ -298,11 +264,11 @@ export default function OrganizePdfClient() {
         )}
       </div>
 
-      {/* DROPZONE */}
+      {/* DROPZONE (FIXED ICON AND CONTAINER DIMENSIONS) */}
       {!file ? (
         <div 
           onClick={() => fileInputRef.current?.click()}
-          className="glass-card border-2 border-dashed border-indigo-500/30 hover:border-indigo-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-indigo-950/10 group space-y-4"
+          className="bg-white dark:bg-white/[0.02] border-2 border-dashed border-violet-500/30 hover:border-violet-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-violet-50 dark:hover:bg-violet-950/10 group flex flex-col items-center justify-center gap-4 shadow-sm min-h-[260px]"
         >
           <input 
             type="file" 
@@ -311,63 +277,98 @@ export default function OrganizePdfClient() {
             accept="application/pdf" 
             className="hidden" 
           />
-          <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto text-indigo-400 group-hover:scale-110 transition-transform">
-            <Layers className="w-8 h-8" />
+          
+          <div className="w-16 h-16 shrink-0 min-w-[64px] min-h-[64px] rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform">
+            <Layers className="w-8 h-8 shrink-0" />
           </div>
+
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-white">Select or Drag & Drop a PDF File</h3>
-            <p className="text-xs text-gray-400">Reorder pages visually with interactive thumbnails</p>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white">Select or Drag & Drop a PDF File</h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">Reorder pages visually with interactive thumbnails</p>
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
-            <Zap className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
-            <span>Fast client-side PDF previewing</span>
+
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs text-gray-700 dark:text-gray-300">
+            <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
+            <span>100% Free & Secure browser processing — No uploads needed</span>
           </div>
         </div>
       ) : (
-        /* CONTROLS & HORIZONTAL PAGE GRID */
+        /* CONTROLS & PAGE GRID SECTION */
         <div className="space-y-6">
           
-          {/* OPTIONS BAR */}
-          <div className="glass-card p-6 space-y-4">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+          {/* CONTROLS BAR */}
+          <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-gray-100 dark:border-white/5">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white truncate max-w-[250px] sm:max-w-md">
+                  <h4 className="text-sm font-bold text-gray-900 dark:text-white truncate max-w-[250px] sm:max-w-md">
                     {file.name}
                   </h4>
-                  <p className="text-xs text-gray-400">{formatSize(file.size)} • {pages.length} Pages</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">{formatSize(file.size)} • {pages.length} Pages</p>
                 </div>
               </div>
 
-              <button
-                onClick={processOrganization}
-                disabled={isProcessing || isCheckingLimit}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center gap-2 disabled:opacity-50 shadow-lg shadow-indigo-600/20 w-full sm:w-auto justify-center"
-              >
-                <RefreshCw className={`w-4 h-4 ${(isProcessing || isCheckingLimit) ? 'animate-spin' : ''}`} />
-                <span>{(isProcessing || isCheckingLimit) ? (loadingText || 'Processing...') : 'Save Organized PDF'}</span>
-              </button>
+              <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  className="px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-xs font-semibold text-gray-700 dark:text-gray-300 transition-all border border-gray-200 dark:border-white/10 flex items-center gap-1.5"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>Change PDF</span>
+                </button>
+                <input 
+                  type="file" 
+                  ref={fileInputRef} 
+                  onChange={handleFileSelect} 
+                  accept="application/pdf" 
+                  className="hidden" 
+                />
+
+                <button
+                  onClick={processOrganization}
+                  disabled={isProcessing}
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center gap-2 disabled:opacity-50 shadow-lg shadow-violet-600/20"
+                >
+                  <RefreshCw className={`w-4 h-4 ${isProcessing ? 'animate-spin' : ''}`} />
+                  <span>{isProcessing ? (loadingText || 'Processing...') : 'Save Organized PDF'}</span>
+                </button>
+              </div>
             </div>
 
-            <p className="text-xs text-gray-400 flex items-center gap-2">
-              <GripVertical className="w-4 h-4 text-indigo-400" />
+            <p className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-2 font-normal">
+              <GripVertical className="w-4 h-4 text-violet-600 dark:text-violet-400 shrink-0" />
               <span>Click and hold any page thumbnail to drag and reorder. Hover to delete individual pages.</span>
             </p>
           </div>
 
+          {/* AD SLOT 1: BELOW TOOL CONTROLS */}
+          {SHOW_ADS && (
+            <div className="w-full flex flex-col items-center justify-center">
+              <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+                Advertisement
+              </div>
+              <AdBanner
+                key="tool-action-horizontal-ad"
+                slotId={AD_SLOTS.ACTION_BANNER}
+                className="w-full h-[90px] sm:h-[120px]"
+                format="horizontal"
+              />
+            </div>
+          )}
+
           {/* SUCCESS DOWNLOAD CARD */}
           {pdfUrl && (
-            <div className="glass-card p-6 border border-emerald-500/30 bg-emerald-500/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-emerald-500/10 border border-emerald-500/30 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                   <CheckCircle className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">PDF Organized Successfully!</h4>
-                  <p className="text-xs text-emerald-300">Your modified PDF document is ready for download.</p>
+                  <h4 className="text-sm font-bold text-gray-900 dark:text-white">PDF Organized Successfully!</h4>
+                  <p className="text-xs text-emerald-600 dark:text-emerald-300 font-medium">Your modified PDF document is ready for download.</p>
                 </div>
               </div>
 
@@ -383,233 +384,169 @@ export default function OrganizePdfClient() {
 
           {/* LOADING STATE */}
           {isProcessing && pages.length === 0 && (
-            <div className="glass-card p-12 text-center text-gray-300 space-y-3">
-              <RefreshCw className="w-8 h-8 animate-spin mx-auto text-indigo-400" />
-              <p className="text-sm font-semibold">{loadingText}</p>
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-12 text-center text-gray-700 dark:text-gray-300 rounded-2xl space-y-3 shadow-sm">
+              <RefreshCw className="w-8 h-8 animate-spin mx-auto text-violet-600 dark:text-violet-400" />
+              <p className="text-xs font-semibold">{loadingText}</p>
             </div>
           )}
 
-          {/* 4 COLUMNS GRID VIEW (DRAG & DROP) */}
+          {/* THUMBNAILS GRID VIEW (DRAG & DROP) */}
           {pages.length > 0 && (
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-              {pages.map((item, index) => (
-                <div 
-                  key={item.id}
-                  draggable
-                  onDragStart={() => handleDragStart(index)}
-                  onDragOver={handleDragOver}
-                  onDrop={() => handleDrop(index)}
-                  className={`glass-card p-3 rounded-2xl relative group transition-all duration-200 cursor-grab active:cursor-grabbing border ${
-                    draggedIndex === index 
-                      ? 'opacity-40 border-indigo-500 scale-95' 
-                      : 'border-white/10 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/10'
-                  }`}
-                >
-                  {/* PAGE BADGE & DRAG HANDLE */}
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="px-2 py-0.5 rounded-md bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-[10px] font-extrabold">
-                      Page {index + 1}
-                    </span>
-                    
-                    <button
-                      onClick={() => removePage(item.id)}
-                      className="p-1 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-400 transition-all border border-red-500/30 opacity-80 group-hover:opacity-100"
-                      title="Remove Page"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
+            <div className="space-y-3">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                PDF Pages ({pages.length})
+              </h3>
 
-                  {/* THUMBNAIL PREVIEW */}
-                  <div className="w-full aspect-[1/1.3] rounded-xl bg-black/40 overflow-hidden border border-white/10 flex items-center justify-center p-1 relative">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img 
-                      src={item.previewUrl} 
-                      alt={`Page ${item.pageNumber}`} 
-                      className="max-h-full max-w-full object-contain rounded shadow"
-                    />
-                    
-                    <div className="absolute inset-0 bg-indigo-950/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center justify-center">
-                      <GripVertical className="w-6 h-6 text-white/80" />
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                {pages.map((item, index) => (
+                  <div 
+                    key={item.id}
+                    draggable
+                    onDragStart={() => handleDragStart(index)}
+                    onDragOver={handleDragOver}
+                    onDrop={() => handleDrop(index)}
+                    className={`bg-white dark:bg-white/[0.03] p-3 rounded-2xl relative group transition-all duration-200 cursor-grab active:cursor-grabbing border shadow-sm ${
+                      draggedIndex === index 
+                        ? 'opacity-40 border-violet-500 scale-95' 
+                        : 'border-gray-200/90 dark:border-white/5 hover:border-violet-500/50'
+                    }`}
+                  >
+                    {/* PAGE BADGE & DELETE BUTTON */}
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="px-2 py-0.5 rounded-md bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 text-[10px] font-extrabold">
+                        Page {index + 1}
+                      </span>
+                      
+                      <button
+                        onClick={() => removePage(item.id)}
+                        className="p-1 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-600 dark:text-red-400 transition-all border border-red-500/30 opacity-80 group-hover:opacity-100"
+                        title="Remove Page"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+
+                    {/* THUMBNAIL PREVIEW */}
+                    <div className="w-full aspect-[1/1.3] rounded-xl bg-gray-100 dark:bg-black/40 overflow-hidden border border-gray-200 dark:border-white/10 flex items-center justify-center p-1 relative">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img 
+                        src={item.previewUrl} 
+                        alt={`Page ${item.pageNumber}`} 
+                        className="max-h-full max-w-full object-contain rounded shadow"
+                      />
+                      
+                      <div className="absolute inset-0 bg-violet-950/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center justify-center">
+                        <GripVertical className="w-6 h-6 text-white" />
+                      </div>
+                    </div>
+
+                    {/* ORIGINAL INDEX FOOTER */}
+                    <div className="mt-2 text-center">
+                      <span className="text-[10px] text-gray-500 dark:text-gray-400">
+                        Original: #{item.pageNumber}
+                      </span>
                     </div>
                   </div>
-
-                  {/* ORIGINAL INDEX FOOTER */}
-                  <div className="mt-2 text-center">
-                    <span className="text-[10px] text-gray-400">
-                      Original: #{item.pageNumber}
-                    </span>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           )}
 
         </div>
       )}
 
-      {/* Upgrade Modal Integration */}
-      <UpgradeModal 
-        isOpen={showUpgradeModal} 
-        onClose={() => setShowUpgradeModal(false)} 
-        message={limitMessage} 
-      />
+      {/* AD SLOT 2: MIDDLE CONTENT HORIZONTAL AD */}
+      {SHOW_ADS && (
+        <div className="w-full flex flex-col items-center justify-center my-6">
+          <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+            Advertisement
+          </div>
+          <AdBanner
+            key="tool-middle-horizontal-ad"
+            slotId={AD_SLOTS.MIDDLE_BANNER}
+            className="w-full h-[90px] sm:h-[120px]"
+            format="horizontal"
+          />
+        </div>
+      )}
 
-      {/* GAP & SEO CONTENT SECTION BELOW THE TOOL */}
-      <div className="mt-50 max-w-6xl mx-auto pt-16 border-t border-white/10 space-y-12">
-        
-        {/* SEO HERO SECTION */}
+      {/* SEO & INFORMATIONAL CONTENT SECTION */}
+      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-            Fast, Free & Secure <span className="text-indigo-400">Organize PDF Files Online</span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+            Free <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">PDF Organizer Online</span>
           </h2>
-          <p className="text-sm text-gray-300 leading-relaxed">
-            Looking for a simple way to <strong>organize pdf pages online free</strong>? Our powerful <strong>organizer pdf free</strong> tool lets you drag and drop pages, delete unwanted sections, and <strong>re organize pdf pages</strong> effortlessly in seconds without registering or paying fees.
+          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+            Looking for an easy way to reorder or clean up your PDF documents? <strong className="text-gray-900 dark:text-white">ILoveFiles PDF Organizer</strong> lets you drag and drop pages, delete unnecessary sections, and reconstruct your PDF sequence effortlessly in seconds without registration or software downloads.
           </p>
         </div>
 
-        {/* HOW TO USE / STEPS */}
-        <div className="space-y-6">
-          <h3 className="text-xl font-bold text-white text-center">
-            How to Organize PDF Pages Online Free in 3 Simple Steps
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-base">
-                1
-              </div>
-              <h4 className="text-base font-bold text-white">Select PDF Document</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Upload your file to <strong>organize pdf online</strong>. Our engine generates real-time visual page thumbnails instantly.
-              </p>
-            </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Client-Side Privacy</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              Your confidential documents are processed locally inside your browser RAM. No files ever hit remote cloud storage.
+            </p>
+          </div>
 
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-base">
-                2
-              </div>
-              <h4 className="text-base font-bold text-white">Reorder & Organize Page PDF</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Drag cards to <strong>re organize pdf</strong> page order or click the trash icon to remove unnecessary pages from your <strong>organize page pdf</strong> selection.
-              </p>
-            </div>
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Zap className="w-6 h-6 text-amber-500" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">High-Speed Engine</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              Instantly render page thumbnails and re-organize PDF structures in seconds using WebAssembly PDF processing.
+            </p>
+          </div>
 
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-base">
-                3
-              </div>
-              <h4 className="text-base font-bold text-white">Save & Download PDF</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Click Save to export your new document. Easily <strong>combine and organize pdf</strong> layouts with 100% privacy and zero server uploads.
-              </p>
-            </div>
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Eye className="w-6 h-6 text-pink-600 dark:text-pink-400" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Visual Drag & Drop</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              Easily sort, arrange, or remove individual pages with smooth interactive visual thumbnail grids.
+            </p>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Zero Daily Restrictions</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              No account creation, forced subscriptions, or daily file quotas. Organize as many PDFs as you need, anytime.
+            </p>
           </div>
         </div>
 
-        {/* FEATURES GRID */}
-        <div className="space-y-6">
-          <h3 className="text-xl font-bold text-white text-center">
-            Why Choose Our Organizer PDF Online Tool?
-          </h3>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Shield className="w-6 h-6 text-indigo-400" />
-              <h4 className="text-sm font-bold text-white">Client-Side Privacy</h4>
-              <p className="text-xs text-gray-400">
-                Unlike web platforms, your <strong>organize pdf files</strong> operations occur entirely inside your browser for full confidentiality.
-              </p>
+        {/* ACCORDION FAQ SECTION FOR SEO */}
+        <div className="space-y-8 max-w-4xl mx-auto pt-4">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              <HelpCircle className="w-4 h-4" />
+              <span>Got Questions?</span>
             </div>
-
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Zap className="w-6 h-6 text-yellow-400" />
-              <h4 className="text-sm font-bold text-white">Ultra-Fast Processing</h4>
-              <p className="text-xs text-gray-400">
-                Instantly render page previews and <strong>re organize pdf pages online</strong> with high-speed WebAssembly document engine.
-              </p>
-            </div>
-
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Eye className="w-6 h-6 text-purple-400" />
-              <h4 className="text-sm font-bold text-white">Visual Drag & Drop</h4>
-              <p className="text-xs text-gray-400">
-                Preview exact thumbnails while you <strong>merge and organize pdf</strong> page sequences intuitively.
-              </p>
-            </div>
-
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Clock className="w-6 h-6 text-emerald-400" />
-              <h4 className="text-sm font-bold text-white">No Registration Needed</h4>
-              <p className="text-xs text-gray-400">
-                Use our <strong>organize pdf free</strong> tool on any device (Mac, Windows, iOS, Android) without setting up an account.
-              </p>
-            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Frequently Asked Questions
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+              Everything you need to know about organizing PDF files on ILoveFiles.
+            </p>
           </div>
-        </div>
 
-        {/* COMPARISON LIST */}
-        <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-4">
-          <h3 className="text-lg font-bold text-white">
-            Alternative to Popular Online PDF Organizers
-          </h3>
-          <p className="text-xs text-gray-300 leading-relaxed">
-            If you frequently search for options like <strong>ilovepdf organize pdf</strong>, <strong>organize pdf i love pdf</strong>, <strong>organize pdf 11zon</strong>, <strong>sejda organize pdf</strong>, <strong>smallpdf organize pdf</strong>, <strong>adobe organize pdf</strong>, or <strong>pdf24 organize pdf</strong>, our browser-native solution offers equivalent power with superior data security.
-          </p>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-gray-400 pt-2">
-            <li className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span><strong>ilovepdf organize</strong> equivalent with local browser privacy</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span><strong>organizer i love pdf</strong> style thumbnail arrangement</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Fast <strong>organize pdf pages free</strong> without upload delays</span>
-            </li>
-            <li className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
-              <span>Seamless <strong>organize and merge pdf</strong> workflow support</span>
-            </li>
-          </ul>
-        </div>
-
-        {/* FREQUENTLY ASKED QUESTIONS (FAQS) */}
-        <div className="glass-card p-8 rounded-2xl border border-white/10 space-y-6">
-          <h3 className="text-xl font-bold text-white flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-indigo-400" />
-            <span>Frequently Asked Questions (FAQs)</span>
-          </h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-gray-300">
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">How can I organize pdf pages online free?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Simply upload your document to our <strong>organizer pdf online</strong> tool, drag thumbnails to <strong>organize pdf pages</strong> into your ideal order, and click save to download your file.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">Can I combine and organize pdf files together?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Yes! You can <strong>combine and organize pdf</strong> documents, re-arrange their sequence, or delete unwanted pages before finalizing your download.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">How does this compare to organize pdf ilovepdf or Adobe?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Popular tools like <strong>ilovepdf organize pdf</strong> or <strong>adobe organize pdf</strong> process files on cloud servers. Our client-side application keeps your data on your machine.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">Are my files stored online when I re organize pdf pages?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                No files are stored or uploaded to external servers. Everything stays local on your browser for total protection.
-              </p>
-            </div>
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => (
+              <details 
+                key={idx} 
+                className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm"
+              >
+                <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+                  <span>{faq.q}</span>
+                  <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+                    <ChevronDown className="w-5 h-5" />
+                  </span>
+                </summary>
+                <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
 

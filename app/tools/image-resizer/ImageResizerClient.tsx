@@ -5,10 +5,19 @@ import Link from 'next/link';
 import { 
   Upload, Download, RefreshCw, Trash2, Archive, 
   ArrowLeft, Sparkles, Image as ImageIcon, Zap, Lock, Unlock, Maximize2,
-  CheckCircle2, ChevronDown, ShieldCheck, HelpCircle, FileImage, Layers
+  CheckCircle2, ChevronDown, HelpCircle, FileImage, Sliders, Shield, Layers, Clock
 } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
-import UpgradeModal from '@/components/UpgradeModal';
+import JSZip from 'jszip';
+import AdBanner from '@/components/AdBanner'; // AdBanner Component Import
+
+// 🔴 APNI ADSENSE SLOT IDs YAHA ADD KAREIN
+const AD_SLOTS = {
+  ACTION_BANNER: '8432264569',
+  MIDDLE_BANNER: '3076101302',
+};
+
+// Toggle for Ads Visibility
+const SHOW_ADS = false; // Live hone par true kar dein
 
 interface ImageItem {
   id: string;
@@ -32,18 +41,11 @@ export default function ImageResizerClient() {
   const [maintainAspect, setMaintainAspect] = useState<boolean>(true);
   const [aspectRatio, setAspectRatio] = useState<number>(1);
   const [isResizing, setIsResizing] = useState<boolean>(false);
-  const [isCheckingLimit, setIsCheckingLimit] = useState<boolean>(false);
   const [isZipping, setIsZipping] = useState<boolean>(false);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  // Universal Upgrade Modal States
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [limitMessage, setLimitMessage] = useState('');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const supabase = createClient();
 
-  // Formatting size
+  // Formatting size helper
   const formatSize = (bytes: number) => {
     if (bytes === 0) return '0 Bytes';
     const k = 1024;
@@ -52,59 +54,15 @@ export default function ImageResizerClient() {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   };
 
-  // Limit Check Logic (With Daily Midnight Auto-Reset for Guest Users)
-  const checkAndConsumeLimit = async (count: number = 1): Promise<boolean> => {
-    const { data: { user } } = await supabase.auth.getUser();
-
-    // 1. Guest User Logic
-    if (!user) {
-      const GUEST_IMAGE_LIMIT = 10;
-      const today = new Date().toISOString().split('T')[0];
-      const storedDate = localStorage.getItem('ilovefiles_guest_image_date');
-      let usage = parseInt(localStorage.getItem('ilovefiles_guest_image_usage') || '0', 10);
-
-      // Auto-reset guest counter if the day has changed
-      if (storedDate !== today) {
-        usage = 0;
-        localStorage.setItem('ilovefiles_guest_image_date', today);
-        localStorage.setItem('ilovefiles_guest_image_usage', '0');
-      }
-
-      if (usage + count > GUEST_IMAGE_LIMIT) {
-        setLimitMessage(`Free guest limit of ${GUEST_IMAGE_LIMIT} images reached for today. Please log in to continue.`);
-        setShowUpgradeModal(true);
-        return false;
-      }
-
-      localStorage.setItem('ilovefiles_guest_image_usage', (usage + count).toString());
-      return true;
-    }
-
-    // 2. Logged-in User Logic (API Check)
-    try {
-      const response = await fetch('/api/check-limit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id, type: 'image', count }),
-      });
-      const data = await response.json();
-      
-      if (!data.allowed) {
-        setLimitMessage(data.message || 'Daily limit reached. Please upgrade your plan.');
-        setShowUpgradeModal(true);
-        return false;
-      }
-      return true;
-    } catch (e) {
-      console.error('Limit check failed', e);
-      return true; // Fail safe
-    }
-  };
-
   // Handle File Upload
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
-    const selectedFiles = Array.from(e.target.files);
+    const selectedFiles = Array.from(e.target.files).filter(f => f.type.startsWith('image/'));
+
+    if (selectedFiles.length === 0) {
+      alert('Please select valid image files.');
+      return;
+    }
 
     const promises = selectedFiles.map((file) => {
       return new Promise<ImageItem>((resolve) => {
@@ -132,6 +90,7 @@ export default function ImageResizerClient() {
         setAspectRatio(first.originalWidth / first.originalHeight);
       }
       setImages((prev) => [...prev, ...newImages]);
+      if (fileInputRef.current) fileInputRef.current.value = '';
     });
   };
 
@@ -217,18 +176,8 @@ export default function ImageResizerClient() {
 
   // Resize All Images
   const processResizing = async () => {
-    if (images.length === 0 || width <= 0 || height <= 0 || isResizing || isCheckingLimit) return;
+    if (images.length === 0 || width <= 0 || height <= 0 || isResizing) return;
 
-    // 1. Limit Check Step
-    setIsCheckingLimit(true);
-    const canProceed = await checkAndConsumeLimit(images.length);
-    if (!canProceed) {
-      setIsCheckingLimit(false);
-      return;
-    }
-    setIsCheckingLimit(false);
-
-    // 2. Resize Execution Step
     setIsResizing(true);
     setImages((prev) => prev.map((img) => ({ ...img, isProcessing: true })));
 
@@ -252,28 +201,12 @@ export default function ImageResizerClient() {
     document.body.removeChild(a);
   };
 
-  // Dynamic JSZip Loader
-  const loadJSZip = (): Promise<any> => {
-    return new Promise((resolve, reject) => {
-      if ((window as any).JSZip) {
-        resolve((window as any).JSZip);
-        return;
-      }
-      const script = document.createElement('script');
-      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
-      script.onload = () => resolve((window as any).JSZip);
-      script.onerror = () => reject(new Error('Failed to load JSZip library.'));
-      document.body.appendChild(script);
-    });
-  };
-
   // ZIP Download
   const downloadAllAsZip = async () => {
     if (images.length === 0 || isZipping) return;
     setIsZipping(true);
 
     try {
-      const JSZip = await loadJSZip();
       const zip = new JSZip();
 
       images.forEach((img, idx) => {
@@ -289,12 +222,12 @@ export default function ImageResizerClient() {
 
       const a = document.createElement('a');
       a.href = zipUrl;
-      a.download = `ILoveFiles_Resized_Images.zip`;
+      a.download = `ilovefiles_Resized_Images.zip`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(zipUrl);
-    } catch (error) {
+    } catch {
       alert('Failed to generate ZIP. Please download individually.');
     } finally {
       setIsZipping(false);
@@ -302,60 +235,67 @@ export default function ImageResizerClient() {
   };
 
   const removeImage = (id: string) => {
-    setImages((prev) => prev.filter((img) => img.id !== id));
+    setImages((prev) => {
+      const filtered = prev.filter((img) => img.id !== id);
+      const removed = prev.find((img) => img.id === id);
+      if (removed?.previewUrl) URL.revokeObjectURL(removed.previewUrl);
+      if (removed?.resizedUrl) URL.revokeObjectURL(removed.resizedUrl);
+      return filtered;
+    });
   };
 
   const clearAll = () => {
+    images.forEach((img) => {
+      if (img.previewUrl) URL.revokeObjectURL(img.previewUrl);
+      if (img.resizedUrl) URL.revokeObjectURL(img.resizedUrl);
+    });
     setImages([]);
-  };
-
-  const toggleFaq = (index: number) => {
-    setOpenFaq(openFaq === index ? null : index);
+    if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const faqs = [
     {
-      question: "How to resize images online in KB, pixels, or CM on I Love Files?",
-      answer: "Upload your photo into I Love Files Image Resizer, enter your custom dimensions in pixels or select scale percentages/social media presets, and click the 'Resize Now' button. You can adjust dimensions instantly for any photo or document."
+      q: "How to resize images online in KB, pixels, or CM on ILoveFiles?",
+      a: "Upload your photo into ILoveFiles Image Resizer, enter your custom dimensions in pixels or select scale percentages/social media presets, and click the 'Resize Now' button. You can adjust dimensions instantly for any photo or document."
     },
     {
-      question: "Can I resize image to 20kb, 50kb, 100kb, or 200kb for official forms?",
-      answer: "Yes! By scaling down pixel dimensions or applying smaller dimension values (e.g., 200x200 or 300x300 pixels), you can easily resize image to 20kb, 50kb, 100kb, or 200kb required for online registration, government portals, and exam applications."
+      q: "Can I resize image to 20kb, 50kb, 100kb, or 200kb for official forms?",
+      a: "Yes! By scaling down pixel dimensions or applying smaller dimension values (e.g., 200x200 or 300x300 pixels), you can easily resize image to 20kb, 50kb, 100kb, or 200kb required for online registration, government portals, and exam applications."
     },
     {
-      question: "Is bulk image resizer available on I Love Files?",
-      answer: "Absolutely. I Love Files Simple Image Resizer allows you to batch upload multiple images at once and resize all of them simultaneously with a single click. Download all resized files individually or as a single ZIP folder."
+      q: "Is bulk image resizer available on ILoveFiles?",
+      a: "Absolutely. ILoveFiles Simple Image Resizer allows you to batch upload multiple images at once and resize all of them simultaneously with a single click. Download all resized files individually or as a single ZIP folder."
     },
     {
-      question: "Will image quality be lost after resizing pixels or dimensions?",
-      answer: "No. Our pixel image resizer uses modern browser canvas rendering algorithms to maintain high color accuracy, clarity, and resolution balance without blurring your photos."
+      q: "Will image quality be lost after resizing pixels or dimensions?",
+      a: "No. Our pixel image resizer uses modern browser canvas rendering algorithms to maintain high color accuracy, clarity, and resolution balance without blurring your photos."
     },
     {
-      question: "Why choose I Love Files over Adobe image resizer or Pi7 image resizer?",
-      answer: "Unlike traditional converters or pi7/ip7 image resizers that upload files to slow server queues, I Love Files processes everything 100% locally inside your web browser. It is faster, free, unlimited, and totally private."
+      q: "Why choose ILoveFiles over Adobe image resizer or Pi7 image resizer?",
+      a: "Unlike traditional converters or pi7/ip7 image resizers that upload files to slow server queues, ILoveFiles processes everything 100% locally inside your web browser. It is faster, free, unlimited, and totally private."
     },
     {
-      question: "Are my uploaded photos safe and private?",
-      answer: "Yes, 100% private and secure. Your images are never transmitted to any cloud server or third-party database. All processing happens entirely within your device browser memory."
+      q: "Are my uploaded photos safe and private?",
+      a: "Yes, 100% private and secure. Your images are never transmitted to any cloud server or third-party database. All processing happens entirely within your device browser memory."
     }
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 text-gray-900 dark:text-gray-100">
       
-      {/* HEADER & BACK BUTTON */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      {/* TOOL HEADER */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Link href="/" className="p-2.5 rounded-xl glass-card hover:bg-white/10 text-gray-300 transition-all">
+          <Link href="/" className="p-2.5 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/50 text-gray-700 dark:text-gray-300 transition-all shadow-sm">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2">
-              <span>Image Resizer</span>
-              <Sparkles className="w-5 h-5 text-violet-400" />
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
+              <span>Image Resizer Online</span>
+              <Sparkles className="w-5 h-5 text-violet-500" />
             </h1>
-            <p className="text-xs text-gray-400 mt-1">
-              Resize photos in pixels, KB, CM, or social media presets instantly with zero quality loss.
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 mt-1 font-normal">
+              Resize photos in pixels, KB, CM, or social media presets instantly with zero quality loss on <span className="text-violet-600 dark:text-violet-400 font-semibold">ilovefiles</span>.
             </p>
           </div>
         </div>
@@ -363,19 +303,19 @@ export default function ImageResizerClient() {
         {images.length > 0 && (
           <button 
             onClick={clearAll}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-semibold hover:bg-red-500/25 transition-all self-start sm:self-auto"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
           >
             <Trash2 className="w-4 h-4" />
-            <span>Clear All Files</span>
+            <span>Clear All</span>
           </button>
         )}
       </div>
 
-      {/* UPLOAD AREA */}
+      {/* DROPZONE */}
       {images.length === 0 ? (
         <div 
           onClick={() => fileInputRef.current?.click()}
-          className="glass-card border-2 border-dashed border-violet-500/30 hover:border-violet-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-violet-950/10 group space-y-4"
+          className="bg-white dark:bg-white/[0.02] border-2 border-dashed border-violet-500/30 hover:border-violet-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-violet-50 dark:hover:bg-violet-950/10 group flex flex-col items-center justify-center gap-4 shadow-sm min-h-[260px]"
         >
           <input 
             type="file" 
@@ -385,47 +325,54 @@ export default function ImageResizerClient() {
             accept="image/*" 
             className="hidden" 
           />
-          <div className="w-16 h-16 rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center mx-auto text-violet-400 group-hover:scale-110 transition-transform">
-            <Upload className="w-8 h-8" />
+          
+          <div className="w-16 h-16 shrink-0 min-w-[64px] min-h-[64px] rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform">
+            <ImageIcon className="w-8 h-8 shrink-0" />
           </div>
+
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-white">Click or Drag & Drop Images Here</h3>
-            <p className="text-xs text-gray-400">Resize single or bulk photos instantly in KB, MB, CM & Pixels</p>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white">Click or Drag & Drop Image Files Here</h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">Resize single or bulk photos instantly in KB, MB, CM & Pixels</p>
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
-            <Zap className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
-            <span>100% Private Browser Resizing • Zero Server Upload</span>
+
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs text-gray-700 dark:text-gray-300">
+            <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
+            <span>100% Free & Secure browser processing — No uploads needed</span>
           </div>
         </div>
       ) : (
-        /* RESIZE SETTINGS PANEL */
+        /* RESIZE SETTINGS & CONTROL PANEL */
         <div className="space-y-6">
-          <div className="glass-card p-6 space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl shadow-sm space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-6 border-b border-gray-100 dark:border-white/5">
+              
               {/* CUSTOM DIMENSIONS INPUT */}
               <div className="space-y-4">
-                <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider block">
-                  Custom Dimensions (Pixels / Dimensions)
-                </label>
+                <div className="flex items-center gap-2">
+                  <Sliders className="w-4 h-4 text-violet-500" />
+                  <label className="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider block">
+                    Custom Dimensions (Pixels)
+                  </label>
+                </div>
                 
                 <div className="flex items-center gap-3">
                   <div className="flex-1 space-y-1">
-                    <span className="text-[10px] text-gray-400">Width (px)</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">Width (px)</span>
                     <input 
                       type="number"
                       value={width || ''}
                       onChange={(e) => handleWidthChange(parseInt(e.target.value) || 0)}
-                      className="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm font-semibold text-white"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-white/10 text-xs font-semibold text-gray-900 dark:text-white focus:outline-none focus:border-violet-500"
                       placeholder="Width"
                     />
                   </div>
 
                   <button 
                     onClick={() => setMaintainAspect(!maintainAspect)}
-                    className={`p-3 rounded-xl border transition-all mt-4 ${
+                    className={`p-2.5 rounded-xl border transition-all mt-5 ${
                       maintainAspect 
-                        ? 'bg-violet-600 border-violet-500 text-white' 
-                        : 'glass-card border-white/10 text-gray-400 hover:text-white'
+                        ? 'bg-violet-600 border-violet-500 text-white shadow' 
+                        : 'bg-gray-100 dark:bg-white/5 border-gray-200 dark:border-white/10 text-gray-500 hover:text-gray-900 dark:hover:text-white'
                     }`}
                     title={maintainAspect ? "Aspect Ratio Locked" : "Aspect Ratio Unlocked"}
                   >
@@ -433,26 +380,26 @@ export default function ImageResizerClient() {
                   </button>
 
                   <div className="flex-1 space-y-1">
-                    <span className="text-[10px] text-gray-400">Height (px)</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">Height (px)</span>
                     <input 
                       type="number"
                       value={height || ''}
                       onChange={(e) => handleHeightChange(parseInt(e.target.value) || 0)}
-                      className="w-full px-3.5 py-2.5 rounded-xl glass-input text-sm font-semibold text-white"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-white/10 text-xs font-semibold text-gray-900 dark:text-white focus:outline-none focus:border-violet-500"
                       placeholder="Height"
                     />
                   </div>
                 </div>
 
                 {/* SCALE PERCENTAGE SHORTCUTS */}
-                <div className="space-y-1 pt-2">
-                  <span className="text-[10px] text-gray-400">Quick Scale Percentage:</span>
-                  <div className="flex gap-2">
+                <div className="space-y-1 pt-1">
+                  <span className="text-xs text-gray-500 dark:text-gray-400 font-medium block">Quick Scale Percentage:</span>
+                  <div className="flex flex-wrap gap-2">
                     {[0.25, 0.5, 0.75, 2].map((scale) => (
                       <button
                         key={scale}
                         onClick={() => applyPercentage(scale)}
-                        className="px-3 py-1.5 rounded-lg glass-card hover:bg-white/10 text-xs font-semibold text-gray-300 border border-white/10"
+                        className="px-3 py-1.5 rounded-lg bg-gray-100 dark:bg-black/40 hover:bg-gray-200 dark:hover:bg-white/10 text-xs font-semibold text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10 transition-all"
                       >
                         {scale * 100}%
                       </button>
@@ -463,175 +410,218 @@ export default function ImageResizerClient() {
 
               {/* SOCIAL MEDIA PRESETS */}
               <div className="space-y-4">
-                <label className="text-xs font-semibold text-gray-300 uppercase tracking-wider block">
-                  Social Media Presets
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-2 gap-2">
+                <div className="flex items-center gap-2">
+                  <Maximize2 className="w-4 h-4 text-violet-500" />
+                  <label className="text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider block">
+                    Social Media Presets
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
                   <button
                     onClick={() => applyPreset(1080, 1080)}
-                    className="p-2.5 rounded-xl glass-card hover:bg-white/10 border border-white/10 text-left text-xs space-y-0.5"
+                    className="p-3 rounded-xl bg-gray-50 dark:bg-black/40 hover:bg-violet-50 dark:hover:bg-violet-950/20 border border-gray-200 dark:border-white/10 hover:border-violet-500/50 text-left text-xs space-y-0.5 transition-all"
                   >
-                    <div className="font-semibold text-white">Instagram Post</div>
-                    <div className="text-[10px] text-gray-400">1080 × 1080 (1:1)</div>
+                    <div className="font-semibold text-gray-900 dark:text-white">Instagram Post</div>
+                    <div className="text-[11px] text-gray-500 dark:text-gray-400">1080 × 1080 (1:1)</div>
                   </button>
 
                   <button
                     onClick={() => applyPreset(1080, 1920)}
-                    className="p-2.5 rounded-xl glass-card hover:bg-white/10 border border-white/10 text-left text-xs space-y-0.5"
+                    className="p-3 rounded-xl bg-gray-50 dark:bg-black/40 hover:bg-violet-50 dark:hover:bg-violet-950/20 border border-gray-200 dark:border-white/10 hover:border-violet-500/50 text-left text-xs space-y-0.5 transition-all"
                   >
-                    <div className="font-semibold text-white">Instagram Story / Reel</div>
-                    <div className="text-[10px] text-gray-400">1080 × 1920 (9:16)</div>
+                    <div className="font-semibold text-gray-900 dark:text-white">Instagram Story / Reel</div>
+                    <div className="text-[11px] text-gray-500 dark:text-gray-400">1080 × 1920 (9:16)</div>
                   </button>
 
                   <button
                     onClick={() => applyPreset(1280, 720)}
-                    className="p-2.5 rounded-xl glass-card hover:bg-white/10 border border-white/10 text-left text-xs space-y-0.5"
+                    className="p-3 rounded-xl bg-gray-50 dark:bg-black/40 hover:bg-violet-50 dark:hover:bg-violet-950/20 border border-gray-200 dark:border-white/10 hover:border-violet-500/50 text-left text-xs space-y-0.5 transition-all"
                   >
-                    <div className="font-semibold text-white">YouTube Thumbnail</div>
-                    <div className="text-[10px] text-gray-400">1280 × 720 (16:9)</div>
+                    <div className="font-semibold text-gray-900 dark:text-white">YouTube Thumbnail</div>
+                    <div className="text-[11px] text-gray-500 dark:text-gray-400">1280 × 720 (16:9)</div>
                   </button>
 
                   <button
                     onClick={() => applyPreset(1200, 675)}
-                    className="p-2.5 rounded-xl glass-card hover:bg-white/10 border border-white/10 text-left text-xs space-y-0.5"
+                    className="p-3 rounded-xl bg-gray-50 dark:bg-black/40 hover:bg-violet-50 dark:hover:bg-violet-950/20 border border-gray-200 dark:border-white/10 hover:border-violet-500/50 text-left text-xs space-y-0.5 transition-all"
                   >
-                    <div className="font-semibold text-white">Twitter / X Post</div>
-                    <div className="text-[10px] text-gray-400">1200 × 675 (16:9)</div>
+                    <div className="font-semibold text-gray-900 dark:text-white">Twitter / X Post</div>
+                    <div className="text-[11px] text-gray-500 dark:text-gray-400">1200 × 675 (16:9)</div>
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* ACTION BUTTON */}
-            <div className="flex justify-end gap-3 pt-4 border-t border-white/10">
-              <button
-                onClick={() => fileInputRef.current?.click()}
-                className="px-4 py-2.5 rounded-xl glass-card hover:bg-white/10 text-xs font-semibold text-gray-300 transition-all border border-white/10 flex items-center gap-2"
-              >
-                <Upload className="w-4 h-4" />
-                <span>Add More</span>
-              </button>
-              <input 
-                type="file" 
-                ref={fileInputRef} 
-                onChange={handleFileSelect} 
-                multiple 
-                accept="image/*" 
-                className="hidden" 
-              />
+            {/* ACTION CONTROLS */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <p className="text-xs text-gray-500 dark:text-gray-400">
+                  Ready to resize {images.length} {images.length === 1 ? 'image' : 'images'} to {width}×{height}px.
+                </p>
+              </div>
 
-              {/* MAIN RESIZE BUTTON */}
-              <button
-                onClick={processResizing}
-                disabled={isResizing || isCheckingLimit || images.length === 0}
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-all duration-300 ease-in-out active:scale-95 disabled:active:scale-100 flex items-center gap-2 disabled:opacity-50 shadow-md shadow-violet-600/30"
-              >
-                <RefreshCw className={`w-4 h-4 ${(isResizing || isCheckingLimit) ? 'animate-spin' : ''}`} />
-                <span>{(isResizing || isCheckingLimit) ? 'Resizing...' : 'Resize Now'}</span>
-              </button>
+              <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  className="px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-xs font-semibold text-gray-700 dark:text-gray-300 transition-all border border-gray-200 dark:border-white/10 flex items-center gap-1.5"
+                >
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>Add More</span>
+                </button>
+                <input 
+                  type="file" 
+                  ref={fileInputRef} 
+                  onChange={handleFileSelect} 
+                  multiple 
+                  accept="image/*" 
+                  className="hidden" 
+                />
+
+                <button
+                  onClick={processResizing}
+                  disabled={isResizing || images.length === 0}
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center gap-2 disabled:opacity-50 shadow-lg shadow-violet-600/20"
+                >
+                  <RefreshCw className={`w-4 h-4 ${isResizing ? 'animate-spin' : ''}`} />
+                  <span>{isResizing ? 'Resizing...' : 'Resize Now'}</span>
+                </button>
+
+                {images.some(img => img.resizedUrl) && (
+                  <button
+                    onClick={downloadAllAsZip}
+                    disabled={isZipping || images.some(img => !img.resizedUrl)}
+                    className="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500 transition-all shadow-lg shadow-emerald-600/30 flex items-center gap-2 disabled:opacity-50"
+                  >
+                    <Archive className="w-4 h-4" />
+                    <span>{isZipping ? 'Creating ZIP...' : 'Download All ZIP'}</span>
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
-          {/* BULK ZIP DOWNLOAD HEADER */}
-          <div className="flex justify-between items-center">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <Maximize2 className="w-5 h-5 text-violet-400" />
-              <span>Images List ({images.length})</span>
-            </h2>
-
-            <button
-              onClick={downloadAllAsZip}
-              disabled={isZipping || images.some(img => !img.resizedUrl)}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-violet-600 text-white text-xs font-semibold hover:opacity-90 transition-all shadow-lg shadow-pink-600/20 flex items-center gap-2 disabled:opacity-50"
-            >
-              <Archive className={`w-4 h-4 ${isZipping ? 'animate-bounce' : ''}`} />
-              <span>{isZipping ? 'Creating ZIP...' : 'Download All as ZIP'}</span>
-            </button>
-          </div>
+          {/* AD SLOT 1: BELOW TOOL CONTROLS */}
+          {SHOW_ADS && (
+            <div className="w-full flex flex-col items-center justify-center">
+              <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+                Advertisement
+              </div>
+              <AdBanner
+                key="tool-action-horizontal-ad"
+                slotId={AD_SLOTS.ACTION_BANNER}
+                className="w-full h-[90px] sm:h-[120px]"
+                format="horizontal"
+              />
+            </div>
+          )}
 
           {/* PREVIEW GRID */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {images.map((img) => (
-              <div key={img.id} className="glass-card p-3 rounded-2xl flex flex-col justify-between space-y-3 relative group border border-white/10 hover:border-violet-500/40 transition-all">
-                <div className="w-full h-32 rounded-xl overflow-hidden bg-black/40 border border-white/10 relative flex items-center justify-center">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={img.previewUrl} alt={img.file.name} className="w-full h-full object-cover" />
+          <div className="space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+              Uploaded Images ({images.length})
+            </h3>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+              {images.map((img) => (
+                <div 
+                  key={img.id} 
+                  className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-3 rounded-2xl relative group hover:border-violet-500/50 transition-all space-y-2 flex flex-col justify-between shadow-sm"
+                >
                   <button
                     onClick={() => removeImage(img.id)}
-                    className="absolute top-2 right-2 p-1.5 rounded-lg bg-red-500/80 text-white hover:bg-red-600 transition-all opacity-90 sm:opacity-0 group-hover:opacity-100"
-                    title="Remove Image"
+                    className="absolute top-2 right-2 p-1 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-600 dark:text-red-400 transition-all border border-red-500/30 z-10"
+                    title="Remove"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
+                    <Trash2 className="w-3 h-3" />
                   </button>
-                </div>
 
-                <div className="space-y-1">
-                  <h3 className="text-xs font-semibold text-white truncate" title={img.file.name}>
-                    {img.file.name}
-                  </h3>
-                  <p className="text-[11px] text-gray-400">
-                    Original: <span className="text-gray-300 font-medium">{img.originalWidth} × {img.originalHeight}px</span> ({formatSize(img.originalSize)})
-                  </p>
-                </div>
+                  <div className="w-full aspect-square rounded-xl bg-gray-100 dark:bg-black/40 overflow-hidden border border-gray-200 dark:border-white/10 flex items-center justify-center p-1 relative">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img 
+                      src={img.previewUrl} 
+                      alt={img.file.name} 
+                      className="max-h-full max-w-full object-contain rounded" 
+                    />
+                  </div>
 
-                <div className="pt-2 border-t border-white/5">
+                  <div className="space-y-1 text-xs">
+                    <p className="font-semibold text-gray-900 dark:text-white truncate" title={img.file.name}>{img.file.name}</p>
+                    <div className="flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400">
+                      <span>Orig: {img.originalWidth}×{img.originalHeight}px</span>
+                    </div>
+                    <div className="text-[11px] text-gray-500 dark:text-gray-400">
+                      <span>Size: {formatSize(img.originalSize)}</span>
+                    </div>
+
+                    {img.resizedWidth && (
+                      <div className="pt-1 border-t border-gray-100 dark:border-white/5 space-y-1">
+                        <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                          New: {img.resizedWidth}×{img.resizedHeight}px
+                        </div>
+                        <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                          New Size: {formatSize(img.resizedSize || 0)}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
                   {img.isProcessing ? (
-                    <div className="flex items-center justify-center gap-1.5 py-1 text-[11px] text-violet-400 animate-pulse">
+                    <div className="w-full py-1.5 text-center text-xs text-violet-600 dark:text-violet-400 font-semibold flex items-center justify-center gap-1.5">
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                       <span>Resizing...</span>
                     </div>
-                  ) : img.resizedWidth ? (
-                    <div className="space-y-2">
-                      <div className="flex flex-col text-[11px]">
-                        <span className="text-emerald-400 font-bold">
-                          Resized: {img.resizedWidth} × {img.resizedHeight}px
-                        </span>
-                        <span className="text-gray-400">
-                          File Size: {formatSize(img.resizedSize || 0)}
-                        </span>
-                      </div>
-                      <button
-                        onClick={() => downloadSingle(img)}
-                        className="w-full py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-white transition-all text-xs font-semibold border border-emerald-500/30 flex items-center justify-center gap-1.5"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>Download</span>
-                      </button>
-                    </div>
+                  ) : img.resizedUrl ? (
+                    <button
+                      onClick={() => downloadSingle(img)}
+                      className="w-full py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Download</span>
+                    </button>
                   ) : (
                     <div className="text-center text-[11px] text-gray-400 italic py-1">
                       Ready to resize
                     </div>
                   )}
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       )}
 
-      {/* UPGRADE MODAL INTEGRATION */}
-      <UpgradeModal 
-        isOpen={showUpgradeModal} 
-        onClose={() => setShowUpgradeModal(false)} 
-        message={limitMessage} 
-      />
+      {/* AD SLOT 2: MIDDLE CONTENT HORIZONTAL AD */}
+      {SHOW_ADS && (
+        <div className="w-full flex flex-col items-center justify-center my-6">
+          <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+            Advertisement
+          </div>
+          <AdBanner
+            key="tool-middle-horizontal-ad"
+            slotId={AD_SLOTS.MIDDLE_BANNER}
+            className="w-full h-[90px] sm:h-[120px]"
+            format="horizontal"
+          />
+        </div>
+      )}
 
-      {/* SEO CONTENT SECTION */}
-      <section className="mt-28 sm:mt-50 pt-16 sm:pt-24 border-t border-white/10 space-y-20 text-gray-300">
+      {/* SEO & INFORMATIONAL CONTENT SECTION */}
+      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
         
         {/* KEYWORDS TAGS */}
-        <div className="glass-card p-6 sm:p-8 rounded-2xl border border-violet-500/20 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400 text-xs font-semibold">
+        <div className="text-center space-y-4 max-w-3xl mx-auto">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-semibold">
             <FileImage className="w-4 h-4" />
             <span>Fast & Free Online Photo Size & Dimension Resizer</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold text-white">
-            Free Online Image Resizer in KB, MB, CM & Pixels - I Love Files
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+            Free Online <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Image Resizer in KB, MB, CM & Pixels</span>
           </h2>
-          <p className="text-xs sm:text-sm text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            Resize image to 20kb, 50kb, 100kb, or 200kb for government forms, social media posts, and online portals. <strong className="text-white">I Love Files Image Resizer</strong> works directly in your web browser with zero server uploads.
+          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+            Resize image to 20kb, 50kb, 100kb, or 200kb for government forms, social media posts, and online portals. <strong className="text-gray-900 dark:text-white">ILoveFiles Image Resizer</strong> works directly in your web browser with zero server uploads.
           </p>
+          
           <div className="flex flex-wrap justify-center gap-2 pt-2">
             {[
               'image resizer in kb',
@@ -649,135 +639,134 @@ export default function ImageResizerClient() {
               'adobe image resizer',
               'ai image resizer',
               'image dimension resizer',
-              'i love files image resizer'
+              'ilovefiles image resizer'
             ].map((tag) => (
-              <span key={tag} className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-violet-300 font-medium">
+              <span key={tag} className="px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs text-violet-600 dark:text-violet-300 font-medium">
                 {tag}
               </span>
             ))}
           </div>
         </div>
 
+        {/* FEATURE CARDS */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Private Processing</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              Your confidential photos and documents are processed locally inside your browser using Canvas APIs. No data hits server storage.
+            </p>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Zap className="w-6 h-6 text-amber-500" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Bulk Batch Resizing</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              Upload dozens of images simultaneously. Resize them in seconds and download all optimized photos at once via ZIP file.
+            </p>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Social Media Presets</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              One-click preset buttons for Instagram Posts, Reels, YouTube Thumbnails, and Twitter images to save time.
+            </p>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Zero Restrictions</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              No account registration, forced subscriptions, or daily limits. Resize as many images as you need, anytime.
+            </p>
+          </div>
+        </div>
+
         {/* HOW TO USE */}
-        <div className="space-y-8">
+        <div className="space-y-8 max-w-4xl mx-auto">
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Easy Steps</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-              How to Resize Images on I Love Files
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-400 max-w-2xl mx-auto">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              How to Resize Images on ILoveFiles
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
               Change photo dimensions or reduce file size in KB in 3 simple steps.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="glass-card p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 text-violet-300 font-black text-lg flex items-center justify-center">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 font-black text-lg flex items-center justify-center">
                 1
               </div>
-              <h3 className="text-base font-bold text-white">Upload Your Images</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Click or drag & drop single or multiple photos (JPG, PNG, WebP) into the bulk image resizer upload dropzone.
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Upload Your Images</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Click or drag & drop single or multiple photos (JPG, PNG, WebP) into the upload dropzone.
               </p>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 text-violet-300 font-black text-lg flex items-center justify-center">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 font-black text-lg flex items-center justify-center">
                 2
               </div>
-              <h3 className="text-base font-bold text-white">Set Target Dimensions</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Enter your desired pixel width/height, choose scale percentages, or click social presets (Instagram, YouTube, Twitter).
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Set Target Dimensions</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Enter your desired pixel width/height, choose scale percentages, or click social presets.
               </p>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-violet-500/20 border border-violet-500/30 text-violet-300 font-black text-lg flex items-center justify-center">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl hover:border-violet-500/40 transition-all space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 font-black text-lg flex items-center justify-center">
                 3
               </div>
-              <h3 className="text-base font-bold text-white">Click Resize Now & Download</h3>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Click the <strong className="text-white">&quot;Resize Now&quot;</strong> button. Download individual images or get all resized photos in one ZIP archive.
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Resize & Download</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Click <strong className="text-gray-900 dark:text-white">&quot;Resize Now&quot;</strong>. Download individual images or get all resized photos in one ZIP archive.
               </p>
             </div>
           </div>
         </div>
 
-        {/* FEATURES */}
-        <div className="space-y-8">
+        {/* ACCORDION FAQ SECTION FOR SEO */}
+        <div className="space-y-8 max-w-4xl mx-auto pt-4">
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-500/20 text-pink-400 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Features & Advantages</span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              <HelpCircle className="w-4 h-4" />
+              <span>Got Questions?</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-              Why Use I Love Files Simple Image Resizer?
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-400 max-w-2xl mx-auto">
-              Engineered for fast, reliable, and secure photo dimension and size adjustments.
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Frequently Asked Questions
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+              Everything you need to know about resizing images on ILoveFiles.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="glass-card p-6 rounded-2xl space-y-2">
-              <Zap className="w-6 h-6 text-yellow-400" />
-              <h3 className="text-sm font-bold text-white">100% In-Browser Privacy</h3>
-              <p className="text-xs text-gray-400">Your images are resized locally via Web Canvas. No servers, no tracking, complete privacy.</p>
-            </div>
-
-            <div className="glass-card p-6 rounded-2xl space-y-2">
-              <Layers className="w-6 h-6 text-violet-400" />
-              <h3 className="text-sm font-bold text-white">Batch & Bulk Processing</h3>
-              <p className="text-xs text-gray-400">Process multiple photos simultaneously and export them individually or in a ZIP package.</p>
-            </div>
-
-            <div className="glass-card p-6 rounded-2xl space-y-2">
-              <ShieldCheck className="w-6 h-6 text-emerald-400" />
-              <h3 className="text-sm font-bold text-white">High Quality Preservation</h3>
-              <p className="text-xs text-gray-400">Advanced interpolation preserves image clarity without distortion or color loss.</p>
-            </div>
-          </div>
-        </div>
-
-        {/* FAQ SECTION */}
-        <div className="space-y-8">
-          <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400 text-xs font-semibold">
-              <HelpCircle className="w-3.5 h-3.5" />
-              <span>Got Questions?</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-              Frequently Asked Questions
-            </h2>
-          </div>
-
-          <div className="max-w-3xl mx-auto space-y-4">
+          <div className="space-y-4">
             {faqs.map((faq, idx) => (
-              <div 
+              <details 
                 key={idx} 
-                className="glass-card rounded-2xl border border-white/10 overflow-hidden transition-all"
+                className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm"
               >
-                <button
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full p-5 text-left flex justify-between items-center gap-4 text-sm font-semibold text-white hover:bg-white/5 transition-colors"
-                >
-                  <span>{faq.question}</span>
-                  <ChevronDown className={`w-4 h-4 text-violet-400 transition-transform ${openFaq === idx ? 'rotate-180' : ''}`} />
-                </button>
-                {openFaq === idx && (
-                  <div className="px-5 pb-5 text-xs text-gray-400 leading-relaxed border-t border-white/5 pt-3">
-                    {faq.answer}
-                  </div>
-                )}
-              </div>
+                <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+                  <span>{faq.q}</span>
+                  <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+                    <ChevronDown className="w-5 h-5" />
+                  </span>
+                </summary>
+                <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+                  {faq.a}
+                </p>
+              </details>
             ))}
           </div>
         </div>
 
-      </section>
+      </div>
 
     </div>
   );

@@ -4,11 +4,20 @@ import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import { 
   Upload, Download, RefreshCw, Trash2, Archive, 
-  ArrowLeft, ShieldCheck, ShieldAlert, Zap, EyeOff, Check,
-  Info, Camera, MapPin, Calendar, X, Eye
+  ArrowLeft, ShieldCheck, ShieldAlert, Zap, EyeOff,
+  Info, Camera, MapPin, Calendar, X, Eye, Sparkles,
+  Shield, Clock, Layers, HelpCircle, ChevronDown, Sliders
 } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
-import UpgradeModal from '@/components/UpgradeModal';
+import AdBanner from '@/components/AdBanner';
+
+// 🔴 APNI ADSENSE SLOT IDs YAHA ADD KAREIN
+const AD_SLOTS = {
+  ACTION_BANNER: '8432264569',
+  MIDDLE_BANNER: '3076101302',
+};
+
+// Toggle for Ads Visibility (Live production ke vaqt true rakhein)
+const SHOW_ADS = false;
 
 interface ExifDetails {
   make?: string;
@@ -36,14 +45,9 @@ export default function ExifCleanerClient() {
   const [isCleaning, setIsCleaning] = useState(false);
   const [isZipping, setIsZipping] = useState(false);
   const [selectedImageForModal, setSelectedImageForModal] = useState<CleanedImage | null>(null);
-  
-  // Universal Upgrade Modal States
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [limitMessage, setLimitMessage] = useState('');
 
   const dropzoneInputRef = useRef<HTMLInputElement>(null);
   const controlsInputRef = useRef<HTMLInputElement>(null);
-  const supabase = createClient();
 
   // Format bytes helper
   const formatSize = (bytes: number) => {
@@ -52,45 +56,6 @@ export default function ExifCleanerClient() {
     const sizes = ['Bytes', 'KB', 'MB', 'GB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-  };
-
-  // Standard Limit Check Logic matching PDF Splitter & Image Compressor
-  const checkAndConsumeLimit = async (count: number = 1): Promise<boolean> => {
-    const { data: { user } } = await supabase.auth.getUser();
-
-    // 1. Guest User Logic
-    if (!user) {
-      const GUEST_IMAGE_LIMIT = 10;
-      const usage = parseInt(localStorage.getItem('ilovefiles_guest_image_usage') || '0', 10);
-      
-      if (usage >= GUEST_IMAGE_LIMIT) {
-        setLimitMessage('Free guest limit reached. Please log in to continue.');
-        setShowUpgradeModal(true);
-        return false;
-      }
-      localStorage.setItem('ilovefiles_guest_image_usage', (usage + count).toString());
-      return true;
-    }
-
-    // 2. Logged-in User Logic (API Check)
-    try {
-      const response = await fetch('/api/check-limit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id, type: 'image', count }),
-      });
-      const data = await response.json();
-      
-      if (!data.allowed) {
-        setLimitMessage(data.message || 'Daily limit reached. Please upgrade.');
-        setShowUpgradeModal(true);
-        return false;
-      }
-      return true;
-    } catch (e) {
-      console.error('Limit check failed', e);
-      return true; // Fail safe
-    }
   };
 
   // Dynamic loader for exifr metadata parser library
@@ -149,47 +114,51 @@ export default function ExifCleanerClient() {
     setImages((prev) => [...prev, ...newImages]);
   };
 
-  // Strip EXIF metadata via Canvas re-rendering
+  // Non-blocking single image cleaning via Canvas
   const cleanSingleImage = (imgItem: CleanedImage): Promise<CleanedImage> => {
     return new Promise((resolve) => {
-      const img = new Image();
-      img.src = imgItem.previewUrl;
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = img.width;
-        canvas.height = img.height;
-        const ctx = canvas.getContext('2d');
-        
-        if (!ctx) {
-          resolve({ ...imgItem, isProcessing: false });
-          return;
-        }
+      setTimeout(() => {
+        const img = new Image();
+        img.src = imgItem.previewUrl;
 
-        ctx.drawImage(img, 0, 0, img.width, img.height);
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width;
+          canvas.height = img.height;
+          
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          
+          if (!ctx) {
+            resolve({ ...imgItem, isProcessing: false });
+            return;
+          }
 
-        const mimeType = imgItem.file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+          ctx.drawImage(img, 0, 0, img.width, img.height);
+          const mimeType = imgItem.file.type === 'image/png' ? 'image/png' : 'image/jpeg';
 
-        canvas.toBlob(
-          (blob) => {
-            if (!blob) {
-              resolve({ ...imgItem, isProcessing: false });
-              return;
-            }
+          canvas.toBlob(
+            (blob) => {
+              if (!blob) {
+                resolve({ ...imgItem, isProcessing: false });
+                return;
+              }
 
-            const cleanedUrl = URL.createObjectURL(blob);
-            resolve({
-              ...imgItem,
-              cleanedSize: blob.size,
-              cleanedUrl,
-              cleanedBlob: blob,
-              isProcessing: false,
-            });
-          },
-          mimeType,
-          0.95
-        );
-      };
-      img.onerror = () => resolve({ ...imgItem, isProcessing: false });
+              const cleanedUrl = URL.createObjectURL(blob);
+              resolve({
+                ...imgItem,
+                cleanedSize: blob.size,
+                cleanedUrl,
+                cleanedBlob: blob,
+                isProcessing: false,
+              });
+            },
+            mimeType,
+            0.95
+          );
+        };
+
+        img.onerror = () => resolve({ ...imgItem, isProcessing: false });
+      }, 0);
     });
   };
 
@@ -197,18 +166,14 @@ export default function ExifCleanerClient() {
   const processCleaning = async () => {
     if (images.length === 0) return;
 
-    const canProceed = await checkAndConsumeLimit(images.length);
-    if (!canProceed) return;
-
     setIsCleaning(true);
-
     setImages((prev) => prev.map((img) => ({ ...img, isProcessing: true })));
 
-    const updatedImages = await Promise.all(
-      images.map((img) => cleanSingleImage(img))
-    );
+    for (const img of images) {
+      const cleaned = await cleanSingleImage(img);
+      setImages((prev) => prev.map((item) => (item.id === cleaned.id ? cleaned : item)));
+    }
 
-    setImages(updatedImages);
     setIsCleaning(false);
   };
 
@@ -275,38 +240,56 @@ export default function ExifCleanerClient() {
 
   // Clear All
   const clearAll = () => {
+    images.forEach((img) => {
+      if (img.previewUrl) URL.revokeObjectURL(img.previewUrl);
+      if (img.cleanedUrl) URL.revokeObjectURL(img.cleanedUrl);
+    });
     setImages([]);
+    if (dropzoneInputRef.current) dropzoneInputRef.current.value = '';
+    if (controlsInputRef.current) controlsInputRef.current.value = '';
   };
 
   // Remove Single
   const removeImage = (id: string) => {
-    setImages((prev) => prev.filter((img) => img.id !== id));
+    setImages((prev) => {
+      const target = prev.find((img) => img.id === id);
+      if (target?.previewUrl) URL.revokeObjectURL(target.previewUrl);
+      if (target?.cleanedUrl) URL.revokeObjectURL(target.cleanedUrl);
+      return prev.filter((img) => img.id !== id);
+    });
   };
 
+  const faqs = [
+    { q: "What is EXIF data and why should I remove it?", a: "EXIF data includes sensitive metadata hidden inside your photos, such as GPS location coordinates, camera model, date/time taken, and serial numbers. Removing it protects your privacy before sharing photos online." },
+    { q: "Are my images uploaded to any server?", a: "No, absolutely not. All EXIF viewing and cleaning processes run 100% locally in your web browser. Your images never leave your device." },
+    { q: "Does removing EXIF metadata reduce image quality?", a: "No. The EXIF cleaning process re-draws the image onto a clean HTML5 Canvas element at full original resolution, removing hidden tags without degrading image quality." },
+    { q: "Can I clean multiple photos at once?", a: "Yes, you can upload and strip EXIF data from multiple JPEG, PNG, and WebP images in bulk, then download them all in a single ZIP file." }
+  ];
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 text-gray-900 dark:text-gray-100">
       
-      {/* HEADER */}
+      {/* 1. HEADER SECTION */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Link href="/" className="p-2.5 rounded-xl glass-card hover:bg-white/10 text-gray-300 transition-all">
+          <Link href="/" className="p-2.5 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/50 text-gray-700 dark:text-gray-300 transition-all shadow-sm">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
               <span>EXIF Privacy Cleaner</span>
-              <ShieldCheck className="w-5 h-5 text-emerald-400" />
+              <ShieldCheck className="w-5 h-5 text-emerald-500" />
             </h1>
-            <p className="text-xs text-gray-400 mt-1">
-              Inspect & remove hidden GPS location, device info, dates & camera metadata from photos.
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 mt-1 font-normal">
+              Inspect & remove hidden GPS location, camera specs, and metadata on <span className="text-violet-600 dark:text-violet-400 font-semibold">ilovefiles</span>.
             </p>
           </div>
         </div>
 
         {images.length > 0 && (
           <button 
-            onClick={clearAll}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
+            onClick={clearAll} 
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
           >
             <Trash2 className="w-4 h-4" />
             <span>Clear All Files</span>
@@ -314,11 +297,11 @@ export default function ExifCleanerClient() {
         )}
       </div>
 
-      {/* DROPZONE */}
+      {/* 2. DROPZONE OR CONTROL STATE */}
       {images.length === 0 ? (
         <div 
           onClick={() => dropzoneInputRef.current?.click()}
-          className="glass-card border-2 border-dashed border-emerald-500/30 hover:border-emerald-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-emerald-950/10 group space-y-4"
+          className="bg-white dark:bg-white/[0.02] border-2 border-dashed border-violet-500/30 hover:border-violet-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-violet-50 dark:hover:bg-violet-950/10 group flex flex-col items-center justify-center gap-4 shadow-sm min-h-[260px]"
         >
           <input 
             type="file" 
@@ -328,29 +311,32 @@ export default function ExifCleanerClient() {
             accept="image/jpeg, image/png, image/webp" 
             className="hidden" 
           />
-          <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto text-emerald-400 group-hover:scale-110 transition-transform">
-            <ShieldAlert className="w-8 h-8" />
+          
+          <div className="w-16 h-16 shrink-0 min-w-[64px] min-h-[64px] rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform">
+            <ShieldAlert className="w-8 h-8 shrink-0" />
           </div>
+
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-white">Select or Drag & Drop Photos</h3>
-            <p className="text-xs text-gray-400">Inspect & strip GPS info before sharing on social media</p>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white">Select or Drag & Drop Photos</h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">Inspect & strip GPS info before sharing on social media</p>
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
-            <Zap className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
-            <span>Processed 100% locally on your browser</span>
+
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs text-gray-700 dark:text-gray-300">
+            <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
+            <span>100% Free & Processed locally on your browser — No uploads needed</span>
           </div>
         </div>
       ) : (
-        /* CONTROLS & CLEAN LIST */
+        /* CONTROLS AREA & IMAGE LIST */
         <div className="space-y-6">
           
-          <div className="glass-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <EyeOff className="w-5 h-5 text-emerald-400" />
+              <h3 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <EyeOff className="w-5 h-5 text-emerald-500" />
                 <span>Ready to Strip Metadata</span>
               </h3>
-              <p className="text-xs text-gray-400">
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
                 Click clean to strip GPS coordinates, camera specs, and timestamps.
               </p>
             </div>
@@ -358,7 +344,7 @@ export default function ExifCleanerClient() {
             <div className="flex flex-wrap items-center gap-3">
               <button
                 onClick={() => controlsInputRef.current?.click()}
-                className="px-4 py-2.5 rounded-xl glass-card hover:bg-white/10 text-xs font-semibold text-gray-300 transition-all border border-white/10 flex items-center gap-2"
+                className="px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 text-xs font-semibold text-gray-700 dark:text-gray-300 transition-all border border-gray-200 dark:border-white/10 flex items-center gap-2"
               >
                 <Upload className="w-4 h-4" />
                 <span>Add More</span>
@@ -375,110 +361,119 @@ export default function ExifCleanerClient() {
               <button
                 onClick={processCleaning}
                 disabled={isCleaning}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center gap-2 disabled:opacity-50 shadow-lg shadow-emerald-600/20"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center gap-2 disabled:opacity-50 shadow-lg shadow-emerald-600/20"
               >
                 <ShieldCheck className={`w-4 h-4 ${isCleaning ? 'animate-spin' : ''}`} />
-                <span className="transition-all duration-300">
+                <span>
                   {isCleaning ? 'Cleaning...' : 'Clean EXIF Data'}
                 </span>
               </button>
             </div>
           </div>
 
-          {/* BULK ZIP DOWNLOAD */}
+          {/* AD SLOT 1: BELOW CONTROL BAR */}
+          {SHOW_ADS && (
+            <div className="w-full flex flex-col items-center justify-center">
+              <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+                Advertisement
+              </div>
+              <AdBanner
+                key="tool-action-horizontal-ad"
+                slotId={AD_SLOTS.ACTION_BANNER}
+                className="w-full h-[90px] sm:h-[120px]"
+                format="horizontal"
+              />
+            </div>
+          )}
+
+          {/* BULK ZIP DOWNLOAD BAR */}
           <div className="flex justify-between items-center">
-            <h2 className="text-lg font-bold text-white flex items-center gap-2">
-              <ShieldCheck className="w-5 h-5 text-emerald-400" />
+            <h2 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+              <Sliders className="w-5 h-5 text-violet-500" />
               <span>Photos ({images.length})</span>
             </h2>
 
             <button
               onClick={downloadAllAsZip}
               disabled={isZipping || images.some(img => !img.cleanedUrl)}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-semibold hover:opacity-90 transition-all shadow-lg shadow-emerald-600/20 flex items-center gap-2 disabled:opacity-50"
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white text-xs font-bold hover:opacity-90 transition-all shadow-lg shadow-violet-600/20 flex items-center gap-2 disabled:opacity-50"
             >
               <Archive className={`w-4 h-4 ${isZipping ? 'animate-spin' : ''}`} />
               <span>{isZipping ? 'Creating ZIP...' : 'Download All Cleaned ZIP'}</span>
             </button>
           </div>
 
-          {/* LIST */}
-          <div className="grid grid-cols-1 gap-4">
+          {/* GRID LAYOUT */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
             {images.map((img) => (
-              <div key={img.id} className="glass-card p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div key={img.id} className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-3 flex flex-col justify-between gap-3 relative group rounded-2xl shadow-sm hover:border-violet-500/40 transition-all">
                 
-                <div className="flex items-center gap-4 w-full sm:w-auto">
-                  <div className="w-16 h-16 rounded-xl overflow-hidden bg-black/40 flex-shrink-0 border border-white/10">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={img.previewUrl} alt={img.file.name} className="w-full h-full object-cover" />
-                  </div>
-                  <div className="overflow-hidden">
-                    <h4 className="text-sm font-semibold text-white truncate max-w-[180px] sm:max-w-[250px]">
-                      {img.file.name}
-                    </h4>
-                    
-                    {/* EXIF BADGE */}
-                    <div className="flex items-center gap-2 mt-1">
-                      <span className="text-xs text-gray-400">{formatSize(img.originalSize)}</span>
-                      {img.originalExif?.hasExif ? (
-                        <span className="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-[10px] font-bold text-amber-400 flex items-center gap-1">
-                          <Info className="w-3 h-3" /> Hidden Metadata Detected
-                        </span>
-                      ) : (
-                        <span className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold text-emerald-400">
-                          No EXIF Data
-                        </span>
-                      )}
+                {/* PREVIEW IMAGE & REMOVE OVERLAY */}
+                <div className="relative aspect-square rounded-xl overflow-hidden bg-gray-100 dark:bg-black/40 border border-gray-200/50 dark:border-white/5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img.previewUrl} alt={img.file.name} className="w-full h-full object-cover" />
+                  
+                  <button
+                    onClick={() => removeImage(img.id)}
+                    className="absolute top-1.5 right-1.5 p-1.5 rounded-lg bg-black/60 hover:bg-red-500 text-white transition-all backdrop-blur-sm"
+                    title="Remove Photo"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+
+                  {img.isProcessing && (
+                    <div className="absolute inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center text-emerald-400">
+                      <RefreshCw className="w-6 h-6 animate-spin" />
                     </div>
+                  )}
+                </div>
+
+                {/* DETAILS */}
+                <div className="space-y-1.5">
+                  <h4 className="text-xs font-semibold text-gray-900 dark:text-white truncate" title={img.file.name}>
+                    {img.file.name}
+                  </h4>
+
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="text-gray-500 dark:text-gray-400">{formatSize(img.originalSize)}</span>
+                    {img.cleanedSize && (
+                      <span className="text-emerald-600 dark:text-emerald-400 font-medium">{formatSize(img.cleanedSize)}</span>
+                    )}
+                  </div>
+
+                  {/* EXIF BADGE */}
+                  <div>
+                    {img.originalExif?.hasExif ? (
+                      <span className="px-1.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-[9px] font-bold text-amber-600 dark:text-amber-400 inline-flex items-center gap-1 w-full justify-center">
+                        <Info className="w-2.5 h-2.5" /> EXIF Found
+                      </span>
+                    ) : (
+                      <span className="px-1.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-[9px] font-bold text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1 w-full justify-center">
+                        No EXIF Data
+                      </span>
+                    )}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
-                  
-                  {/* VIEW METADATA COMPARISON BUTTON */}
+                {/* ACTIONS */}
+                <div className="flex items-center gap-1.5 pt-2 border-t border-gray-100 dark:border-white/5">
                   <button
                     onClick={() => setSelectedImageForModal(img)}
-                    className="px-3 py-1.5 rounded-lg glass-card hover:bg-white/10 text-xs text-indigo-300 font-semibold border border-indigo-500/20 flex items-center gap-1.5"
+                    className="flex-1 py-1.5 rounded-lg bg-violet-500/10 hover:bg-violet-500/20 text-[10px] text-violet-600 dark:text-violet-300 font-semibold border border-violet-500/20 flex items-center justify-center gap-1"
+                    title="Compare EXIF"
                   >
-                    <Eye className="w-3.5 h-3.5" />
-                    <span>View Old vs New Metadata</span>
+                    <Eye className="w-3 h-3" />
+                    <span>View EXIF</span>
                   </button>
 
-                  {img.isProcessing ? (
-                    <div className="flex items-center gap-2 text-xs text-emerald-400 animate-pulse">
-                      <RefreshCw className="w-4 h-4 animate-spin" />
-                      <span>Stripping EXIF...</span>
-                    </div>
-                  ) : img.cleanedSize ? (
-                    <div className="text-right">
-                      <div className="text-xs font-bold text-emerald-400 flex items-center gap-1">
-                        <Check className="w-3.5 h-3.5" />
-                        <span>Cleaned</span>
-                      </div>
-                      <span className="text-[11px] text-gray-400">
-                        {formatSize(img.cleanedSize)}
-                      </span>
-                    </div>
-                  ) : null}
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => downloadSingle(img)}
-                      disabled={!img.cleanedUrl || img.isProcessing}
-                      className="p-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white transition-all disabled:opacity-40 border border-emerald-500/30"
-                      title="Download Safe Photo"
-                    >
-                      <Download className="w-4 h-4" />
-                    </button>
-
-                    <button
-                      onClick={() => removeImage(img.id)}
-                      className="p-2.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 transition-all border border-red-500/20"
-                      title="Remove Photo"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
+                  <button
+                    onClick={() => downloadSingle(img)}
+                    disabled={!img.cleanedUrl || img.isProcessing}
+                    className="p-1.5 rounded-lg bg-emerald-600/10 hover:bg-emerald-600 text-emerald-600 hover:text-white dark:text-emerald-300 transition-all disabled:opacity-30 border border-emerald-500/20"
+                    title="Download Cleaned Image"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                  </button>
                 </div>
 
               </div>
@@ -490,17 +485,17 @@ export default function ExifCleanerClient() {
 
       {/* METADATA COMPARISON MODAL */}
       {selectedImageForModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="glass-card max-w-2xl w-full p-6 rounded-2xl border border-white/10 space-y-6 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-white/10 max-w-2xl w-full p-6 rounded-2xl space-y-6 max-h-[90vh] overflow-y-auto shadow-2xl">
             
-            <div className="flex items-center justify-between pb-4 border-b border-white/10">
-              <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                <Info className="w-5 h-5 text-indigo-400" />
+            <div className="flex items-center justify-between pb-4 border-b border-gray-100 dark:border-white/10">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <Info className="w-5 h-5 text-violet-500" />
                 <span>Metadata Comparison</span>
               </h3>
               <button 
                 onClick={() => setSelectedImageForModal(null)}
-                className="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-white/10"
+                className="p-2 rounded-xl text-gray-500 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-white/10"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -509,36 +504,36 @@ export default function ExifCleanerClient() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               
               {/* OLD METADATA CARD */}
-              <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 space-y-3">
+              <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-red-400">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
                     Original Metadata (Before)
                   </h4>
-                  <ShieldAlert className="w-4 h-4 text-red-400" />
+                  <ShieldAlert className="w-4 h-4 text-red-500" />
                 </div>
 
                 <div className="space-y-2 text-xs">
-                  <div className="flex items-center gap-2 text-gray-300">
-                    <Camera className="w-4 h-4 text-red-400 flex-shrink-0" />
+                  <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+                    <Camera className="w-4 h-4 text-red-500 flex-shrink-0" />
                     <span>Device / Model: </span>
-                    <strong className="text-white">
+                    <strong className="text-gray-900 dark:text-white">
                       {selectedImageForModal.originalExif?.model || selectedImageForModal.originalExif?.make || 'Not Recorded'}
                     </strong>
                   </div>
 
-                  <div className="flex items-center gap-2 text-gray-300">
-                    <Calendar className="w-4 h-4 text-red-400 flex-shrink-0" />
+                  <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+                    <Calendar className="w-4 h-4 text-red-500 flex-shrink-0" />
                     <span>Date Taken: </span>
-                    <strong className="text-white">
+                    <strong className="text-gray-900 dark:text-white">
                       {selectedImageForModal.originalExif?.dateTime || 'Not Recorded'}
                     </strong>
                   </div>
 
-                  <div className="flex items-start gap-2 text-gray-300">
-                    <MapPin className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2 text-gray-600 dark:text-gray-300">
+                    <MapPin className="w-4 h-4 text-red-500 flex-shrink-0 mt-0.5" />
                     <div>
                       <span>GPS Location: </span>
-                      <strong className="text-white block">
+                      <strong className="text-gray-900 dark:text-white block">
                         {selectedImageForModal.originalExif?.latitude && selectedImageForModal.originalExif?.longitude
                           ? `${selectedImageForModal.originalExif.latitude.toFixed(4)}°, ${selectedImageForModal.originalExif.longitude.toFixed(4)}°`
                           : 'No GPS Found'}
@@ -549,32 +544,32 @@ export default function ExifCleanerClient() {
               </div>
 
               {/* NEW METADATA CARD */}
-              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 space-y-3">
+              <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                     Cleaned Metadata (After)
                   </h4>
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <ShieldCheck className="w-4 h-4 text-emerald-500" />
                 </div>
 
                 <div className="space-y-2 text-xs">
-                  <div className="flex items-center gap-2 text-gray-300">
-                    <Camera className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                  <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+                    <Camera className="w-4 h-4 text-emerald-500 flex-shrink-0" />
                     <span>Device / Model: </span>
-                    <strong className="text-emerald-300 font-semibold">Stripped / None 🛡️</strong>
+                    <strong className="text-emerald-600 dark:text-emerald-300 font-semibold">Stripped / None 🛡️</strong>
                   </div>
 
-                  <div className="flex items-center gap-2 text-gray-300">
-                    <Calendar className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                  <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
+                    <Calendar className="w-4 h-4 text-emerald-500 flex-shrink-0" />
                     <span>Date Taken: </span>
-                    <strong className="text-emerald-300 font-semibold">Stripped / None 🛡️</strong>
+                    <strong className="text-emerald-600 dark:text-emerald-300 font-semibold">Stripped / None 🛡️</strong>
                   </div>
 
-                  <div className="flex items-start gap-2 text-gray-300">
-                    <MapPin className="w-4 h-4 text-emerald-400 flex-shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2 text-gray-600 dark:text-gray-300">
+                    <MapPin className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
                     <div>
                       <span>GPS Location: </span>
-                      <strong className="text-emerald-300 font-semibold block">Removed Completely 🛡️</strong>
+                      <strong className="text-emerald-600 dark:text-emerald-300 font-semibold block">Removed Completely 🛡️</strong>
                     </div>
                   </div>
                 </div>
@@ -582,7 +577,7 @@ export default function ExifCleanerClient() {
 
             </div>
 
-            <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-center text-xs text-gray-300">
+            <div className="p-3 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-center text-xs text-gray-600 dark:text-gray-300">
               💡 Cleaning renders a fresh pixel buffer, stripping 100% of EXIF markers.
             </div>
 
@@ -590,12 +585,83 @@ export default function ExifCleanerClient() {
         </div>
       )}
 
-      {/* Upgrade Modal Integration */}
-      <UpgradeModal 
-        isOpen={showUpgradeModal} 
-        onClose={() => setShowUpgradeModal(false)} 
-        message={limitMessage} 
-      />
+      {/* AD SLOT 2: MIDDLE CONTENT HORIZONTAL AD */}
+      {SHOW_ADS && (
+        <div className="w-full flex flex-col items-center justify-center my-6">
+          <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+            Advertisement
+          </div>
+          <AdBanner
+            key="tool-middle-horizontal-ad"
+            slotId={AD_SLOTS.MIDDLE_BANNER}
+            className="w-full h-[90px] sm:h-[120px]"
+            format="horizontal"
+          />
+        </div>
+      )}
+
+      {/* 3. SEO & INFORMATIONAL CONTENT SECTION */}
+      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
+        <div className="text-center space-y-4 max-w-3xl mx-auto">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+            Online EXIF Metadata Remover by <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">ilovefiles</span>
+          </h2>
+          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+            Safely inspect and strip sensitive EXIF metadata from your photos before sharing online. Our tool automatically removes GPS coordinates, camera models, exposure settings, and timestamps while preserving image quality.
+          </p>
+        </div>
+
+        {/* Feature Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Shield className="w-6 h-6 text-emerald-500" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Private</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">All processing happens directly inside your web browser.</p>
+          </div>
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Zap className="w-6 h-6 text-amber-500" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Instant Stripping</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">Clean individual images or entire photo albums in seconds.</p>
+          </div>
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Layers className="w-6 h-6 text-violet-500" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Bulk Download</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">Clean multiple files at once and package them into a single ZIP.</p>
+          </div>
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Clock className="w-6 h-6 text-pink-500" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Zero Quality Loss</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">Re-renders image pixel buffers at full original resolution.</p>
+          </div>
+        </div>
+
+        {/* Accordion FAQ Section */}
+        <div className="space-y-8 max-w-4xl mx-auto pt-4">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              <HelpCircle className="w-4 h-4" />
+              <span>Got Questions?</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">Frequently Asked Questions</h3>
+          </div>
+
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => (
+              <details key={idx} className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+                <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+                  <span>{faq.q}</span>
+                  <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+                    <ChevronDown className="w-5 h-5" />
+                  </span>
+                </summary>
+                <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
 
     </div>
   );

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://ilovefiles.in/tools/protect-pdf',
   },
   openGraph: {
-    title: 'Protect PDF Online Free - ILoveFiles',
+    title: 'Protect PDF Online Free | iLoveFiles',
     description: 'Protect PDF from editing, copying, and viewing. Instant client-side password protection with bank-grade encryption.',
     url: 'https://ilovefiles.in/tools/protect-pdf',
     type: 'website',

@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import PdfCompressorClient from './pdfcompressorClient';
 
 export const metadata: Metadata = {
-  title: 'PDF Compressor Online Free',
+  title: 'Free PDF Compressor Online',
   description: 'Compress PDF online free to 100kb, 200kb, 300kb, 500kb, or 1mb. Extreme PDF compressor tool with 100% secure client-side browser processing and zero server uploads.',
   alternates: {
     canonical: 'https://ilovefiles.in/tools/pdf-compressor',
   },
   openGraph: {
-    title: 'PDF Compressor Online Free - ILoveFiles',
+    title: 'Free PDF Compressor Online | iLoveFiles',
     description: 'Compress PDF file size online free to 100KB, 200KB, or 500KB. Fast, extreme PDF compressor working 100% in your browser.',
     url: 'https://ilovefiles.in/tools/pdf-compressor',
     type: 'website',

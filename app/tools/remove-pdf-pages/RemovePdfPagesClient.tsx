@@ -5,10 +5,17 @@ import Link from 'next/link';
 import { 
   Download, RefreshCw, Trash2, 
   ArrowLeft, Sparkles, FileText, Zap, CheckCircle,
-  RotateCcw, AlertTriangle, FileX, Shield, Layers, HelpCircle, Plus
+  RotateCcw, AlertTriangle, FileX, Shield, Layers, HelpCircle, Plus, ChevronDown
 } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
-import UpgradeModal from '@/components/UpgradeModal';
+import AdBanner from '@/components/AdBanner';
+
+// 🔴 AD SLOTS FOR THIS TOOL
+const AD_SLOTS = {
+  ACTION_BANNER: '8432264569',
+  MIDDLE_BANNER: '3076101302',
+};
+
+const SHOW_ADS = false; // Live production par true karein
 
 interface PdfPageItem {
   id: string;
@@ -25,16 +32,11 @@ export default function RemovePdfPagesClient() {
   
   const [isProcessing, setIsProcessing] = useState(false);
   const [loadingText, setLoadingText] = useState('');
-  const [isCheckingLimit, setIsCheckingLimit] = useState(false);
   
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [downloadName, setDownloadName] = useState<string>('');
 
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [limitMessage, setLimitMessage] = useState('');
-
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const supabase = createClient();
 
   const formatSize = (bytes: number) => {
     if (bytes === 0) return '0 Bytes';
@@ -68,55 +70,6 @@ export default function RemovePdfPagesClient() {
       script.onerror = () => reject(new Error('Failed to load PDF preview engine.'));
       document.body.appendChild(script);
     });
-  };
-
-  // CHECK AND CONSUME LIMIT LOGIC WITH AUTO-RESET
-  const checkAndConsumeLimit = async (count: number = 1): Promise<boolean> => {
-    const { data: { user } } = await supabase.auth.getUser();
-
-    // 1. GUEST USER (WITHOUT LOGIN)
-    if (!user) {
-      const GUEST_LIMIT = 5;
-      const today = new Date().toISOString().split('T')[0];
-      const storedDate = localStorage.getItem('ilovefiles_guest_pdf_date');
-      let usage = parseInt(localStorage.getItem('ilovefiles_guest_pdf_usage') || '0', 10);
-
-      // Auto-Reset Guest Limit on New Day
-      if (storedDate !== today) {
-        usage = 0;
-        localStorage.setItem('ilovefiles_guest_pdf_date', today);
-        localStorage.setItem('ilovefiles_guest_pdf_usage', '0');
-      }
-
-      if (usage >= GUEST_LIMIT) {
-        setLimitMessage('Free guest limit reached (5/5). Please log in to continue.');
-        setShowUpgradeModal(true);
-        return false;
-      }
-
-      localStorage.setItem('ilovefiles_guest_pdf_usage', (usage + 1).toString());
-      return true;
-    }
-
-    // 2. LOGGED-IN USER
-    try {
-      const response = await fetch('/api/check-limit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id, type: 'pdf', count }),
-      });
-      const data = await response.json();
-      
-      if (!data.allowed) {
-        setLimitMessage(data.message || 'Daily limit reached. Please upgrade.');
-        setShowUpgradeModal(true);
-        return false;
-      }
-      return true;
-    } catch (e) {
-      console.error('Limit check failed', e);
-      return true;
-    }
   };
 
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -224,7 +177,7 @@ export default function RemovePdfPagesClient() {
 
   const processRemovePages = async () => {
     const pagesToKeep = pages.filter((p) => !p.isRemoved);
-    if (!file || pagesToKeep.length === 0 || isProcessing || isCheckingLimit) {
+    if (!file || pagesToKeep.length === 0 || isProcessing) {
       alert('Cannot delete all pages! At least one page must remain in the PDF.');
       return;
     }
@@ -233,14 +186,6 @@ export default function RemovePdfPagesClient() {
       alert('No pages marked for deletion. Please select at least one page to remove.');
       return;
     }
-
-    setIsCheckingLimit(true);
-    const canProceed = await checkAndConsumeLimit(1);
-    if (!canProceed) {
-      setIsCheckingLimit(false);
-      return;
-    }
-    setIsCheckingLimit(false);
 
     setIsProcessing(true);
     setLoadingText('Removing selected pages...');
@@ -281,6 +226,7 @@ export default function RemovePdfPagesClient() {
     setPages([]);
     setDownloadUrl(null);
     setRemoveRangeInput('');
+    if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const downloadResult = () => {
@@ -296,22 +242,41 @@ export default function RemovePdfPagesClient() {
   const removedCount = pages.filter((p) => p.isRemoved).length;
   const remainingCount = pages.length - removedCount;
 
+  const faqs = [
+    {
+      q: "How to remove pdf pages from pdf file online?",
+      a: "Simply upload your PDF, click on any thumbnail card to mark remove unwanted pdf pages or remove blank pdf pages, and click Delete Selected Pages. You get an instant download link to your new PDF."
+    },
+    {
+      q: "How to remove pdf pages on mac & Preview?",
+      a: "To remove PDF pages in Preview on Mac, open the PDF, show the sidebar thumbnails, select the page you want to remove, and press Delete. Alternatively, use our free online tool to process it instantly in any browser without opening desktop apps."
+    },
+    {
+      q: "How to remove pdf pages on iphone?",
+      a: "Open Safari on your iPhone, navigate to ilovefiles.com, select your PDF file, tap on the page thumbnails you wish to delete, and download your updated PDF directly into your Files app."
+    },
+    {
+      q: "Can I remove and add pdf pages online free?",
+      a: "Yes! You can remove pages using this tool, and use our other PDF editing tools to merge or add fresh content to your document in seconds."
+    }
+  ];
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 text-gray-900 dark:text-gray-100">
       
-      {/* HEADER */}
+      {/* 1. HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Link href="/" className="p-2.5 rounded-xl glass-card hover:bg-white/10 text-gray-300 transition-all">
+          <Link href="/" className="p-2.5 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/50 text-gray-700 dark:text-gray-300 transition-all shadow-sm">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
               <span>Remove PDF Pages Online Free</span>
-              <Sparkles className="w-5 h-5 text-indigo-400" />
+              <Sparkles className="w-5 h-5 text-violet-500" />
             </h1>
-            <p className="text-xs text-gray-400 mt-1">
-              Select and delete unwanted pages, blank pages, or extra pages from your PDF file instantly.
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 mt-1 font-normal">
+              Select and delete unwanted pages, blank pages, or extra pages from your PDF file instantly on <span className="text-violet-600 dark:text-violet-400 font-semibold">ilovefiles</span>.
             </p>
           </div>
         </div>
@@ -319,7 +284,7 @@ export default function RemovePdfPagesClient() {
         {pages.length > 0 && (
           <button 
             onClick={clearAll}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
           >
             <Trash2 className="w-4 h-4" />
             <span>Clear File</span>
@@ -327,11 +292,11 @@ export default function RemovePdfPagesClient() {
         )}
       </div>
 
-      {/* TOOL INTERACTIVE AREA */}
+      {/* 2. TOOL INTERACTIVE AREA */}
       {!file ? (
         <div 
           onClick={() => fileInputRef.current?.click()}
-          className="glass-card border-2 border-dashed border-indigo-500/30 hover:border-indigo-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-indigo-950/10 group space-y-4"
+          className="bg-white dark:bg-white/[0.02] border-2 border-dashed border-violet-500/30 hover:border-violet-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-violet-50 dark:hover:bg-violet-950/10 group flex flex-col items-center justify-center gap-4 shadow-sm min-h-[260px]"
         >
           <input 
             type="file" 
@@ -340,33 +305,33 @@ export default function RemovePdfPagesClient() {
             accept="application/pdf" 
             className="hidden" 
           />
-          <div className="w-16 h-16 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mx-auto text-red-400 group-hover:scale-110 transition-transform">
-            <FileX className="w-8 h-8" />
+          <div className="w-16 h-16 shrink-0 min-w-[64px] min-h-[64px] rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-600 dark:text-red-400 group-hover:scale-110 transition-transform">
+            <FileX className="w-8 h-8 shrink-0" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-white">Select or Drag & Drop a PDF File</h3>
-            <p className="text-xs text-gray-400">Click on pages to remove unwanted pdf pages easily</p>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white">Select or Drag & Drop a PDF File</h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">Click on pages to remove unwanted PDF pages easily</p>
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
-            <Zap className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
-            <span>Fast & Private client-side page removal</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs text-gray-700 dark:text-gray-300">
+            <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
+            <span>Fast & Private client-side page removal — No server uploads</span>
           </div>
         </div>
       ) : (
         <div className="space-y-6">
           
           {/* OPTIONS BAR */}
-          <div className="glass-card p-6 space-y-6">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+          <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl shadow-sm space-y-6">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-gray-200 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white truncate max-w-[250px] sm:max-w-md">
+                  <h4 className="text-sm font-bold text-gray-900 dark:text-white truncate max-w-[250px] sm:max-w-md">
                     {file.name}
                   </h4>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                     {formatSize(file.size)} • {remainingCount} of {pages.length} Pages Remaining
                   </p>
                 </div>
@@ -374,12 +339,12 @@ export default function RemovePdfPagesClient() {
 
               <button
                 onClick={processRemovePages}
-                disabled={isProcessing || isCheckingLimit || removedCount === 0 || remainingCount === 0}
+                disabled={isProcessing || removedCount === 0 || remainingCount === 0}
                 className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center gap-2 disabled:opacity-50 shadow-lg shadow-red-600/20 w-full sm:w-auto justify-center"
               >
-                <Trash2 className={`w-4 h-4 ${(isProcessing || isCheckingLimit) ? 'animate-spin' : ''}`} />
+                <Trash2 className={`w-4 h-4 ${isProcessing ? 'animate-spin' : ''}`} />
                 <span>
-                  {(isProcessing || isCheckingLimit) 
+                  {isProcessing 
                     ? (loadingText || 'Processing...') 
                     : `Delete Selected Pages (${removedCount})`}
                 </span>
@@ -390,11 +355,11 @@ export default function RemovePdfPagesClient() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-gray-300">Type Pages to Delete</label>
+                  <label className="text-xs font-semibold text-gray-700 dark:text-gray-300">Type Pages to Delete</label>
                   {removedCount > 0 && (
                     <button
                       onClick={resetAllPages}
-                      className="text-[11px] text-indigo-400 hover:underline flex items-center gap-1"
+                      className="text-[11px] text-violet-600 dark:text-violet-400 hover:underline flex items-center gap-1 font-medium"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>Reset Selection</span>
@@ -406,27 +371,42 @@ export default function RemovePdfPagesClient() {
                   value={removeRangeInput}
                   onChange={(e) => applyRemoveRange(e.target.value)}
                   placeholder="e.g. 2, 4-6"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/10 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-all"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-gray-50 dark:bg-black/30 border border-gray-200 dark:border-white/10 text-xs text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-red-500 transition-all"
                 />
               </div>
 
-              <div className="text-xs text-gray-400 bg-white/5 p-3 rounded-xl border border-white/10 flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
+              <div className="text-xs text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-white/5 p-3 rounded-xl border border-gray-200 dark:border-white/10 flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />
                 <span>Click any page card below to toggle it for removal. At least 1 page must remain.</span>
               </div>
             </div>
           </div>
 
+          {/* AD SLOT 1: BELOW TOOL CONTROLS */}
+          {SHOW_ADS && (
+            <div className="w-full flex flex-col items-center justify-center">
+              <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+                Advertisement
+              </div>
+              <AdBanner
+                key="tool-action-horizontal-ad"
+                slotId={AD_SLOTS.ACTION_BANNER}
+                className="w-full h-[90px] sm:h-[120px]"
+                format="horizontal"
+              />
+            </div>
+          )}
+
           {/* SUCCESS CARD */}
           {downloadUrl && (
-            <div className="glass-card p-6 border border-emerald-500/30 bg-emerald-500/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="p-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                   <CheckCircle className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">Pages Removed Successfully!</h4>
-                  <p className="text-xs text-emerald-300">Your updated PDF ({downloadName}) is ready for download.</p>
+                  <h4 className="text-sm font-bold text-gray-900 dark:text-white">Pages Removed Successfully!</h4>
+                  <p className="text-xs text-emerald-700 dark:text-emerald-300 mt-0.5">Your updated PDF ({downloadName}) is ready for download.</p>
                 </div>
               </div>
 
@@ -442,8 +422,8 @@ export default function RemovePdfPagesClient() {
 
           {/* LOADING STATE */}
           {isProcessing && pages.length === 0 && (
-            <div className="glass-card p-12 text-center text-gray-300 space-y-3">
-              <RefreshCw className="w-8 h-8 animate-spin mx-auto text-indigo-400" />
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-12 text-center text-gray-700 dark:text-gray-300 rounded-2xl shadow-sm space-y-3">
+              <RefreshCw className="w-8 h-8 animate-spin mx-auto text-violet-600 dark:text-violet-400" />
               <p className="text-sm font-semibold">{loadingText}</p>
             </div>
           )}
@@ -452,7 +432,7 @@ export default function RemovePdfPagesClient() {
           {pages.length > 0 && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-400">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
                   Select Pages to Delete ({removedCount} Marked for Deletion)
                 </h3>
               </div>
@@ -462,32 +442,32 @@ export default function RemovePdfPagesClient() {
                   <div
                     key={item.id}
                     onClick={() => togglePageRemoval(item.id)}
-                    className={`glass-card p-3 rounded-2xl relative cursor-pointer transition-all duration-200 select-none border ${
+                    className={`bg-white dark:bg-white/[0.03] p-3 rounded-2xl relative cursor-pointer transition-all duration-200 select-none border shadow-sm ${
                       item.isRemoved
-                        ? 'border-red-500 bg-red-950/20 shadow-lg shadow-red-500/10'
-                        : 'border-white/10 hover:border-indigo-500/50'
+                        ? 'border-red-500 bg-red-500/5 dark:bg-red-950/20 shadow-lg shadow-red-500/10'
+                        : 'border-gray-200/90 dark:border-white/5 hover:border-violet-500/50'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold border ${
                         item.isRemoved 
-                          ? 'bg-red-500/20 text-red-400 border-red-500/30' 
-                          : 'bg-indigo-600/30 text-indigo-300 border-indigo-500/30'
+                          ? 'bg-red-500/20 text-red-600 dark:text-red-400 border-red-500/30' 
+                          : 'bg-violet-500/10 text-violet-600 dark:text-violet-300 border-violet-500/20'
                       }`}>
                         Page {index + 1}
                       </span>
 
                       {item.isRemoved ? (
-                        <span className="flex items-center gap-1 text-[10px] text-red-400 font-bold bg-red-500/10 px-1.5 py-0.5 rounded border border-red-500/20">
+                        <span className="flex items-center gap-1 text-[10px] text-red-600 dark:text-red-400 font-bold bg-red-500/10 px-1.5 py-0.5 rounded border border-red-500/20">
                           <Trash2 className="w-3 h-3" />
                           <span>Delete</span>
                         </span>
                       ) : (
-                        <span className="text-[10px] text-emerald-400 font-semibold">Keep</span>
+                        <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">Keep</span>
                       )}
                     </div>
 
-                    <div className="w-full aspect-[1/1.3] rounded-xl bg-black/40 overflow-hidden border border-white/10 flex items-center justify-center p-1 relative">
+                    <div className="w-full aspect-[1/1.3] rounded-xl bg-gray-100 dark:bg-black/40 overflow-hidden border border-gray-200 dark:border-white/10 flex items-center justify-center p-1 relative">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img 
                         src={item.previewUrl} 
@@ -514,59 +494,67 @@ export default function RemovePdfPagesClient() {
         </div>
       )}
 
-      {/* Upgrade Modal */}
-      <UpgradeModal 
-        isOpen={showUpgradeModal} 
-        onClose={() => setShowUpgradeModal(false)} 
-        message={limitMessage} 
-      />
+      {/* AD SLOT 2: MIDDLE CONTENT HORIZONTAL AD */}
+      {SHOW_ADS && (
+        <div className="w-full flex flex-col items-center justify-center my-6">
+          <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+            Advertisement
+          </div>
+          <AdBanner
+            key="tool-middle-horizontal-ad"
+            slotId={AD_SLOTS.MIDDLE_BANNER}
+            className="w-full h-[90px] sm:h-[120px]"
+            format="horizontal"
+          />
+        </div>
+      )}
 
-      {/* SEO & CONTENT SECTION WITH EXACT mt-50 GAP AND max-w-6xl MATCH */}
-      <div className="mt-50 pt-16 border-t border-white/10 space-y-12 max-w-6xl mx-auto">
+      {/* 3. SEO & INFORMATIONAL CONTENT SECTION */}
+      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12 max-w-6xl mx-auto">
         
         {/* HERO SEO CONTENT */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-            Remove PDF Pages Online Free - <span className="text-indigo-400">Fast & Secure</span> Page Remover
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+            Remove PDF Pages Online Free - <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Fast & Secure</span> Page Remover
           </h2>
-          <p className="text-sm text-gray-300 leading-relaxed">
-            Need to delete extra pages or remove blank pdf pages from your document? Our tool lets you <strong>remove pdf pages online free</strong> without installing software. Whether you want to <strong>remove unwanted pdf pages</strong>, delete duplicate pages, or <strong>remove and add pdf pages</strong> to update your document, our web-based tool handles it all securely in your browser.
+          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+            Need to delete extra pages or remove blank PDF pages from your document? Our tool lets you <strong>remove PDF pages online free</strong> without installing software. Whether you want to <strong>remove unwanted PDF pages</strong>, delete duplicate pages, or <strong>remove and add PDF pages</strong> to update your document, our web-based tool handles it all securely in your browser.
           </p>
         </div>
 
         {/* HOW TO SECTION */}
         <div className="space-y-6">
-          <h3 className="text-xl font-bold text-white text-center">
-            How to Remove PDF Pages from PDF File easily
+          <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white text-center">
+            How to Remove PDF Pages from PDF File Easily
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center font-bold text-base">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 flex items-center justify-center font-bold text-base">
                 1
               </div>
-              <h4 className="text-base font-bold text-white">Upload Your File</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Select your document to <strong>remove pdf pages</strong>. You can process files from any device to <strong>remove pdf pages mac</strong>, Windows, or <strong>remove pdf pages iphone</strong>.
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Upload Your File</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Select your document to <strong>remove PDF pages</strong>. You can process files from any device to <strong>remove PDF pages on Mac</strong>, Windows, or <strong>remove PDF pages on iPhone</strong>.
               </p>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-base">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold text-base">
                 2
               </div>
-              <h4 className="text-base font-bold text-white">Select Pages to Delete</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Click thumbnails to <strong>remove some pdf pages</strong>, <strong>remove duplicate pdf pages</strong>, or type custom page ranges like &ldquo;2, 4-6&rdquo; to <strong>remove extra pdf pages</strong>.
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Select Pages to Delete</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Click thumbnails to <strong>remove some PDF pages</strong>, <strong>remove duplicate PDF pages</strong>, or type custom page ranges like &ldquo;2, 4-6&rdquo; to <strong>remove extra PDF pages</strong>.
               </p>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-base">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-base">
                 3
               </div>
-              <h4 className="text-base font-bold text-white">Download New PDF</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Click delete to process. Your updated document is generated instantly with <strong>remove pdf pages free</strong> functionality and no server uploads.
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Download New PDF</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Click delete to process. Your updated document is generated instantly with <strong>remove PDF pages free</strong> functionality and zero server uploads.
               </p>
             </div>
           </div>
@@ -574,80 +562,74 @@ export default function RemovePdfPagesClient() {
 
         {/* FEATURES GRID */}
         <div className="space-y-6">
-          <h3 className="text-xl font-bold text-white text-center">
+          <h3 className="text-xl sm:text-2xl font-extrabold text-gray-900 dark:text-white text-center">
             Comprehensive PDF Editing: Add, Remove, Merge & Combine Pages
           </h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Shield className="w-6 h-6 text-indigo-400" />
-              <h4 className="text-sm font-bold text-white">100% Client-Side Privacy</h4>
-              <p className="text-xs text-gray-400">
-                Safely <strong>remove pdf pages online</strong> without privacy risks. Your files stay on your device completely offline.
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Client-Side Privacy</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Safely <strong>remove PDF pages online</strong> without privacy risks. Your files stay on your device completely offline.
               </p>
             </div>
 
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Layers className="w-6 h-6 text-purple-400" />
-              <h4 className="text-sm font-bold text-white">Merge & Remove Pages</h4>
-              <p className="text-xs text-gray-400">
-                Easily <strong>combine and remove pdf pages</strong> or <strong>merge and remove pdf pages</strong> in one workflow.
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Merge & Remove Pages</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Easily <strong>combine and remove PDF pages</strong> or <strong>merge and remove PDF pages</strong> in one smooth workflow.
               </p>
             </div>
 
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Plus className="w-6 h-6 text-yellow-400" />
-              <h4 className="text-sm font-bold text-white">Remove & Add New Pages</h4>
-              <p className="text-xs text-gray-400">
-                Use our suite to <strong>remove pdf pages and add new</strong> pages, or <strong>add remove pdf pages online</strong> seamlessly.
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Plus className="w-6 h-6 text-amber-500" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Remove & Add New Pages</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Use our suite to <strong>remove PDF pages and add new</strong> pages, or <strong>add remove PDF pages online</strong> seamlessly.
               </p>
             </div>
 
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Zap className="w-6 h-6 text-emerald-400" />
-              <h4 className="text-sm font-bold text-white">Cross-Platform Support</h4>
-              <p className="text-xs text-gray-400">
-                Find out <strong>how to remove pdf pages on mac</strong> or <strong>how to remove pdf pages on iphone</strong> without complex software.
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Zap className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Cross-Platform Support</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Find out <strong>how to remove PDF pages on Mac</strong> or <strong>how to remove PDF pages on iPhone</strong> without complex software.
               </p>
             </div>
           </div>
         </div>
 
-        {/* FAQ SECTION */}
-        <div className="glass-card p-8 rounded-2xl border border-white/10 space-y-6">
-          <h3 className="text-xl font-bold text-white flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-indigo-400" />
-            <span>Frequently Asked Questions</span>
-          </h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-gray-300">
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">How to remove pdf pages from pdf file online?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Simply upload your PDF, click on any thumbnail card to mark <strong>remove unwanted pdf pages</strong> or <strong>remove blank pdf pages</strong>, and click Delete. You get an instant download link to <strong>remove pdf pages free</strong>.
-              </p>
+        {/* ACCORDION FAQ SECTION */}
+        <div className="space-y-8 max-w-4xl mx-auto pt-4">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              <HelpCircle className="w-4 h-4" />
+              <span>Got Questions?</span>
             </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Frequently Asked Questions
+            </h3>
+          </div>
 
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">How to remove pdf pages on mac & Preview?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                If you wonder <strong>how to remove pdf pages in preview</strong>, open the PDF in Preview, show thumbnails, select a page, and press Delete. Alternatively, use our tool to <strong>remove pdf pages mac</strong> online faster without opening apps.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">How to remove pdf pages on iphone?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Wondering <strong>how to remove pdf pages on iphone</strong>? Open Safari, navigate to our free web page, select your PDF file, tap the thumbnails you want to delete, and download your clean PDF directly to your Files app.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">Can I remove and add pdf pages online free?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Yes! You can <strong>remove and add pdf pages</strong>, perform <strong>remove and combine pdf pages</strong>, or use our PDF tools to <strong>remove pdf pages and add</strong> fresh content to your document in seconds.
-              </p>
-            </div>
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => (
+              <details 
+                key={idx} 
+                className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all cursor-pointer shadow-sm [&_summary::-webkit-details-marker]:hidden"
+              >
+                <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+                  <span>{faq.q}</span>
+                  <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+                    <ChevronDown className="w-5 h-5" />
+                  </span>
+                </summary>
+                <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
 

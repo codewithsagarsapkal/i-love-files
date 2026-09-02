@@ -4,13 +4,16 @@ import Script from "next/script";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { LimitProvider } from "../components/LimitProvider";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const viewport: Viewport = {
-  themeColor: "#060911",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#060911" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -18,8 +21,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://ilovefiles.in"),
   title: {
-    default: "ILoveFiles - Fast, Private & Free Online Image & PDF Tools",
-    template: "%s - ILoveFiles",
+    default: "iLoveFiles - Fast, Private & Free Online Image & PDF Tools",
+    template: "%s | iLoveFiles",
   },
   description:
     "Convert, compress, merge, split, and edit PDF & image files directly in your browser. 100% secure, ultra-fast client-side processing without uploading files to servers.",
@@ -100,39 +103,48 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body suppressHydrationWarning className="min-h-screen flex flex-col justify-between antialiased bg-[#060911] text-gray-100">
-        {/* Google Analytics Scripts */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-M8MCRQVFDK"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-M8MCRQVFDK');
-          `}
-        </Script>
+      <body
+        suppressHydrationWarning
+        className="min-h-screen flex flex-col justify-between antialiased bg-white text-gray-900 dark:bg-[#060911] dark:text-gray-100 transition-colors duration-200"
+      >
+        {/* enableSystem={false} rakha hai taaki System OS preference override na ho */}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
+          {/* Google Analytics Scripts */}
+          <Script
+            src="https://www.googletagmanager.com/gtag/js?id=G-M8MCRQVFDK"
+            strategy="afterInteractive"
+          />
+          <Script id="google-analytics" strategy="afterInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-M8MCRQVFDK');
+            `}
+          </Script>
 
-        {/* Google AdSense Script */}
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9634982923123722"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
+          {/* Google AdSense Script */}
+          <Script
+            async
+            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9634982923123722"
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
 
-        {/* Razorpay Script */}
-        <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
-        
-        {/* Poori website ko LimitProvider se wrap kiya */}
-        <LimitProvider>
+          {/* Header Navigation */}
           <Navbar />
-          <main className="flex-grow">{children}</main>
-          <Footer />
-        </LimitProvider>
 
+          {/* Main Content Area */}
+          <main className="flex-grow">{children}</main>
+
+          {/* Footer */}
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

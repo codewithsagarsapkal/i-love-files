@@ -4,11 +4,18 @@ import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import { 
   FileText, Download, RefreshCw, Trash2, 
-  ArrowLeft, Sparkles, Zap, CheckCircle, 
-  Shield, Clock, HelpCircle, FileCheck, UploadCloud
+  ArrowLeft, Sparkles, Zap, Shield, 
+  Clock, HelpCircle, FileCheck, UploadCloud, ChevronDown, Layers
 } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
-import UpgradeModal from '@/components/UpgradeModal';
+import AdBanner from '@/components/AdBanner';
+
+// 🔴 AD SLOTS FOR THIS TOOL
+const AD_SLOTS = {
+  ACTION_BANNER: '8432264569',
+  MIDDLE_BANNER: '3076101302',
+};
+
+const SHOW_ADS = false; // Live production par true karein
 
 interface WordFileItem {
   id: string;
@@ -21,16 +28,9 @@ export default function WordToPdfConverterClient() {
   const [wordFile, setWordFile] = useState<WordFileItem | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [loadingText, setLoadingText] = useState('');
-  const [isCheckingLimit, setIsCheckingLimit] = useState(false);
-  
   const [convertedPdfUrl, setConvertedPdfUrl] = useState<string | null>(null);
 
-  // Universal Upgrade Modal States
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [limitMessage, setLimitMessage] = useState('');
-
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const supabase = createClient();
 
   // Format File Size
   const formatSize = (bytes: number) => {
@@ -65,43 +65,6 @@ export default function WordToPdfConverterClient() {
     });
   };
 
-  // Limit Check Logic
-  const checkAndConsumeLimit = async (count: number = 1): Promise<boolean> => {
-    const { data: { user } } = await supabase.auth.getUser();
-
-    if (!user) {
-      const GUEST_LIMIT = 5;
-      const usage = parseInt(localStorage.getItem('ilovefiles_guest_word_usage') || '0', 10);
-      
-      if (usage >= GUEST_LIMIT) {
-        setLimitMessage('Free guest limit reached. Please log in to continue.');
-        setShowUpgradeModal(true);
-        return false;
-      }
-      localStorage.setItem('ilovefiles_guest_word_usage', (usage + 1).toString());
-      return true;
-    }
-
-    try {
-      const response = await fetch('/api/check-limit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ userId: user.id, type: 'word_to_pdf', count }),
-      });
-      const data = await response.json();
-      
-      if (!data.allowed) {
-        setLimitMessage(data.message || 'Daily limit reached. Please upgrade.');
-        setShowUpgradeModal(true);
-        return false;
-      }
-      return true;
-    } catch (e) {
-      console.error('Limit check failed', e);
-      return true;
-    }
-  };
-
   // File Select Handler
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files || e.target.files.length === 0) return;
@@ -133,22 +96,14 @@ export default function WordToPdfConverterClient() {
     setConvertedPdfUrl(null);
   };
 
-  // Fixed Process Conversion Engine (Prevents Blank PDF Page Issue)
+  // Process Conversion Engine
   const processConversion = async () => {
     if (!wordFile) {
       alert('Please select a Word doc to convert.');
       return;
     }
 
-    if (isProcessing || isCheckingLimit) return;
-
-    setIsCheckingLimit(true);
-    const canProceed = await checkAndConsumeLimit(1);
-    if (!canProceed) {
-      setIsCheckingLimit(false);
-      return;
-    }
-    setIsCheckingLimit(false);
+    if (isProcessing) return;
 
     setIsProcessing(true);
     setLoadingText('Parsing Word document layout...');
@@ -247,22 +202,41 @@ export default function WordToPdfConverterClient() {
     document.body.removeChild(a);
   };
 
+  const faqs = [
+    {
+      q: "How to convert Word to PDF online for free?",
+      a: "Simply upload your Word document (.doc or .docx) to our tool, click 'Convert Word to PDF', and instantly download your formatted PDF document without registration or watermarks."
+    },
+    {
+      q: "Can I convert MS Word to PDF on Mac, Windows, or Mobile?",
+      a: "Yes! Our online converter functions inside any modern web browser across Windows, macOS, Android, and iOS devices."
+    },
+    {
+      q: "Is my uploaded document private and secure?",
+      a: "Absolutely. All processing occurs locally within your browser RAM. Your confidential documents are never uploaded to external cloud servers."
+    },
+    {
+      q: "Will my Word document layout and fonts be preserved?",
+      a: "Yes, our conversion engine parses headings, standard paragraphs, tables, lists, and inline styles to accurately replicate your Word file structure inside the generated PDF."
+    }
+  ];
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 text-gray-900 dark:text-gray-100">
       
-      {/* TOOL HEADER */}
+      {/* 1. TOOL HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Link href="/" className="p-2.5 rounded-xl glass-card hover:bg-white/10 text-gray-300 transition-all">
+          <Link href="/" className="p-2.5 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/50 text-gray-700 dark:text-gray-300 transition-all shadow-sm">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
               <span>Convert Word to PDF Online Free</span>
-              <Sparkles className="w-5 h-5 text-indigo-400" />
+              <Sparkles className="w-5 h-5 text-violet-500" />
             </h1>
-            <p className="text-xs text-gray-400 mt-1">
-              Easily turn your DOC, DOCX, and MS Word documents into polished PDF files instantly.
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 mt-1 font-normal">
+              Easily turn your DOC, DOCX, and MS Word documents into polished PDF files instantly on <span className="text-violet-600 dark:text-violet-400 font-semibold">ilovefiles</span>.
             </p>
           </div>
         </div>
@@ -270,7 +244,7 @@ export default function WordToPdfConverterClient() {
         {wordFile && (
           <button 
             onClick={removeFile}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
           >
             <Trash2 className="w-4 h-4" />
             <span>Remove File</span>
@@ -278,11 +252,11 @@ export default function WordToPdfConverterClient() {
         )}
       </div>
 
-      {/* DROPZONE / FILE CARD */}
+      {/* 2. DROPZONE / CONTROL STATE */}
       {!wordFile ? (
         <div 
           onClick={() => fileInputRef.current?.click()}
-          className="glass-card border-2 border-dashed border-indigo-500/30 hover:border-indigo-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-indigo-950/10 group space-y-4"
+          className="bg-white dark:bg-white/[0.02] border-2 border-dashed border-violet-500/30 hover:border-violet-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-violet-50 dark:hover:bg-violet-950/10 group flex flex-col items-center justify-center gap-4 shadow-sm min-h-[260px]"
         >
           <input 
             type="file" 
@@ -291,66 +265,81 @@ export default function WordToPdfConverterClient() {
             accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" 
             className="hidden" 
           />
-          <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto text-indigo-400 group-hover:scale-110 transition-transform">
-            <UploadCloud className="w-8 h-8" />
+          <div className="w-16 h-16 shrink-0 min-w-[64px] min-h-[64px] rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform">
+            <UploadCloud className="w-8 h-8 shrink-0" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-white">Select Word Document or Drag & Drop</h3>
-            <p className="text-xs text-gray-400">Convert DOCX or MS Word to PDF file online with free high accuracy</p>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white">Select Word Document or Drag & Drop</h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">Convert DOCX or MS Word to PDF file online with free high accuracy</p>
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
-            <Zap className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs text-gray-700 dark:text-gray-300">
+            <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
             <span>Fast Word doc to PDF conversion with zero formatting loss</span>
           </div>
         </div>
       ) : (
         /* SELECTED FILE AND ACTION BAR */
         <div className="space-y-6">
-          <div className="glass-card p-6 space-y-4 border border-indigo-500/20">
+          <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center border border-blue-500/30">
+                <div className="w-12 h-12 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center border border-violet-500/20 shrink-0">
                   <FileText className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white truncate max-w-xs sm:max-w-md" title={wordFile.name}>
+                  <h4 className="text-base font-bold text-gray-900 dark:text-white truncate max-w-xs sm:max-w-md" title={wordFile.name}>
                     {wordFile.name}
                   </h4>
-                  <p className="text-xs text-gray-400 mt-0.5">{formatSize(wordFile.size)} • Word Document</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{formatSize(wordFile.size)} • Word Document</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-3 w-full sm:w-auto">
                 <button
                   onClick={removeFile}
-                  className="px-4 py-2.5 rounded-xl glass-card hover:bg-white/10 text-xs font-semibold text-gray-300 transition-all border border-white/10 flex items-center justify-center gap-2 flex-1 sm:flex-initial"
+                  className="px-4 py-2.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 hover:bg-gray-200 dark:hover:bg-white/10 text-xs font-semibold text-gray-700 dark:text-gray-300 transition-all flex items-center justify-center gap-2 flex-1 sm:flex-initial"
                 >
-                  <Trash2 className="w-4 h-4 text-red-400" />
+                  <Trash2 className="w-4 h-4 text-red-500" />
                   <span>Change File</span>
                 </button>
 
                 <button
                   onClick={processConversion}
-                  disabled={isProcessing || isCheckingLimit}
-                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-50 shadow-lg shadow-indigo-600/20 flex-1 sm:flex-initial"
+                  disabled={isProcessing}
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-50 shadow-lg shadow-violet-600/20 flex-1 sm:flex-initial"
                 >
-                  <RefreshCw className={`w-4 h-4 ${(isProcessing || isCheckingLimit) ? 'animate-spin' : ''}`} />
-                  <span>{(isProcessing || isCheckingLimit) ? (loadingText || 'Converting...') : 'Convert Word to PDF'}</span>
+                  <RefreshCw className={`w-4 h-4 ${isProcessing ? 'animate-spin' : ''}`} />
+                  <span>{isProcessing ? (loadingText || 'Converting...') : 'Convert Word to PDF'}</span>
                 </button>
               </div>
             </div>
           </div>
 
+          {/* AD SLOT 1: BELOW TOOL CONTROLS */}
+          {SHOW_ADS && (
+            <div className="w-full flex flex-col items-center justify-center">
+              <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+                Advertisement
+              </div>
+              <AdBanner
+                key="tool-action-horizontal-ad"
+                slotId={AD_SLOTS.ACTION_BANNER}
+                className="w-full h-[90px] sm:h-[120px]"
+                format="horizontal"
+              />
+            </div>
+          )}
+
           {/* SUCCESS DOWNLOAD CARD */}
           {convertedPdfUrl && (
-            <div className="glass-card p-6 border border-emerald-500/30 bg-emerald-500/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="bg-emerald-500/10 border border-emerald-500/30 p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                  <CheckCircle className="w-6 h-6" />
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                  <FileCheck className="w-6 h-6" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white">Word File Converted to PDF Successfully!</h4>
-                  <p className="text-xs text-emerald-300">Your PDF document is ready for instant download.</p>
+                  <h4 className="text-base font-bold text-gray-900 dark:text-white">Word File Converted to PDF Successfully!</h4>
+                  <p className="text-xs text-emerald-700 dark:text-emerald-300">Your PDF document is ready for instant download.</p>
                 </div>
               </div>
 
@@ -366,150 +355,150 @@ export default function WordToPdfConverterClient() {
 
           {/* PROCESSING INDICATOR */}
           {isProcessing && (
-            <div className="glass-card p-8 text-center text-gray-300 space-y-3">
-              <RefreshCw className="w-8 h-8 animate-spin mx-auto text-indigo-400" />
-              <p className="text-sm font-semibold">{loadingText}</p>
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-8 rounded-2xl text-center space-y-3 shadow-sm">
+              <RefreshCw className="w-8 h-8 animate-spin mx-auto text-violet-600 dark:text-violet-400" />
+              <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">{loadingText}</p>
             </div>
           )}
         </div>
       )}
 
-      {/* Upgrade Modal Integration */}
-      <UpgradeModal 
-        isOpen={showUpgradeModal} 
-        onClose={() => setShowUpgradeModal(false)} 
-        message={limitMessage} 
-      />
+      {/* AD SLOT 2: MIDDLE CONTENT HORIZONTAL AD */}
+      {SHOW_ADS && (
+        <div className="w-full flex flex-col items-center justify-center my-6">
+          <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+            Advertisement
+          </div>
+          <AdBanner
+            key="tool-middle-horizontal-ad"
+            slotId={AD_SLOTS.MIDDLE_BANNER}
+            className="w-full h-[90px] sm:h-[120px]"
+            format="horizontal"
+          />
+        </div>
+      )}
 
-      {/* ------------------------------------------------------------- */}
-      {/* MT-50 GAP & SEO CONTENT SECTION BELOW THE TOOL */}
-      {/* ------------------------------------------------------------- */}
-      <div className="mt-50 pt-16 border-t border-white/10 space-y-12">
+      {/* 3. SEO & INFORMATIONAL CONTENT SECTION */}
+      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
         
         {/* SEO HERO SECTION */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-            Fast & Reliable <span className="text-indigo-400">Word to PDF Converter Online</span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+            Fast & Reliable <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Word to PDF Converter Online</span>
           </h2>
-          <p className="text-sm text-gray-300 leading-relaxed">
+          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
             Need to <strong>convert word to pdf</strong> quickly without losing formatting? Our free <strong>word to pdf converter</strong> transforms your <strong>word file to pdf</strong> in seconds. Whether you are using <strong>ms word to pdf</strong> formats like DOC or DOCX, our <strong>word to pdf converter online free</strong> ensures crystal-clear output for all your <strong>word document convert to pdf</strong> needs.
           </p>
         </div>
 
         {/* HOW TO CONVERT GUIDE */}
         <div className="space-y-6 max-w-6xl mx-auto">
-          <h3 className="text-xl font-bold text-white text-center">
+          <h3 className="text-xl font-bold text-gray-900 dark:text-white text-center">
             How to Word to PDF: 3 Easy Steps to Convert Word File to PDF
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-base">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-base">
                 1
               </div>
-              <h4 className="text-base font-bold text-white">Upload Word File</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Upload Word File</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
                 Choose your <strong>word doc to pdf</strong> candidate by clicking select or dropping your file into our <strong>word to pdf free</strong> conversion tool.
               </p>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-base">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-600 dark:text-pink-400 flex items-center justify-center font-bold text-base">
                 2
               </div>
-              <h4 className="text-base font-bold text-white">Convert to PDF Online</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Convert to PDF Online</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
                 Click <strong>word convert to pdf</strong>. Our intelligent rendering engine processes your <strong>word file to pdf converter</strong> request instantly.
               </p>
             </div>
 
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-base">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-base">
                 3
               </div>
-              <h4 className="text-base font-bold text-white">Download PDF Document</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Download PDF Document</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
                 Get your newly formatted <strong>word to pdf file</strong> ready for download, print, or sharing across any device.
               </p>
             </div>
           </div>
         </div>
 
-        {/* FEATURES & ADVANTAGES */}
+        {/* FEATURES & ADVANTAGES GRID */}
         <div className="space-y-6 max-w-6xl mx-auto">
-          <h3 className="text-xl font-bold text-white text-center">
+          <h3 className="text-xl font-bold text-gray-900 dark:text-white text-center">
             Why Use Our Word to PDF Online Free Converter Tool?
           </h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Shield className="w-6 h-6 text-indigo-400" />
-              <h4 className="text-sm font-bold text-white">100% Privacy & Security</h4>
-              <p className="text-xs text-gray-400">
-                Your <strong>word document convert to pdf</strong> tasks remain private. Files are processed securely with automatic cleanup.
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Privacy & Security</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Your <strong>word document convert to pdf</strong> tasks remain private. Files are processed locally inside browser RAM.
               </p>
             </div>
 
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Zap className="w-6 h-6 text-yellow-400" />
-              <h4 className="text-sm font-bold text-white">OCR & Scanned Word Support</h4>
-              <p className="text-xs text-gray-400">
-                Turn image-rich or <strong>scanned word to pdf</strong> documents into text-searchable PDFs using built-in <strong>word to pdf ocr</strong> tech.
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Zap className="w-6 h-6 text-amber-500" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Lightning Fast</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Instant browser-based parsing eliminates upload delays for seamless Word to PDF creation.
               </p>
             </div>
 
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <FileCheck className="w-6 h-6 text-purple-400" />
-              <h4 className="text-sm font-bold text-white">Preserves All Formatting</h4>
-              <p className="text-xs text-gray-400">
-                Wondering <strong>how to save word to pdf</strong> perfectly? Our tool retains fonts, tables, margins, and images intact.
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Preserves Formatting</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Retains headings, tables, margins, text styles, and image layouts accurately in the output PDF.
               </p>
             </div>
 
-            <div className="glass-card p-5 rounded-2xl border border-white/10 space-y-2">
-              <Clock className="w-6 h-6 text-emerald-400" />
-              <h4 className="text-sm font-bold text-white">Free & Instant Online Access</h4>
-              <p className="text-xs text-gray-400">
-                No software installation needed. Enjoy unlimited access to our <strong>word convert to pdf free</strong> suite from any browser.
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Unlimited Access</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                No software installation or account sign-ups needed. Enjoy 100% free unlimited conversions.
               </p>
             </div>
           </div>
         </div>
 
-        {/* FREQUENTLY ASKED QUESTIONS (FAQS) */}
-        <div className="glass-card p-8 rounded-2xl border border-white/10 space-y-6 max-w-6xl mx-auto">
-          <h3 className="text-xl font-bold text-white flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-indigo-400" />
-            <span>Frequently Asked Questions (FAQs)</span>
-          </h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-gray-300">
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">How to make the word to pdf conversion free online?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Simply upload your document to our <strong>word to pdf converter free</strong> tool, hit convert, and save your PDF. There are no hidden fees or mandatory registrations required.
-              </p>
+        {/* ACCORDION FAQ SECTION */}
+        <div className="space-y-8 max-w-4xl mx-auto pt-4">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              <HelpCircle className="w-4 h-4" />
+              <span>Got Questions?</span>
             </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Frequently Asked Questions (FAQs)
+            </h3>
+          </div>
 
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">Can I convert MS Word to PDF on Mac, Windows, or Mobile?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Yes! Our <strong>word to pdf online</strong> converter works smoothly across all operating systems including Windows, macOS, Android, and iOS.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">How to word to pdf for scanned documents?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Our <strong>scanned word to pdf</strong> feature utilizes advanced <strong>word to pdf ocr</strong> technology to process image scans inside Word documents and produce editable/searchable PDFs.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">Why should I use this word file to pdf converter over desktop software?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Using our <strong>word to pdf converter online free</strong> eliminates the need to install heavy software while providing instant <strong>word file to pdf</strong> conversion with maximum security.
-              </p>
-            </div>
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => (
+              <details 
+                key={idx} 
+                className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all cursor-pointer shadow-sm [&_summary::-webkit-details-marker]:hidden"
+              >
+                <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+                  <span>{faq.q}</span>
+                  <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+                    <ChevronDown className="w-5 h-5" />
+                  </span>
+                </summary>
+                <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
 

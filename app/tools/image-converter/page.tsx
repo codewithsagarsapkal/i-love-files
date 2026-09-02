@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import ImageConverterClient from './ImageConverterClient';
 
 export const metadata: Metadata = {
-  title: 'Free Image Converter Online - Convert JPG, PNG, WEBP, ICO | I Love Files',
+  title: 'Free Image Converter Online - Convert JPG, PNG, WEBP, ICO',
   description: 'Convert JPG to PNG, WEBP to JPG, PNG to ICO, and 4K images instantly in your browser. 100% private, free, fast online image converter with zero quality loss.',
   keywords: [
     'jpeg to png converter',
@@ -16,12 +16,12 @@ export const metadata: Metadata = {
     'i love files image converter'
   ],
   alternates: {
-    canonical: 'https://ilovefiles.com/image-converter',
+    canonical: 'https://ilovefiles.com/tools/image-converter',
   },
   openGraph: {
-    title: 'Free Image Converter Online - Convert JPG, PNG, WEBP, ICO',
+    title: 'Free Image Converter Online - Convert JPG, PNG, WEBP, ICO | iLoveFiles',
     description: 'Convert JPG to PNG, WEBP to JPG, PNG to ICO instantly with zero quality loss. 100% private browser conversion.',
-    url: 'https://ilovefiles.com/image-converter',
+    url: 'https://ilovefiles.com/tools/image-converter',
     siteName: 'I Love Files',
     type: 'website',
   },

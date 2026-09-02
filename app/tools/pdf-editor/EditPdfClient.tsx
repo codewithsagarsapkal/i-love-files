@@ -5,11 +5,18 @@ import Link from 'next/link';
 import { 
   ArrowLeft, Sparkles, Download, Trash2, Type, 
   Pencil, Square, Circle as CircleIcon, Image as ImageIcon, 
-  HelpCircle, Zap, RefreshCw, Triangle, Star, Minus, ZoomIn, ZoomOut
+  HelpCircle, Zap, RefreshCw, Triangle, Star, Minus,
+  Shield, Clock, Layers, ChevronDown, Wrench
 } from 'lucide-react';
-import UpgradeModal from '@/components/UpgradeModal';
-import { createClient } from '@/lib/supabase/client';
-const GUEST_LIMIT = 5;
+import AdBanner from '@/components/AdBanner';
+
+// 🔴 AD SLOTS FOR EDIT PDF TOOL
+const AD_SLOTS = {
+  ACTION_BANNER: '8432264569',
+  MIDDLE_BANNER: '3076101302',
+};
+
+const SHOW_ADS = false; // Live production me true karein
 
 interface OverlayElement {
   id: string;
@@ -45,24 +52,19 @@ export default function EditPdfClient() {
   
   // Dragging & Resizing States
   const [isDragging, setIsDragging] = useState<boolean>(false);
-  const [isResizing, setIsResizing] = useState<boolean>(false);
   const [dragOffset, setDragOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [resizeStart, setResizeStart] = useState<{ x: number; y: number; width: number; height: number; fontSize: number }>({ x: 0, y: 0, width: 0, height: 0, fontSize: 0 });
 
   // Freehand Canvas State
   const [isDrawing, setIsDrawing] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // Loading & Modal States
+  // Loading States
   const [isProcessing, setIsProcessing] = useState(false);
   const [loadingText, setLoadingText] = useState('');
-  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
-  const [limitMessage, setLimitMessage] = useState('');
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const pdfContainerRef = useRef<HTMLDivElement>(null);
-  
 
   // Selected element helper
   const selectedElement = elements.find((el) => el.id === selectedElementId);
@@ -95,7 +97,7 @@ export default function EditPdfClient() {
     });
   };
 
-  // Handle PDF Upload with Limit Enforcement & Auto-Reset Logic
+  // Handle PDF Upload
   const handlePdfUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files || e.target.files.length === 0) return;
     const file = e.target.files[0];
@@ -104,84 +106,10 @@ export default function EditPdfClient() {
       return;
     }
 
-    // ------------------- LIMIT CHECK LOGIC START -------------------
-    const supabase = createClient();
-    const { data: { session } } = await supabase.auth.getSession();
-
-    if (!session) {
-      // 1. Without Login (Guest) User Logic & Auto-Reset
-      const today = new Date().toISOString().split('T')[0];
-      const storedDate = localStorage.getItem('ilovefiles_guest_pdf_date');
-      let usage = parseInt(localStorage.getItem('ilovefiles_guest_pdf_usage') || '0', 10);
-
-      // Auto-Reset on new date
-      if (storedDate !== today) {
-        usage = 0;
-        localStorage.setItem('ilovefiles_guest_pdf_date', today);
-        localStorage.setItem('ilovefiles_guest_pdf_usage', '0');
-      }
-
-      if (usage >= GUEST_LIMIT) {
-        setLimitMessage(`You have reached the guest limit of ${GUEST_LIMIT} PDFs per day. Please log in or sign up for a free account to continue!`);
-        setShowUpgradeModal(true);
-        if (e.target) e.target.value = '';
-        return;
-      }
-
-      // Increment guest usage count
-      localStorage.setItem('ilovefiles_guest_pdf_usage', (usage + 1).toString());
-    } else {
-      // 2. Login User Limit & Auto-Reset Check via API
-      try {
-        const res = await fetch('/api/check-limit');
-        const data = await res.json();
-
-        if (!data.allowed) {
-          setLimitMessage(data.message || 'Daily usage limit reached for Logged in Users.');
-          setShowUpgradeModal(true);
-          if (e.target) e.target.value = '';
-          return;
-        }
-      } catch (err) {
-        console.error('Error checking user usage limit:', err);
-      }
-    }
-    // ------------------- LIMIT CHECK LOGIC END -------------------
-
     setPdfFile(file);
     setIsProcessing(true);
     setLoadingText('Rendering PDF pages...');
     setElements([]);
-
-    try {
-      const pdfjsLib = await loadPdfJs();
-      const arrayBuffer = await file.arrayBuffer();
-      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-
-      const renderedPages: string[] = [];
-      for (let i = 1; i <= pdf.numPages; i++) {
-        const page = await pdf.getPage(i);
-        const viewport = page.getViewport({ scale: 1.5 });
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-        canvas.height = viewport.height;
-        canvas.width = viewport.width;
-
-        if (ctx) {
-          await page.render({ canvasContext: ctx, viewport }).promise;
-          renderedPages.push(canvas.toDataURL('image/png'));
-        }
-      }
-
-      setPdfPages(renderedPages);
-      setCurrentPage(1);
-    } catch (err) {
-      console.error('Error rendering PDF:', err);
-      alert('Failed to load PDF preview.');
-    } finally {
-      setIsProcessing(false);
-      setLoadingText('');
-    }
 
     try {
       const pdfjsLib = await loadPdfJs();
@@ -306,49 +234,7 @@ export default function EditPdfClient() {
     }
   };
 
-  // Resizing Handlers
-  const handleResizeStart = (e: React.MouseEvent, el: OverlayElement) => {
-    e.stopPropagation();
-    setIsResizing(true);
-    setSelectedElementId(el.id);
-    setResizeStart({
-      x: e.clientX,
-      y: e.clientY,
-      width: el.width || 100,
-      height: el.height || 100,
-      fontSize: el.fontSize || 20,
-    });
-  };
-
   const handleMouseMove = (e: React.MouseEvent) => {
-    if (isResizing && selectedElementId) {
-      const dx = e.clientX - resizeStart.x;
-      const dy = e.clientY - resizeStart.y;
-
-      setElements((prev) =>
-        prev.map((el) => {
-          if (el.id === selectedElementId) {
-            if (el.type === 'image' || el.type === 'shape') {
-              return {
-                ...el,
-                width: Math.max(20, resizeStart.width + dx),
-                height: Math.max(10, resizeStart.height + dy),
-              };
-            }
-            if (el.type === 'emoji' || el.type === 'text') {
-              const scale = 1 + dx / 150;
-              return {
-                ...el,
-                fontSize: Math.max(12, Math.round(resizeStart.fontSize * scale)),
-              };
-            }
-          }
-          return el;
-        })
-      );
-      return;
-    }
-
     if (isDragging && selectedElementId) {
       setElements((prev) =>
         prev.map((el) =>
@@ -362,10 +248,9 @@ export default function EditPdfClient() {
 
   const handleMouseUp = () => {
     setIsDragging(false);
-    setIsResizing(false);
   };
 
-  // Drawing Handlers + Auto Uncheck Brush Tool
+  // Drawing Handlers
   const startDrawing = (e: React.MouseEvent<HTMLCanvasElement>) => {
     if (activeTool !== 'draw') return;
     const canvas = canvasRef.current;
@@ -398,7 +283,7 @@ export default function EditPdfClient() {
   const stopDrawing = () => {
     if (isDrawing) {
       setIsDrawing(false);
-      setActiveTool('select'); // Auto-uncheck brush tool after drawing stroke
+      setActiveTool('select');
     }
   };
 
@@ -408,7 +293,7 @@ export default function EditPdfClient() {
     setSelectedElementId(null);
   };
 
-  // Export PDF with Lib
+  // Export PDF with PDF-Lib
   const handleDownload = async () => {
     if (!pdfFile) return;
     setIsProcessing(true);
@@ -455,22 +340,37 @@ export default function EditPdfClient() {
 
   const emojiList = ['⭐', '🔥', '✅', '❌', '❤️', '👍', '📌', '🎯'];
 
+  const faqs = [
+    {
+      q: "Is this PDF Editor completely free to use?",
+      a: "Yes, 100% free with unlimited usage. You can edit text, insert images, draw annotations, and export documents without watermarks or accounts."
+    },
+    {
+      q: "Are my uploaded PDF documents safe and private?",
+      a: "Your privacy is fully protected. All page rendering, text overlays, and PDF exporting occur locally inside your browser memory. Your files are never uploaded to any cloud server."
+    },
+    {
+      q: "Can I edit existing text in a scanned PDF document?",
+      a: "You can overlay new text, write annotations, covers, shapes, or images over any PDF page directly."
+    }
+  ];
+
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 text-gray-900 dark:text-gray-100">
       
-      {/* TOOL HEADER */}
+      {/* 1. TOOL HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Link href="/" className="p-2.5 rounded-xl glass-card hover:bg-white/10 text-gray-300 transition-all">
+          <Link href="/" className="p-2.5 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/50 text-gray-700 dark:text-gray-300 transition-all shadow-sm">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white flex items-center gap-2">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
               <span>Edit PDF Online Free</span>
-              <Sparkles className="w-5 h-5 text-indigo-400" />
+              <Sparkles className="w-5 h-5 text-violet-500" />
             </h1>
-            <p className="text-xs text-gray-400 mt-1">
-              Add text, change colors, insert images, draw annotations, resize shapes & emojis easily.
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 mt-1 font-normal">
+              Add text, images, shapes, draw annotations, and edit PDFs easily on <span className="text-violet-600 dark:text-violet-400 font-semibold">ilovefiles</span>.
             </p>
           </div>
         </div>
@@ -478,7 +378,7 @@ export default function EditPdfClient() {
         {pdfFile && (
           <button 
             onClick={() => { setPdfFile(null); setPdfPages([]); setElements([]); }}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
+            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-all self-start sm:self-auto"
           >
             <Trash2 className="w-4 h-4" />
             <span>Clear Document</span>
@@ -486,11 +386,11 @@ export default function EditPdfClient() {
         )}
       </div>
 
-      {/* DROPZONE / UPLOAD */}
+      {/* 2. DROPZONE OR EDITOR WORKSPACE */}
       {!pdfFile ? (
         <div 
           onClick={() => fileInputRef.current?.click()}
-          className="glass-card border-2 border-dashed border-indigo-500/30 hover:border-indigo-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-indigo-950/10 group space-y-4"
+          className="bg-white dark:bg-white/[0.02] border-2 border-dashed border-violet-500/30 hover:border-violet-500/60 p-12 text-center rounded-2xl cursor-pointer transition-all hover:bg-violet-50 dark:hover:bg-violet-950/10 group flex flex-col items-center justify-center gap-4 shadow-sm min-h-[260px]"
         >
           <input 
             type="file" 
@@ -499,16 +399,16 @@ export default function EditPdfClient() {
             accept="application/pdf" 
             className="hidden" 
           />
-          <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto text-indigo-400 group-hover:scale-110 transition-transform">
-            <Type className="w-8 h-8" />
+          <div className="w-16 h-16 shrink-0 min-w-[64px] min-h-[64px] rounded-2xl bg-violet-500/10 border border-violet-500/20 flex items-center justify-center text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform">
+            <Type className="w-8 h-8 shrink-0" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-white">Select PDF File to Edit</h3>
-            <p className="text-xs text-gray-400">Edit PDF text online, add images, draw annotations, and add shapes effortlessly</p>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white">Select PDF File to Edit</h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">Edit PDF text online, insert images, draw annotations, and add shapes effortlessly</p>
           </div>
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
-            <Zap className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
-            <span>100% Free Client-Side Browser Editor</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs text-gray-700 dark:text-gray-300">
+            <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
+            <span>100% Free & Private client-side browser editor — No file uploads</span>
           </div>
         </div>
       ) : (
@@ -516,23 +416,23 @@ export default function EditPdfClient() {
         <div className="space-y-6">
           
           {/* TOOLBAR CONTROLS */}
-          <div className="glass-card p-4 rounded-2xl flex flex-wrap items-center justify-between gap-4 border border-white/10">
+          <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-4 rounded-2xl shadow-sm flex flex-wrap items-center justify-between gap-4">
             
             {/* Action Tools */}
             <div className="flex items-center flex-wrap gap-2">
               <button
                 onClick={addTextElement}
-                className="px-3 py-2 rounded-xl bg-indigo-600/30 border border-indigo-500/40 text-indigo-200 text-xs font-semibold hover:bg-indigo-600/50 flex items-center gap-1.5 transition-all"
+                className="px-3 py-2 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-300 text-xs font-semibold hover:bg-violet-500/20 flex items-center gap-1.5 transition-all"
               >
-                <Type className="w-4 h-4 text-indigo-400" />
+                <Type className="w-4 h-4 text-violet-500" />
                 <span>Add Text</span>
               </button>
 
               <button
                 onClick={() => imageInputRef.current?.click()}
-                className="px-3 py-2 rounded-xl bg-purple-600/30 border border-purple-500/40 text-purple-200 text-xs font-semibold hover:bg-purple-600/50 flex items-center gap-1.5 transition-all"
+                className="px-3 py-2 rounded-xl bg-pink-500/10 border border-pink-500/20 text-pink-600 dark:text-pink-300 text-xs font-semibold hover:bg-pink-500/20 flex items-center gap-1.5 transition-all"
               >
-                <ImageIcon className="w-4 h-4 text-purple-400" />
+                <ImageIcon className="w-4 h-4 text-pink-500" />
                 <span>Add Image</span>
               </button>
               <input 
@@ -543,20 +443,20 @@ export default function EditPdfClient() {
                 className="hidden" 
               />
 
-              {/* Brush & Brush Thickness */}
-              <div className="flex items-center gap-1.5 bg-white/5 p-1.5 rounded-xl border border-white/10">
+              {/* Brush & Thickness */}
+              <div className="flex items-center gap-1.5 bg-gray-100 dark:bg-white/5 p-1.5 rounded-xl border border-gray-200 dark:border-white/10">
                 <button
                   onClick={() => setActiveTool(activeTool === 'draw' ? 'select' : 'draw')}
                   className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
                     activeTool === 'draw'
-                      ? 'bg-yellow-500/30 border border-yellow-500 text-yellow-300'
-                      : 'text-gray-300 hover:bg-white/10'
+                      ? 'bg-amber-500/20 border border-amber-500/40 text-amber-600 dark:text-amber-300'
+                      : 'text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/10'
                   }`}
                 >
-                  <Pencil className="w-4 h-4 text-yellow-400" />
+                  <Pencil className="w-4 h-4 text-amber-500" />
                   <span>Brush</span>
                 </button>
-                <div className="flex items-center gap-1 text-xs text-gray-400 px-1">
+                <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 px-1">
                   <span>Size:</span>
                   <input 
                     type="range" 
@@ -564,42 +464,42 @@ export default function EditPdfClient() {
                     max="20" 
                     value={brushThickness}
                     onChange={(e) => setBrushThickness(Number(e.target.value))}
-                    className="w-16 accent-indigo-500 cursor-pointer"
+                    className="w-16 accent-violet-600 cursor-pointer"
                     title={`Brush Thickness: ${brushThickness}px`}
                   />
-                  <span className="text-white font-mono w-4">{brushThickness}</span>
+                  <span className="font-mono text-gray-900 dark:text-white font-semibold w-4">{brushThickness}</span>
                 </div>
               </div>
 
-              {/* Multiple Shapes Selector */}
-              <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10">
+              {/* Shapes Selector */}
+              <div className="flex items-center gap-1 bg-gray-100 dark:bg-white/5 p-1 rounded-xl border border-gray-200 dark:border-white/10">
                 <select
                   value={selectedShape}
                   onChange={(e) => setSelectedShape(e.target.value as any)}
-                  className="bg-transparent text-xs text-gray-200 border-none outline-none cursor-pointer px-1 py-1 font-semibold"
+                  className="bg-transparent text-xs text-gray-700 dark:text-gray-200 border-none outline-none cursor-pointer px-1 py-1 font-semibold"
                 >
-                  <option value="rectangle" className="bg-gray-900 text-white">Square/Rect</option>
-                  <option value="circle" className="bg-gray-900 text-white">Circle</option>
-                  <option value="triangle" className="bg-gray-900 text-white">Triangle</option>
-                  <option value="star" className="bg-gray-900 text-white">Star</option>
-                  <option value="line" className="bg-gray-900 text-white">Line</option>
+                  <option value="rectangle" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">Square/Rect</option>
+                  <option value="circle" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">Circle</option>
+                  <option value="triangle" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">Triangle</option>
+                  <option value="star" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">Star</option>
+                  <option value="line" className="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">Line</option>
                 </select>
                 <button
                   onClick={addShapeElement}
-                  className="px-2.5 py-1 rounded-lg bg-emerald-600/40 border border-emerald-500/50 text-emerald-200 text-xs font-semibold hover:bg-emerald-600/60 flex items-center gap-1 transition-all"
+                  className="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-300 text-xs font-semibold hover:bg-emerald-500/20 flex items-center gap-1 transition-all"
                 >
-                  <Square className="w-3.5 h-3.5 text-emerald-400" />
+                  <Square className="w-3.5 h-3.5 text-emerald-500" />
                   <span>Add Shape</span>
                 </button>
               </div>
 
               {/* Emojis */}
-              <div className="flex items-center gap-1 bg-white/5 p-1 rounded-xl border border-white/10">
+              <div className="flex items-center gap-1 bg-gray-100 dark:bg-white/5 p-1 rounded-xl border border-gray-200 dark:border-white/10">
                 {emojiList.map((emoji) => (
                   <button
                     key={emoji}
                     onClick={() => addEmojiElement(emoji)}
-                    className="p-1 hover:bg-white/10 rounded text-sm transition-all"
+                    className="p-1 hover:bg-gray-200 dark:hover:bg-white/10 rounded text-sm transition-all"
                     title={`Add ${emoji}`}
                   >
                     {emoji}
@@ -608,10 +508,10 @@ export default function EditPdfClient() {
               </div>
             </div>
 
-            {/* Customization Options & Dynamic Color Selection */}
+            {/* Customization Options */}
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2 bg-white/5 px-2.5 py-1 rounded-xl border border-white/10">
-                <span className="text-xs text-gray-300 font-medium">Color:</span>
+              <div className="flex items-center gap-2 bg-gray-100 dark:bg-white/5 px-2.5 py-1 rounded-xl border border-gray-200 dark:border-white/10">
+                <span className="text-xs text-gray-600 dark:text-gray-300 font-medium">Color:</span>
                 <input 
                   type="color" 
                   value={selectedElement?.color || textColor} 
@@ -623,8 +523,8 @@ export default function EditPdfClient() {
 
               {/* Selected Element Size Control */}
               {selectedElement && (selectedElement.type === 'text' || selectedElement.type === 'emoji') && (
-                <div className="flex items-center gap-1 bg-white/5 px-2 py-1 rounded-xl border border-white/10">
-                  <span className="text-xs text-gray-300">Size:</span>
+                <div className="flex items-center gap-1 bg-gray-100 dark:bg-white/5 px-2 py-1 rounded-xl border border-gray-200 dark:border-white/10">
+                  <span className="text-xs text-gray-600 dark:text-gray-300">Size:</span>
                   <input 
                     type="number" 
                     min="10" 
@@ -636,7 +536,7 @@ export default function EditPdfClient() {
                         prev.map((el) => (el.id === selectedElementId ? { ...el, fontSize: val } : el))
                       );
                     }}
-                    className="w-12 bg-white/10 text-white text-xs px-1 py-0.5 rounded outline-none border border-white/20 font-mono"
+                    className="w-12 bg-white dark:bg-white/10 text-gray-900 dark:text-white text-xs px-1 py-0.5 rounded outline-none border border-gray-300 dark:border-white/20 font-mono"
                   />
                 </div>
               )}
@@ -644,7 +544,7 @@ export default function EditPdfClient() {
               {selectedElementId && (
                 <button
                   onClick={deleteSelectedElement}
-                  className="p-2 rounded-xl bg-red-500/20 text-red-400 hover:bg-red-500/40 border border-red-500/30 transition-all"
+                  className="p-2 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 hover:bg-red-500/20 border border-red-500/20 transition-all"
                   title="Delete Selected Element"
                 >
                   <Trash2 className="w-4 h-4" />
@@ -654,7 +554,7 @@ export default function EditPdfClient() {
               <button
                 onClick={handleDownload}
                 disabled={isProcessing}
-                className="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center gap-2 shadow-lg shadow-indigo-600/20"
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center gap-2 shadow-lg shadow-violet-600/20"
               >
                 <Download className="w-4 h-4" />
                 <span>Download PDF</span>
@@ -663,22 +563,37 @@ export default function EditPdfClient() {
 
           </div>
 
+          {/* AD SLOT 1: BELOW TOOL CONTROLS */}
+          {SHOW_ADS && (
+            <div className="w-full flex flex-col items-center justify-center">
+              <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+                Advertisement
+              </div>
+              <AdBanner
+                key="tool-action-horizontal-ad"
+                slotId={AD_SLOTS.ACTION_BANNER}
+                className="w-full h-[90px] sm:h-[120px]"
+                format="horizontal"
+              />
+            </div>
+          )}
+
           {/* EDIT CANVAS WORKSPACE */}
           <div 
             ref={pdfContainerRef}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
-            className="relative glass-card p-6 rounded-2xl border border-white/10 overflow-auto flex flex-col items-center min-h-[600px] select-none"
+            className="relative bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl shadow-sm overflow-auto flex flex-col items-center min-h-[600px] select-none"
           >
             {isProcessing && (
-              <div className="absolute inset-0 bg-black/60 backdrop-blur-sm z-50 flex flex-col items-center justify-center space-y-3">
-                <RefreshCw className="w-8 h-8 animate-spin text-indigo-400" />
-                <p className="text-sm text-gray-200">{loadingText}</p>
+              <div className="absolute inset-0 bg-white/80 dark:bg-black/60 backdrop-blur-sm z-50 flex flex-col items-center justify-center space-y-3">
+                <RefreshCw className="w-8 h-8 animate-spin text-violet-600 dark:text-violet-400" />
+                <p className="text-sm font-semibold text-gray-800 dark:text-gray-200">{loadingText}</p>
               </div>
             )}
 
             {pdfPages.length > 0 && (
-              <div className="relative border border-white/10 shadow-2xl rounded-lg bg-white overflow-hidden">
+              <div className="relative border border-gray-300 dark:border-white/10 shadow-2xl rounded-lg bg-white overflow-hidden">
                 {/* Rendered PDF Page Image */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img 
@@ -715,8 +630,8 @@ export default function EditPdfClient() {
                       }}
                       className={`p-1 rounded group relative border ${
                         selectedElementId === el.id
-                          ? 'border-indigo-500 bg-indigo-500/10 ring-1 ring-indigo-500'
-                          : 'border-transparent hover:border-white/40'
+                          ? 'border-violet-500 bg-violet-500/10 ring-1 ring-violet-500'
+                          : 'border-transparent hover:border-gray-400 dark:hover:border-white/40'
                       }`}
                     >
                       {/* TEXT ELEMENT */}
@@ -815,137 +730,109 @@ export default function EditPdfClient() {
                         // eslint-disable-next-line @next/next/no-img-element
                         <img 
                           src={el.imageUrl} 
-                          alt="Uploaded annotation"
-                          style={{ width: `${el.width}px`, height: `${el.height}px` }}
+                          alt="Overlay" 
+                          style={{ width: `${el.width}px`, height: `${el.height}px` }} 
                           className="object-contain pointer-events-none"
-                        />
-                      )}
-
-                      {/* RESIZE HANDLE (Bottom Right Corner) */}
-                      {selectedElementId === el.id && (
-                        <div
-                          onMouseDown={(e) => handleResizeStart(e, el)}
-                          className="absolute -bottom-1.5 -right-1.5 w-3.5 h-3.5 bg-indigo-500 rounded-full border-2 border-white cursor-se-resize shadow-md"
-                          title="Click & Drag to Resize"
                         />
                       )}
                     </div>
                   ))}
               </div>
             )}
-
-            {/* PAGE NAVIGATION */}
-            {pdfPages.length > 1 && (
-              <div className="flex items-center gap-4 mt-4 bg-white/5 px-4 py-2 rounded-xl border border-white/10">
-                <button
-                  disabled={currentPage === 1}
-                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="px-3 py-1 rounded bg-white/10 text-xs font-bold text-white disabled:opacity-30"
-                >
-                  Prev
-                </button>
-                <span className="text-xs text-gray-300">
-                  Page {currentPage} of {pdfPages.length}
-                </span>
-                <button
-                  disabled={currentPage === pdfPages.length}
-                  onClick={() => setCurrentPage((p) => Math.min(pdfPages.length, p + 1))}
-                  className="px-3 py-1 rounded bg-white/10 text-xs font-bold text-white disabled:opacity-30"
-                >
-                  Next
-                </button>
-              </div>
-            )}
-
           </div>
 
         </div>
       )}
 
-      {/* Upgrade Modal */}
-      <UpgradeModal 
-        isOpen={showUpgradeModal} 
-        onClose={() => setShowUpgradeModal(false)} 
-        message={limitMessage} 
-      />
+      {/* AD SLOT 2: MIDDLE CONTENT HORIZONTAL AD */}
+      {SHOW_ADS && (
+        <div className="w-full flex flex-col items-center justify-center my-6">
+          <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
+            Advertisement
+          </div>
+          <AdBanner
+            key="tool-middle-horizontal-ad"
+            slotId={AD_SLOTS.MIDDLE_BANNER}
+            className="w-full h-[90px] sm:h-[120px]"
+            format="horizontal"
+          />
+        </div>
+      )}
 
-      {/* ------------------------------------------------------------- */}
-      {/* GAP & SEO CONTENT SECTION BELOW THE TOOL (mt-50 / mt-[200px]) */}
-      {/* ------------------------------------------------------------- */}
-      <div className="mt-50 mt-[200px] pt-16 border-t border-white/10 space-y-12">
-        
-        {/* SEO HERO SECTION */}
+      {/* 3. SEO & INFORMATIONAL CONTENT SECTION */}
+      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-            Fast, Secure & Free <span className="text-indigo-400">Edit PDF Online</span> Tool
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+            Free Online <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">PDF Editor Tool</span>
           </h2>
-          <p className="text-sm text-gray-300 leading-relaxed">
-            Searching for how to <strong>edit pdf file</strong> without installing complex software? Our <strong>editor pdf online free</strong> allows you to perform <strong>editing pdf</strong> right inside your web browser. Seamlessly <strong>edit pdf text online</strong>, adjust positioning, insert custom images, add annotations, draw signatures, and overlay geometric shapes or emojis onto any <strong>edit pdf file</strong> completely free.
+          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+            Edit PDF documents effortlessly in your web browser. Add custom text, draw annotations, embed images, and overlay shapes without downloading extra desktop software or subscribing to paid services.
           </p>
         </div>
 
-        {/* HOW TO EDIT PDF SECTION */}
-        <div className="space-y-6">
-          <h3 className="text-xl font-bold text-white text-center">
-            How to Edit PDF File for Free Online
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold text-base">
-                1
-              </div>
-              <h4 className="text-base font-bold text-white">Upload Your PDF Document</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Click upload or drag & drop your document into our <strong>editor pdf online</strong>. Supports all standard PDF files instantly.
-              </p>
-            </div>
-
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-base">
-                2
-              </div>
-              <h4 className="text-base font-bold text-white">Add Text, Images & Shapes</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Use top controls to <strong>edit pdf text</strong>, insert photos, adjust element drag & set position, draw annotations, or add emojis.
-              </p>
-            </div>
-
-            <div className="glass-card p-6 rounded-2xl border border-white/10 space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-base">
-                3
-              </div>
-              <h4 className="text-base font-bold text-white">Download Edited PDF Free</h4>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                Click Download PDF to export your updated document with no watermark, registration fees, or hidden paywalls.
-              </p>
-            </div>
+        {/* Feature Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Private</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              Processed entirely client-side inside your browser RAM. Your files never touch external servers.
+            </p>
+          </div>
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Zap className="w-6 h-6 text-amber-500" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Lightning Fast</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              Instant PDF rendering and smooth canvas tools powered by optimized Web APIs.
+            </p>
+          </div>
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Full Feature Suite</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              Add text, brush signatures, images, emojis, and customized vector shapes to any page.
+            </p>
+          </div>
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+            <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Unlimited Usage</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+              No page restrictions, limits on file counts, watermarks, or account registration needed.
+            </p>
           </div>
         </div>
 
-        {/* FREQUENTLY ASKED QUESTIONS */}
-        <div className="glass-card p-8 rounded-2xl border border-white/10 space-y-6">
-          <h3 className="text-xl font-bold text-white flex items-center gap-2">
-            <HelpCircle className="w-5 h-5 text-indigo-400" />
-            <span>Frequently Asked Questions (FAQs)</span>
-          </h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-gray-300">
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">Is this editor pdf online free forever?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Yes! Our <strong>edit pdf online free</strong> service lets you perform <strong>editing pdf</strong>, adding text, drawing, and placing shapes without hidden fees or subscription requirements.
-              </p>
+        {/* Accordion FAQ Section */}
+        <div className="space-y-8 max-w-4xl mx-auto pt-4">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              <HelpCircle className="w-4 h-4" />
+              <span>Got Questions?</span>
             </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Frequently Asked Questions
+            </h3>
+          </div>
 
-            <div className="space-y-2">
-              <h4 className="text-sm font-bold text-white">Can I edit pdf text online without changing fonts?</h4>
-              <p className="text-gray-400 leading-relaxed">
-                Yes! Our <strong>edit pdf text</strong> toolbar allows you to choose text color, size, and positions so your new text overlays blend naturally with existing PDF contents.
-              </p>
-            </div>
+          <div className="space-y-4">
+            {faqs.map((faq, idx) => (
+              <details 
+                key={idx} 
+                className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all cursor-pointer shadow-sm [&_summary::-webkit-details-marker]:hidden"
+              >
+                <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+                  <span>{faq.q}</span>
+                  <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+                    <ChevronDown className="w-5 h-5" />
+                  </span>
+                </summary>
+                <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
-
       </div>
 
     </div>
