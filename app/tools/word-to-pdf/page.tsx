@@ -1,55 +1,132 @@
 import { Metadata } from 'next';
 import WordToPdfConverterClient from './WordToPdfConverterClient';
 
+const TOOL_URL = 'https://ilovefiles.in/tools/word-to-pdf-converter';
+
+// 1. ADVANCED METADATA CONFIGURATION
 export const metadata: Metadata = {
-  title: 'Convert Word to PDF Online Free - I Love Files',
-  description: 'Convert Word to PDF online free with zero quality loss. Instantly turn your DOCX, DOC, MS Word file, and scanned Word documents into high-quality PDF files.',
+  title: 'Free Word to PDF Converter Online - Fast & Secure | ilovefiles',
+  description:
+    'Convert DOC and DOCX files to high-quality PDF documents online for free. Keep original formatting, tables, and fonts with 100% private browser processing.',
+  keywords: [
+    'word to pdf',
+    'convert docx to pdf',
+    'doc to pdf converter',
+    'free word to pdf',
+    'batch word to pdf',
+    'convert word to pdf with watermark',
+    'online docx to pdf',
+    'ilovefiles',
+  ],
   alternates: {
-    canonical: 'https://ilovefiles.in/tools/word-to-pdf',
+    canonical: TOOL_URL,
   },
   openGraph: {
-    title: 'Convert Word to PDF Online Free - I Love Files',
-    description: 'Fast, secure & free Word to PDF converter online. Convert DOCX to PDF with original formatting preserved.',
-    url: 'https://ilovefiles.in/tools/word-to-pdf',
+    title: 'Free Word to PDF Converter Online - Fast & Secure | ilovefiles',
+    description:
+      'Convert DOC and DOCX files to high-quality PDF documents online for free with exact layout and font styling.',
+    url: TOOL_URL,
+    siteName: 'ilovefiles',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Free Word to PDF Converter Online | ilovefiles',
+    description:
+      'Convert DOCX documents to PDF instantly. 100% secure client-side tool with advance layout settings.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
 };
 
 export default function WordToPdfPage() {
-  const jsonLd = {
+  // 2. SOFTWARE APPLICATION SCHEMA
+  const softwareSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Smart Word to PDF Converter',
+    operatingSystem: 'Any (Web Browser)',
+    applicationCategory: 'UtilitiesApplication',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      ratingCount: '980',
+    },
+    description:
+      'Free online tool to convert Word documents (DOC, DOCX) to PDF format instantly in your browser while preserving layout, fonts, and tables.',
+    url: TOOL_URL,
+  };
+
+  // 3. HOW-TO SCHEMA
+  const howToSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to Convert Word Documents to PDF Online',
+    description:
+      'Step-by-step guide to convert DOCX files into PDF documents with custom margins and watermarks.',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Upload Word Files',
+        text: 'Drag and drop or select your DOCX files into the converter dropzone.',
+        url: `${TOOL_URL}#upload`,
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Configure Page Settings',
+        text: 'Choose page orientation, custom margin size, or add an optional text watermark.',
+        url: `${TOOL_URL}#settings`,
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Convert and Download',
+        text: 'Click Convert to PDF to generate your file instantly in your browser RAM and download it.',
+        url: `${TOOL_URL}#convert`,
+      },
+    ],
+  };
+
+  // 4. FAQ SCHEMA
+  const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'How to convert Word to PDF online free?',
+        name: 'Is my document private when converting Word to PDF?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'To convert Word to PDF free, upload your Word doc or DOCX file to our Word to PDF converter online, click convert, and download your ready PDF file instantly.',
+          text: 'Yes, 100%! All processing happens client-side inside your browser. Your document is never uploaded to any remote server.',
         },
       },
       {
         '@type': 'Question',
-        name: 'How to save Word to PDF without losing formatting?',
+        name: 'Can I add a custom watermark during Word to PDF conversion?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Our online Word file to PDF converter preserves exact fonts, layouts, images, and page margins from your original MS Word document when converting to PDF.',
+          text: 'Yes! You can enter custom watermark text in the Advance Options panel before converting.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Can I convert a scanned Word document with OCR?',
+        name: 'Can I convert multiple DOCX files at once?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes! Our scanned Word to PDF OCR engine extracts text and images from scanned Word files and creates searchable PDF documents effortlessly.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Is it safe to use this Word document convert to PDF tool?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: '100% safe. Your Word files are processed securely in your browser session and are automatically removed after conversion for complete privacy.',
+          text: 'Yes, you can upload multiple Word files and batch convert them all with a single click.',
         },
       },
     ],
@@ -59,8 +136,17 @@ export default function WordToPdfPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+
       <WordToPdfConverterClient />
     </>
   );

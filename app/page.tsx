@@ -6,13 +6,21 @@ import {
   Minimize2, RefreshCw, Maximize2, ShieldAlert, 
   Combine, Scissors, Image as ImageIcon, FileText, 
   Sparkles, ArrowRight, Lock, Unlock, FileArchive, 
-  Layers, Trash2, Edit3, FileType, ShieldCheck, Zap,
-  HelpCircle, ChevronDown, CheckCircle2, Cpu, LockKeyhole
+  Layers, Trash2, Edit3, FileType, Zap,
+  HelpCircle, ChevronDown, Cpu, LockKeyhole,
+  Eraser, FileCode, QrCode, FileSpreadsheet, Table
 } from 'lucide-react';
 
 export default function Home() {
   // Image Tools List
   const imageTools = [
+    {
+      name: "AI Background Remover",
+      desc: "Remove image background instantly with client-side AI precision.",
+      icon: Eraser,
+      link: "/tools/image-bg-remover",
+      badge: "AI Tool"
+    },
     {
       name: "Smart Image Compressor",
       desc: "Compress JPG, PNG, WebP under specific KB/MB with high quality.",
@@ -33,6 +41,20 @@ export default function Home() {
       icon: Maximize2,
       link: "/tools/image-resizer",
       badge: "Presets"
+    },
+    {
+      name: "HTML to Image",
+      desc: "Convert raw HTML code and web snippets directly into crisp images.",
+      icon: FileCode,
+      link: "/tools/html-to-image",
+      badge: "Code"
+    },
+    {
+      name: "QR Code Generator",
+      desc: "Generate customizable, high-resolution QR codes for URLs and text.",
+      icon: QrCode,
+      link: "/tools/qr-code-generator",
+      badge: "Utility"
     },
     {
       name: "EXIF Privacy Cleaner",
@@ -81,6 +103,27 @@ export default function Home() {
       badge: "Optimize"
     },
     {
+      name: "Word to PDF",
+      desc: "Convert Word documents (.doc/.docx) to PDF format.",
+      icon: FileType,
+      link: "/tools/word-to-pdf",
+      badge: "Convert"
+    },
+    {
+      name: "Excel to PDF",
+      desc: "Convert Excel spreadsheets (.xls/.xlsx) into clean PDF documents.",
+      icon: FileSpreadsheet,
+      link: "/tools/excel-to-pdf-converter",
+      badge: "Convert"
+    },
+    {
+      name: "PDF to Excel",
+      desc: "Extract tables and structured data from PDF into editable Excel files.",
+      icon: Table,
+      link: "/tools/pdf-to-excel-converter",
+      badge: "Data"
+    },
+    {
       name: "Protect PDF",
       desc: "Set strong password encryption to secure sensitive PDFs.",
       icon: Lock,
@@ -114,13 +157,6 @@ export default function Home() {
       icon: Edit3,
       link: "/tools/pdf-editor",
       badge: "Editor"
-    },
-    {
-      name: "Word to PDF",
-      desc: "Convert Word documents (.doc/.docx) to PDF format.",
-      icon: FileType,
-      link: "/tools/word-to-pdf",
-      badge: "Convert"
     }
   ];
 

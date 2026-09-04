@@ -4,17 +4,15 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { 
   ArrowLeft, Sparkles, Globe, Download, RefreshCw, Trash2, 
-  Shield, Zap, Layers, Clock, HelpCircle, ChevronDown, Monitor, Smartphone, Camera, Code
+  ChevronDown, Monitor, Smartphone, Camera
 } from 'lucide-react';
 import AdBanner from '@/components/AdBanner';
 
-// 🔴 APNI ADSENSE SLOT IDs YAHA ADD KAREIN
 const AD_SLOTS = {
   ACTION_BANNER: '8432264569',
   MIDDLE_BANNER: '3076101302',
 };
 
-// Toggle for Ads Visibility (Live production ke vaqt true karein)
 const SHOW_ADS = false;
 
 type DeviceType = 'desktop' | 'mobile' | 'tablet';
@@ -27,16 +25,20 @@ interface CapturedImage {
   format: ImageFormat;
   device: DeviceType;
   capturedAt: string;
+  isFullPage: boolean;
 }
 
-export default function HTMLToImageClient() {
+export default function URLToImageClient() {
   const [targetUrl, setTargetUrl] = useState('');
   const [device, setDevice] = useState<DeviceType>('desktop');
   const [format, setFormat] = useState<ImageFormat>('png');
+  const [isFullPage, setIsFullPage] = useState(true);
   
   const [isProcessing, setIsProcessing] = useState(false);
   const [loadingText, setLoadingText] = useState('');
   const [captures, setCaptures] = useState<CapturedImage[]>([]);
+  
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
 
   const handleCapture = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,39 +51,30 @@ export default function HTMLToImageClient() {
     }
 
     setIsProcessing(true);
-    setLoadingText('Connecting to webpage...');
+    setLoadingText('Connecting to website...');
 
     try {
-      const width = device === 'mobile' ? 375 : device === 'tablet' ? 768 : 1280;
-      const height = device === 'mobile' ? 812 : device === 'tablet' ? 1024 : 800;
+      const width = device === 'mobile' ? 375 : device === 'tablet' ? 768 : 1440;
       
-      setLoadingText('Rendering HTML & assets...');
-      await new Promise((res) => setTimeout(res, 800));
+      setLoadingText('Generating file link...');
+      await new Promise((res) => setTimeout(res, 300));
 
-      setLoadingText('Generating full-resolution image...');
-      
-      const apiUrl = `https://api.microlink.io?url=${encodeURIComponent(processedUrl)}&screenshot=true&meta=false&embed=screenshot.url&viewport.width=${width}&viewport.height=${height}&viewport.deviceScaleFactor=2`;
+      const screenshotApiUrl = `https://api.microlink.io/?url=${encodeURIComponent(processedUrl)}&screenshot=true&fullPage=${isFullPage}&viewport.width=${width}&type=${format}&embed=screenshot.url`;
 
-      const response = await fetch(apiUrl);
-      const data = await response.json();
+      const newCapture: CapturedImage = {
+        id: Math.random().toString(36).substring(2, 9),
+        url: processedUrl,
+        imageUrl: screenshotApiUrl,
+        format,
+        device,
+        capturedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        isFullPage
+      };
 
-      if (data?.status === 'success' && data?.data?.screenshot?.url) {
-        const newCapture: CapturedImage = {
-          id: Math.random().toString(36).substring(2, 9),
-          url: processedUrl,
-          imageUrl: data.data.screenshot.url,
-          format,
-          device,
-          capturedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        };
-
-        setCaptures((prev) => [newCapture, ...prev]);
-      } else {
-        alert('Failed to capture website screenshot. Please verify the URL and try again.');
-      }
+      setCaptures((prev) => [newCapture, ...prev]);
     } catch (error) {
       console.error('Screenshot capture failed', error);
-      alert('An error occurred while converting the webpage to image.');
+      alert('An error occurred while converting the URL. Please check the URL.');
     } finally {
       setIsProcessing(false);
       setLoadingText('');
@@ -96,49 +89,55 @@ export default function HTMLToImageClient() {
     setCaptures([]);
   };
 
-  const downloadImage = async (item: CapturedImage) => {
+  const handleDownload = async (item: CapturedImage) => {
+    if (downloadingId) return;
+    setDownloadingId(item.id);
+
     try {
       const response = await fetch(item.imageUrl);
+      if (!response.ok) throw new Error('Network response failed');
+
       const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
+      const blobUrl = window.URL.createObjectURL(blob);
       
-      const domain = new URL(item.url).hostname.replace('www.', '');
-      a.download = `${domain}_screenshot_${item.device}.${item.format}`;
+      const domain = new URL(item.url).hostname.replace(/^www\./, '');
+      const ext = item.format === 'jpeg' ? 'jpg' : item.format;
+      const fileName = `${domain}_${item.device}_${Date.now()}.${ext}`;
+
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = fileName;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
+      window.URL.revokeObjectURL(blobUrl);
     } catch (err) {
-      console.error('Download error', err);
+      console.error('Fast download error, opening link directly', err);
       window.open(item.imageUrl, '_blank');
+    } finally {
+      setDownloadingId(null);
     }
   };
 
   const faqs = [
     {
-      q: "How does the HTML/URL to Image Converter work?",
-      a: "Simply paste any public web page URL into the input field, choose your preferred viewport (Desktop, Tablet, or Mobile), and select the output image format (PNG, JPEG, WebP). Our tool renders the full HTML, CSS, and dynamic graphics directly into a high-resolution pixel-perfect image."
+      q: "How does the URL to Image Converter work?",
+      a: "Simply paste any web address, choose your layout preference (Desktop, Tablet, or Mobile), and click Convert. Our engine renders the entire webpage and lets you download as PNG, JPG, or WebP."
     },
     {
-      q: "Can I convert protected or login-required URLs?",
-      a: "Currently, the tool can only render publicly accessible websites. Pages behind authentication walls, password prompts, or private local environments (localhost) cannot be reached."
+      q: "Can I capture full-length website screenshots?",
+      a: "Yes! You can toggle full-page height to capture the entire webpage from top to bottom."
     },
     {
-      q: "Is there any limit on how many Webpages I can convert?",
-      a: "No! This tool is 100% free with unlimited conversions. There are no daily limits, paywalls, watermarks, or account registration requirements."
-    },
-    {
-      q: "Are my converted webpage screenshots saved on any server?",
-      a: "No. Screenshots are generated on-demand and delivered directly to your session. We do not store, index, or retain any captured images or entered web addresses."
+      q: "Is there any limit on conversions?",
+      a: "No! This tool is 100% free with unlimited conversions. There are no paywalls, watermarks, or account registration requirements."
     }
   ];
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 text-gray-900 dark:text-gray-100">
       
-      {/* 1. TOOL HEADER */}
+      {/* 1. HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Link href="/" className="p-2.5 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/50 text-gray-700 dark:text-gray-300 transition-all shadow-sm">
@@ -146,11 +145,11 @@ export default function HTMLToImageClient() {
           </Link>
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
-              <span>URL & HTML to Image Converter</span>
+              <span>URL to Image Converter</span>
               <Sparkles className="w-5 h-5 text-violet-500" />
             </h1>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 mt-1 font-normal">
-              Convert any webpage URL or HTML layout into high-resolution PNG, JPG, or WebP images on <span className="text-violet-600 dark:text-violet-400 font-semibold">ilovefiles</span>.
+              Convert any webpage URL into full-width PNG, JPG, or WebP images on <span className="text-violet-600 dark:text-violet-400 font-semibold">ilovefiles</span>.
             </p>
           </div>
         </div>
@@ -166,16 +165,15 @@ export default function HTMLToImageClient() {
         )}
       </div>
 
-      {/* 2. MAIN INPUT & SETTINGS CONTAINER */}
+      {/* 2. MAIN INPUT & SETTINGS */}
       <div className="space-y-6">
         <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl shadow-sm space-y-6">
           
           <form onSubmit={handleCapture} className="space-y-5">
-            {/* INPUT FIELD CONTAINER */}
             <div className="space-y-2">
               <label className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
                 <Globe className="w-4 h-4 text-violet-600 dark:text-violet-400" />
-                <span>Enter Webpage URL</span>
+                <span>Enter Website URL</span>
               </label>
 
               <div className="flex flex-col sm:flex-row items-center gap-3">
@@ -184,7 +182,7 @@ export default function HTMLToImageClient() {
                     type="text"
                     value={targetUrl}
                     onChange={(e) => setTargetUrl(e.target.value)}
-                    placeholder="https://example.com or example.com"
+                    placeholder="https://example.com"
                     required
                     className="w-full px-4 py-3 rounded-xl bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 text-sm focus:outline-none focus:border-violet-500/60 transition-all"
                   />
@@ -196,26 +194,36 @@ export default function HTMLToImageClient() {
                   className="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white text-xs font-bold hover:opacity-90 transition-all flex items-center justify-center gap-2 disabled:opacity-50 shadow-lg shadow-violet-600/20 shrink-0"
                 >
                   <Camera className="w-4 h-4" />
-                  <span>{isProcessing ? 'Capturing...' : 'Convert to Image'}</span>
+                  <span>{isProcessing ? 'Capturing...' : 'Convert Website'}</span>
                 </button>
               </div>
             </div>
 
-            {/* CONTROLS & SETTINGS BAR */}
+            {/* CONTROLS BAR */}
             <div className="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4 pt-4 border-t border-gray-100 dark:border-white/5">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
-                  <Code className="w-5 h-5" />
+                  <Globe className="w-5 h-5" />
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-gray-900 dark:text-white">Viewport & Output Settings</h4>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Configure screen size and image formats</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Capture full webpage height and width</p>
                 </div>
               </div>
 
-              {/* SETTINGS OPTIONS */}
               <div className="flex flex-wrap items-center gap-3 w-full xl:w-auto">
-                {/* DEVICE VIEWPORT TOGGLE */}
+                <button
+                  type="button"
+                  onClick={() => setIsFullPage(!isFullPage)}
+                  className={`px-3 py-1.5 rounded-xl border text-xs font-medium transition-all ${
+                    isFullPage 
+                      ? 'bg-violet-500/10 border-violet-500/40 text-violet-600 dark:text-violet-300' 
+                      : 'bg-gray-100 dark:bg-black/40 border-gray-200 dark:border-white/10 text-gray-600'
+                  }`}
+                >
+                  {isFullPage ? '✓ Full Page Height' : 'Above Fold Only'}
+                </button>
+
                 <div className="flex items-center bg-gray-100 dark:bg-black/40 rounded-xl p-1 border border-gray-200 dark:border-white/10 text-xs">
                   <button
                     type="button"
@@ -245,7 +253,7 @@ export default function HTMLToImageClient() {
 
                 {/* FORMAT SELECT */}
                 <div className="relative flex items-center bg-gray-100 dark:bg-black/40 border border-gray-200 dark:border-white/10 rounded-xl px-3 py-1.5 gap-2 text-xs text-gray-700 dark:text-gray-300">
-                  <span className="text-gray-500 dark:text-gray-400">Format:</span>
+                  <span className="text-gray-500 dark:text-gray-400">Export:</span>
                   <select
                     value={format}
                     onChange={(e) => setFormat(e.target.value as ImageFormat)}
@@ -261,18 +269,9 @@ export default function HTMLToImageClient() {
           </form>
         </div>
 
-        {/* AD SLOT 1: BELOW TOOL CONTROLS */}
         {SHOW_ADS && (
           <div className="w-full flex flex-col items-center justify-center">
-            <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
-              Advertisement
-            </div>
-            <AdBanner
-              key="tool-action-horizontal-ad"
-              slotId={AD_SLOTS.ACTION_BANNER}
-              className="w-full h-[90px] sm:h-[120px]"
-              format="horizontal"
-            />
+            <AdBanner slotId={AD_SLOTS.ACTION_BANNER} className="w-full h-[90px] sm:h-[120px]" format="horizontal" />
           </div>
         )}
 
@@ -288,48 +287,64 @@ export default function HTMLToImageClient() {
         {captures.length > 0 && (
           <div className="space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
-              Captured Webpage Screenshots ({captures.length})
+              Captured Website Files ({captures.length})
             </h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
               {captures.map((item) => (
                 <div 
                   key={item.id}
-                  className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-3.5 rounded-2xl relative group hover:border-violet-500/50 transition-all space-y-3 flex flex-col justify-between shadow-sm"
+                  className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-4 rounded-2xl relative group hover:border-violet-500/50 transition-all flex flex-col justify-between shadow-sm space-y-4"
                 >
                   <button
                     onClick={() => removeCapture(item.id)}
-                    className="absolute top-2 right-2 p-1 rounded-lg bg-red-500/20 hover:bg-red-500/40 text-red-600 dark:text-red-400 transition-all border border-red-500/30 z-10"
+                    className="absolute top-3 right-3 p-1.5 rounded-lg bg-red-500/80 hover:bg-red-600 text-white transition-all z-20 shadow-md"
                     title="Remove"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
 
-                  <div className="w-full aspect-video rounded-xl bg-gray-100 dark:bg-black/40 overflow-hidden border border-gray-200 dark:border-white/10 flex items-center justify-center relative group">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img 
-                      src={item.imageUrl} 
-                      alt={item.url} 
-                      className="w-full h-full object-cover object-top rounded transition-transform group-hover:scale-105"
-                    />
+                  <div className="flex items-center gap-3 pt-1">
+                    <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0 font-bold uppercase text-xs">
+                      <Globe className="w-5 h-5" />
+                    </div>
+                    <div className="overflow-hidden pr-6">
+                      <p className="font-bold text-xs text-gray-900 dark:text-white truncate" title={item.url}>
+                        {item.url.replace(/^https?:\/\//, '')}
+                      </p>
+                      <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                        {item.capturedAt}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="space-y-1 text-xs">
-                    <p className="font-semibold text-gray-900 dark:text-white truncate" title={item.url}>
-                      {item.url}
-                    </p>
-                    <div className="flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400 capitalize">
-                      <span>View: {item.device}</span>
-                      <span>Format: {item.format.toUpperCase()}</span>
+                  <div className="bg-gray-50 dark:bg-black/30 rounded-xl p-2.5 border border-gray-100 dark:border-white/5 text-[11px] space-y-1">
+                    <div className="flex items-center justify-between text-gray-600 dark:text-gray-400">
+                      <span>Device:</span>
+                      <span className="font-semibold text-gray-900 dark:text-white capitalize">{item.device}</span>
+                    </div>
+                    <div className="flex items-center justify-between text-gray-600 dark:text-gray-400">
+                      <span>Format:</span>
+                      <span className="font-semibold text-violet-600 dark:text-violet-400 uppercase">{item.format}</span>
                     </div>
                   </div>
 
                   <button
-                    onClick={() => downloadImage(item)}
-                    className="w-full py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white text-xs font-semibold transition-all flex items-center justify-center gap-1.5"
+                    onClick={() => handleDownload(item)}
+                    disabled={downloadingId === item.id}
+                    className="w-full py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 hover:opacity-95 text-white text-xs font-bold transition-all flex items-center justify-center gap-2 shadow-md shadow-violet-600/20 disabled:opacity-70 disabled:cursor-not-allowed"
                   >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Download Image</span>
+                    {downloadingId === item.id ? (
+                      <>
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                        <span>Downloading...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Download className="w-4 h-4" />
+                        <span>Download ({item.format.toUpperCase()})</span>
+                      </>
+                    )}
                   </button>
                 </div>
               ))}
@@ -338,87 +353,35 @@ export default function HTMLToImageClient() {
         )}
       </div>
 
-      {/* AD SLOT 2: MIDDLE CONTENT HORIZONTAL AD */}
       {SHOW_ADS && (
         <div className="w-full flex flex-col items-center justify-center my-6">
-          <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
-            Advertisement
-          </div>
-          <AdBanner
-            key="tool-middle-horizontal-ad"
-            slotId={AD_SLOTS.MIDDLE_BANNER}
-            className="w-full h-[90px] sm:h-[120px]"
-            format="horizontal"
-          />
+          <AdBanner slotId={AD_SLOTS.MIDDLE_BANNER} className="w-full h-[90px] sm:h-[120px]" format="horizontal" />
         </div>
       )}
 
-      {/* 3. SEO & INFORMATIONAL CONTENT SECTION */}
+      {/* 3. SEO SECTION */}
       <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-            Free <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">URL to Image Converter Online</span>
+            Convert Webpages to <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Full-Page Images</span>
           </h2>
           <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Need to turn webpage URLs or HTML pages into pixel-perfect images for presentations, design mockups, or website archiving? <strong className="text-gray-900 dark:text-white">ILoveFiles HTML to Image Converter</strong> lets you render full website screens instantly into high-res PNG, JPG, or WebP format.
+            Capture entire web pages from header to footer without awkward cropping. Download pixel-perfect PNG, JPG, or WebP images instantly.
           </p>
         </div>
 
-        {/* Feature Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Secure Processing</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Your requested URLs are converted securely without logging or storing browsing activity and generated images on remote servers.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Zap className="w-6 h-6 text-amber-500" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Instant Rendering</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Convert full-length web layouts into clear graphics in seconds with accurate typography, CSS styles, and responsive viewports.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Responsive Viewports</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Easily toggle between Desktop, Tablet, and Mobile screen resolutions to capture exact device representations effortlessly.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Free & Unlimited</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              No account registration, forced subscriptions, or daily limits. Convert as many web addresses as you need, anytime.
-            </p>
-          </div>
-        </div>
-
-        {/* ACCORDION FAQ SECTION */}
         <div className="space-y-8 max-w-4xl mx-auto pt-4">
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
-              <HelpCircle className="w-4 h-4" />
-              <span>Got Questions?</span>
-            </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
               Frequently Asked Questions
             </h3>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
-              Everything you need to know about converting web pages to images on ILoveFiles.
-            </p>
           </div>
 
           <div className="space-y-4">
             {faqs.map((faq, idx) => (
               <details 
                 key={idx} 
-                className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm"
+                className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all cursor-pointer shadow-sm"
               >
                 <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
                   <span>{faq.q}</span>

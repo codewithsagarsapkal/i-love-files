@@ -110,7 +110,7 @@ export default function RootLayout({
         {/* enableSystem={false} rakha hai taaki System OS preference override na ho */}
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={false}
           disableTransitionOnChange
         >
