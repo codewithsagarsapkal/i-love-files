@@ -441,22 +441,22 @@ export default function ProtectPdfClient() {
                 <ul className="space-y-3 text-xs text-gray-600 dark:text-gray-300">
                   <li className="flex items-start gap-2.5">
                     <span className="w-5 h-5 rounded-full bg-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">1</span>
-                    <span><strong>Keep Your Password Safe:</strong> Standard PDF encryption uses AES algorithms. If lost, protected PDF password recovery without original key is impossible.</span>
+                    <span>Keep Your Password Safe: Standard PDF encryption uses AES algorithms. If lost, protected PDF password recovery without original key is impossible.</span>
                   </li>
 
                   <li className="flex items-start gap-2.5">
                     <span className="w-5 h-5 rounded-full bg-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">2</span>
-                    <span><strong>Prevent Copying & Editing:</strong> Applying password protect PDF online locks contents, protecting PDF from copying and editing without authorized access.</span>
+                    <span>Prevent Copying & Editing: Applying password protect PDF online locks contents, protecting PDF from copying and editing without authorized access.</span>
                   </li>
 
                   <li className="flex items-start gap-2.5">
                     <span className="w-5 h-5 rounded-full bg-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">3</span>
-                    <span><strong>Universal Compatibility:</strong> Works seamlessly across Adobe Acrobat password protect PDF readers, Google Chrome, Foxit, and mobile PDF viewers.</span>
+                    <span>Universal Compatibility: Works seamlessly across Adobe Acrobat password protect PDF readers, Google Chrome, Foxit, and mobile PDF viewers.</span>
                   </li>
 
                   <li className="flex items-start gap-2.5">
                     <span className="w-5 h-5 rounded-full bg-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">4</span>
-                    <span><strong>100% Client-Side Privacy:</strong> Encryption runs in your browser. Files are never uploaded to servers, making it safer than conventional options.</span>
+                    <span>100% Client-Side Privacy: Encryption runs in your browser. Files are never uploaded to servers, making it safer than conventional options.</span>
                   </li>
                 </ul>
               </div>
@@ -532,7 +532,7 @@ export default function ProtectPdfClient() {
             How to <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Password Protect PDF File</span> Online Free
           </h2>
           <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Searching for a fast and secure way to <strong>protect pdf</strong> documents? Our free online <strong>protector pdf</strong> tool helps you <strong>protect pdf with password</strong> directly inside your web browser. Prevent unauthorized access, stop editing, and lock confidential text seamlessly with bank-grade encryption.
+            Searching for a fast and secure way to protect pdf documents? Our free online protector pdf tool helps you protect pdf with password directly inside your web browser. Prevent unauthorized access, stop editing, and lock confidential text seamlessly with bank-grade encryption.
           </p>
         </div>
 
@@ -590,7 +590,7 @@ export default function ProtectPdfClient() {
               </div>
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Set or Generate Password</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Enter your desired secret password or click <strong>Suggest Password</strong> to automatically create a strong 12-character security key. Re-enter it to confirm matching.
+                Enter your desired secret password or click Suggest Password to automatically create a strong 12-character security key. Re-enter it to confirm matching.
               </p>
             </div>
 
@@ -600,7 +600,7 @@ export default function ProtectPdfClient() {
               </div>
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Encrypt & Download</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Click <strong>Protect PDF</strong> to process your document. Your new <strong>protected pdf</strong> file will be instantly ready for download free of cost.
+                Click Protect PDF to process your document. Your new protected pdf file will be instantly ready for download free of cost.
               </p>
             </div>
           </div>
@@ -615,14 +615,14 @@ export default function ProtectPdfClient() {
             <div className="space-y-3">
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Client-Side Browser Privacy</h4>
               <p>
-                Traditional tools like <strong>ilovepdf protect pdf</strong> or cloud file converters upload your sensitive PDFs to remote servers. Our client-side engine lets you <strong>password protect pdf online</strong> without uploading a single byte to external servers.
+                Traditional tools like ilovepdf protect pdf or cloud file converters upload your sensitive PDFs to remote servers. Our client-side engine lets you password protect pdf online without uploading a single byte to external servers.
               </p>
             </div>
 
             <div className="space-y-3">
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Comprehensive Copy & Edit Protection</h4>
               <p>
-                Easily <strong>protect pdf from editing</strong> and <strong>protect pdf from copying</strong>. Whether you need to <strong>protect pdf file with password</strong> for work, legal, or personal security, our solution locks permissions effectively.
+                Easily protect pdf from editing and protect pdf from copying. Whether you need to protect pdf file with password for work, legal, or personal security, our solution locks permissions effectively.
               </p>
             </div>
           </div>

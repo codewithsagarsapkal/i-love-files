@@ -416,7 +416,7 @@ export default function UnlockPdfClient() {
             Fast, Free & Secure <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">PDF Password Remover Online</span>
           </h2>
           <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Perform <strong>pdf password remove online free</strong> instantly without downloading heavy software. Whether you need an <strong>e-aadhaar pdf password remove</strong> tool, <strong>bank statement pdf password remove</strong> solution, or standard <strong>pdf protect password remove</strong> utility, our browser-based engine removes printing, copying, and password restrictions in seconds.
+            Perform pdf password remove online free instantly without downloading heavy software. Whether you need an e-aadhaar pdf password remove tool, bank statement pdf password remove solution, or standard pdf protect password remove utility, our browser-based engine removes printing, copying, and password restrictions in seconds.
           </p>
         </div>
 

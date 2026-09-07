@@ -5,7 +5,7 @@ const TOOL_URL = 'https://ilovefiles.in/tools/excel-to-pdf-converter';
 
 // 1. ADVANCED METADATA CONFIGURATION
 export const metadata: Metadata = {
-  title: 'Free Excel to PDF Converter Online - Fast & Secure',
+  title: 'Free Excel to PDF Converter Online',
   description: 'Convert XLS, XLSX, and CSV spreadsheets to high-quality PDF documents online for free. Keep original sheet colors and formatting with 100% private browser processing.',
   keywords: [
     'excel to pdf',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     canonical: TOOL_URL,
   },
   openGraph: {
-    title: 'Free Excel to PDF Converter Online - Fast & Secure | ilovefiles',
+    title: 'Free Excel to PDF Converter Online | ilovefiles',
     description: 'Convert XLS, XLSX, and CSV spreadsheets to high-quality PDF documents online for free with exact sheet colors.',
     url: TOOL_URL,
     siteName: 'ilovefiles',

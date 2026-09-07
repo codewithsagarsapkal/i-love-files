@@ -491,37 +491,21 @@ export default function ImageConverterClient() {
       )}
 
       {/* SEO & INFORMATIONAL CONTENT SECTION */}
-      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
+      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-16">
         
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
+        {/* MAIN INTRO & KEYWORDS */}
+        <div className="text-center space-y-4 max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-semibold">
             <FileImage className="w-4 h-4" />
-            <span>All-In-One Image Format Converter</span>
+            <span>All-In-One Image Format Converter Platform</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
             Free Online Image Converter to <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">JPG, PNG, WEBP, ICO & PDF</span>
           </h2>
           <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Convert JPG to PNG, WEBP to JPG, PNG to ICO, or HD 4K photos into high-resolution standard formats easily. <strong className="text-gray-900 dark:text-white">ILoveFiles Image Converter</strong> runs directly inside your web browser for 100% fast, free, and secure client-side processing.
+            Convert JPG to PNG, WEBP to JPG, PNG to ICO, or HD 4K photos into high-resolution standard formats effortlessly. <strong className="text-gray-900 dark:text-white">ILoveFiles Image Converter</strong> runs directly inside your web browser for 100% fast, free, and secure client-side image transformations without server uploads.
           </p>
-          <div className="flex flex-wrap justify-center gap-2 pt-2">
-            {[
-              'jpeg to png converter',
-              'webp to jpg converter',
-              'webp to png converter',
-              'png to jpg converter',
-              'png to ico converter',
-              '4k image converter',
-              'high resolution image converter',
-              '3000x3000 image converter',
-              'image converter free',
-              'i love files image converter'
-            ].map((tag) => (
-              <span key={tag} className="px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs text-violet-700 dark:text-violet-300 font-medium">
-                {tag}
-              </span>
-            ))}
-          </div>
+          
         </div>
 
         {/* HOW TO USE SECTION */}
@@ -529,13 +513,13 @@ export default function ImageConverterClient() {
           <div className="text-center space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Simple Steps</span>
+              <span>Step-by-Step Guide</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-              How to Convert Images on ILoveFiles
+              How to Convert Images Online on ILoveFiles
             </h3>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 max-w-2xl mx-auto font-normal">
-              Convert single or multiple images in 3 easy steps without registering or installing software.
+              Transform single photos or bulk image batches in three simple steps without registering an account or installing software.
             </p>
           </div>
 
@@ -544,9 +528,9 @@ export default function ImageConverterClient() {
               <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 font-black text-lg flex items-center justify-center">
                 1
               </div>
-              <h4 className="text-base font-bold text-gray-900 dark:text-white">Select Your Images</h4>
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Select Your Image Files</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Click or drag & drop your photos (JPG, PNG, WebP, HEIC, etc.) into the converter box. You can upload multiple files at once.
+                Click the upload button or drag and drop your pictures (JPG, PNG, WebP, GIF, or HEIC) into the converter panel. Multiple file selection is fully supported.
               </p>
             </div>
 
@@ -554,9 +538,9 @@ export default function ImageConverterClient() {
               <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 font-black text-lg flex items-center justify-center">
                 2
               </div>
-              <h4 className="text-base font-bold text-gray-900 dark:text-white">Choose Output Format</h4>
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Choose Desired Output Format</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Select your target format: PNG (Lossless), JPG (Lightweight), WEBP (Web optimized), or ICO (Favicon).
+                Select your preferred export extension from options including PNG (Lossless transparency), JPG (Compact size), WEBP (Next-gen web performance), or ICO (Website favicon).
               </p>
             </div>
 
@@ -564,9 +548,9 @@ export default function ImageConverterClient() {
               <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 font-black text-lg flex items-center justify-center">
                 3
               </div>
-              <h4 className="text-base font-bold text-gray-900 dark:text-white">Click Convert & Download</h4>
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Convert & Download Instantly</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Click the <strong className="text-gray-900 dark:text-white">&quot;Convert&quot;</strong> button to process images. Download files individually or grab all converted images in a single ZIP file.
+                Click <strong className="text-gray-900 dark:text-white">&quot;Convert Images&quot;</strong> to process files locally. Download individual results or grab all converted graphics together in a single ZIP package.
               </p>
             </div>
           </div>
@@ -577,13 +561,13 @@ export default function ImageConverterClient() {
           <div className="text-center space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 text-pink-600 dark:text-pink-400 text-xs font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Features & Advantages</span>
+              <span>Features & Core Advantages</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-              Why Use ILoveFiles Image Converter?
+              Why ILoveFiles is the Best Free Image Converter
             </h3>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 max-w-2xl mx-auto font-normal">
-              Engineered for lightning-fast image conversion while preserving HD image resolution.
+              Engineered for lightning-fast batch processing while maintaining crystal-clear high-definition photo resolution.
             </p>
           </div>
 
@@ -595,7 +579,7 @@ export default function ImageConverterClient() {
               <div>
                 <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">100% Client-Side Privacy</h4>
                 <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                  Your files never touch remote servers. Conversion runs completely inside your browser memory using Canvas APIs.
+                  Your personal and professional photos never leave your device. All rendering is executed securely inside your browser memory using HTML5 Canvas.
                 </p>
               </div>
             </div>
@@ -607,7 +591,7 @@ export default function ImageConverterClient() {
               <div>
                 <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">Instant Batch Processing</h4>
                 <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                  Convert dozens of photos in seconds with zero waiting times, no upload queues, and no speed limits.
+                  Convert dozens of graphic files simultaneously with zero upload wait times, no queuing restrictions, and high execution speeds.
                 </p>
               </div>
             </div>
@@ -617,9 +601,9 @@ export default function ImageConverterClient() {
                 <ImageIcon className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">HD & 4K Image Resolution</h4>
+                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">HD & 4K Resolution Support</h4>
                 <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                  Convert high resolution photos, 4K wallpapers, and large 3000x3000px graphics without reducing visual quality.
+                  Process ultra-high definition wallpapers, professional photography shots, and large 3000x3000px design assets without quality pixelation.
                 </p>
               </div>
             </div>
@@ -629,9 +613,9 @@ export default function ImageConverterClient() {
                 <Layers className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">Multi-Format Flexibility</h4>
+                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">Universal Format Flexibility</h4>
                 <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                  Seamlessly convert between JPG, PNG, WEBP, ICO, and easily export images to PDF documents on demand.
+                  Seamlessly convert across standard web and print image standards including JPEG, PNG, WEBP, ICO favicons, and document-ready exports.
                 </p>
               </div>
             </div>
@@ -641,9 +625,9 @@ export default function ImageConverterClient() {
                 <Archive className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">Download as ZIP</h4>
+                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">Bulk ZIP Download Option</h4>
                 <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                  Export all converted photos at once in a neatly packaged ZIP archive with a single click.
+                  Save time by bundling all your converted image files into a neat, compressed ZIP archive ready for immediate local extraction.
                 </p>
               </div>
             </div>
@@ -653,32 +637,171 @@ export default function ImageConverterClient() {
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">Watermark Free & Free Download</h4>
+                <h4 className="text-sm font-bold text-gray-900 dark:text-white mb-1">100% Free & Watermark Free</h4>
                 <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                  Enjoy clean converted images free of branding watermarks, restrictions, or hidden fees.
+                  Enjoy unrestricted free conversions with zero intrusive brand watermarks, hidden subscriptions, or software paywalls.
                 </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* ACCORDION FAQ SECTION */}
+        {/* USE CASES SECTION */}
+        <div className="space-y-8">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-semibold">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Target Audience</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Who Benefits from ILoveFiles Image Converter?
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 max-w-2xl mx-auto font-normal">
+              Tailored tools designed to optimize productivity across professional domains and everyday tasks.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl space-y-3 shadow-sm">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Web Developers & Designers</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Convert heavy PNG/JPG graphics into high-performance WEBP formats for faster Google PageSpeed metrics, or generate website .ICO favicons instantly.
+              </p>
+            </div>
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl space-y-3 shadow-sm">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Content Creators & Bloggers</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Resize and format thumbnail images, YouTube channel art, and Instagram post graphics into lightweight, compatible extensions for social publishing.
+              </p>
+            </div>
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl space-y-3 shadow-sm">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Students & Researchers</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Easily convert scanned diagrams, charts, and assignment screenshots into universally acceptable formats for academic submissions and reports.
+              </p>
+            </div>
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl space-y-3 shadow-sm">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">E-commerce Store Owners</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Batch standardize product photography backgrounds and compress listing images to enhance online storefront loading speeds and user experience.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* SUPPORTED FORMATS & TECHNICAL SPECS TABLE */}
+        <div className="space-y-8 max-w-6xl mx-auto">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-semibold">
+              <Layers className="w-3.5 h-3.5" />
+              <span>Technical Specs</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Supported Image Formats & Specifications
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+              Overview of input compatibility and output capabilities supported by our rendering engine.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 rounded-2xl shadow-sm">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5 text-gray-900 dark:text-white font-bold">
+                  <th className="p-4">Format Extension</th>
+                  <th className="p-4">Type / Description</th>
+                  <th className="p-4">Best Used For</th>
+                  <th className="p-4">Transparency Support</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 dark:divide-white/10 text-gray-600 dark:text-gray-400 text-xs sm:text-sm">
+                <tr>
+                  <td className="p-4 font-bold text-gray-900 dark:text-white">JPEG / JPG</td>
+                  <td className="p-4">Lossy Raster Image</td>
+                  <td className="p-4">Photographs, digital camera shots, web banners</td>
+                  <td className="p-4 text-red-500 font-semibold">No</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-gray-900 dark:text-white">PNG</td>
+                  <td className="p-4">Lossless Raster Image</td>
+                  <td className="p-4">Logos, digital artwork, UI graphics, overlays</td>
+                  <td className="p-4 text-emerald-500 font-semibold">Yes (Full Alpha)</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-gray-900 dark:text-white">WEBP</td>
+                  <td className="p-4">Next-Gen Web Image Format</td>
+                  <td className="p-4">Modern website loading optimization, fast blogs</td>
+                  <td className="p-4 text-emerald-500 font-semibold">Yes</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-bold text-gray-900 dark:text-white">ICO</td>
+                  <td className="p-4">Icon Image File Format</td>
+                  <td className="p-4">Browser tab favicons, desktop shortcut application icons</td>
+                  <td className="p-4 text-emerald-500 font-semibold">Yes</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* ACCORDION FAQ SECTION (10 DETAILED QUESTIONS) */}
         <div className="space-y-8 max-w-4xl mx-auto pt-4">
           <div className="text-center space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
               <HelpCircle className="w-4 h-4" />
-              <span>Got Questions?</span>
+              <span>FAQ Section</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
               Frequently Asked Questions
             </h3>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
-              Everything you need to know about converting images on ILoveFiles.
+              Everything you need to know about secure client-side image conversion on ILoveFiles.
             </p>
           </div>
 
           <div className="space-y-4">
-            {faqs.map((faq, idx) => (
+            {[
+              {
+                q: "How do I convert image formats online using ILoveFiles?",
+                a: "Simply upload or drag & drop your image files into the converter box, select your target output format (such as PNG, JPG, WebP, or ICO), and click 'Convert Images'. Your files will be processed instantly right inside your browser."
+              },
+              {
+                q: "Is this online image converter completely free to use?",
+                a: "Yes, 100% free! ILoveFiles imposes no hidden fees, daily conversion limitations, or registration walls. You can convert as many photos as you need without any restrictions."
+              },
+              {
+                q: "Are my uploaded photos safe and private?",
+                a: "Absolutely. Unlike traditional cloud converters, our tool performs all conversions locally using client-side browser scripting. Your confidential images never touch any external server."
+              },
+              {
+                q: "Can I convert multiple images at once (Batch Conversion)?",
+                a: "Yes! You can select and upload multiple image files simultaneously. Once processed, you can download them individually or grab the entire batch packaged neatly inside a ZIP file."
+              },
+              {
+                q: "How do I convert WebP images to standard JPG format?",
+                a: "Upload your WebP image files into our converter tool, select 'JPG / JPEG' as your target output extension, and click convert. You can then download your standard image instantly."
+              },
+              {
+                q: "Will converting my images reduce their high-definition quality?",
+                a: "Our system is optimized to retain maximum visual fidelity. However, lossy formats like JPEG apply slight compression to decrease file size, whereas PNG and WebP lossless settings preserve pixel perfection."
+              },
+              {
+                q: "Can I create website favicons (.ico) from PNG or JPG files?",
+                a: "Yes, you can easily upload any square PNG or JPG logo graphic and convert it directly into an .ICO file format for your website browser tab icon."
+              },
+              {
+                q: "Do I need to install any browser extension or software?",
+                a: "No software installations or browser extensions are required. ILoveFiles operates entirely web-based on modern desktop and mobile browsers."
+              },
+              {
+                q: "What is the maximum file size limit for image uploads?",
+                a: "Because processing happens directly in your browser's local memory, you can convert high-resolution 4K and large 3000x3000px photographs effortlessly depending on your device RAM."
+              },
+              {
+                q: "Will converted images contain any branding watermarks?",
+                a: "Never. All files converted through ILoveFiles remain clean, professional, and entirely free of promotional watermarks or logos."
+              }
+            ].map((faq, idx) => (
               <details 
                 key={idx} 
                 className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm"

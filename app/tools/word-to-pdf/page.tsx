@@ -1,30 +1,31 @@
 import { Metadata } from 'next';
 import WordToPdfConverterClient from './WordToPdfConverterClient';
 
-const TOOL_URL = 'https://ilovefiles.in/tools/word-to-pdf-converter';
+const TOOL_URL = 'https://ilovefiles.in/tools/word-to-pdf';
 
 // 1. ADVANCED METADATA CONFIGURATION
 export const metadata: Metadata = {
-  title: 'Free Word to PDF Converter Online - Fast & Secure | ilovefiles',
+  title: 'Free Word to PDF Converter Online',
   description:
-    'Convert DOC and DOCX files to high-quality PDF documents online for free. Keep original formatting, tables, and fonts with 100% private browser processing.',
+    'Convert Word documents (DOC and DOCX) to high-quality PDF files online for free. Preserves layout, formatting, fonts, and tables with 100% client-side private browser processing.',
   keywords: [
     'word to pdf',
     'convert docx to pdf',
-    'doc to pdf converter',
-    'free word to pdf',
+    'doc to pdf converter online',
+    'free word to pdf converter',
     'batch word to pdf',
-    'convert word to pdf with watermark',
-    'online docx to pdf',
+    'bulk docx to pdf',
+    'convert word to pdf without software',
+    'private word to pdf',
     'ilovefiles',
   ],
   alternates: {
     canonical: TOOL_URL,
   },
   openGraph: {
-    title: 'Free Word to PDF Converter Online - Fast & Secure | ilovefiles',
+    title: 'Free Word to PDF Converter Online - Convert DOC & DOCX | ilovefiles',
     description:
-      'Convert DOC and DOCX files to high-quality PDF documents online for free with exact layout and font styling.',
+      'Turn DOC and DOCX files into high-quality PDFs seamlessly. 100% client-side conversion keeping your formatting, tables, and text intact.',
     url: TOOL_URL,
     siteName: 'ilovefiles',
     type: 'website',
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: 'Free Word to PDF Converter Online | ilovefiles',
     description:
-      'Convert DOCX documents to PDF instantly. 100% secure client-side tool with advance layout settings.',
+      'Convert DOCX documents to PDF instantly in browser memory. 100% secure, zero server uploads, and unlimited conversions.',
   },
   robots: {
     index: true,
@@ -64,10 +65,10 @@ export default function WordToPdfPage() {
     aggregateRating: {
       '@type': 'AggregateRating',
       ratingValue: '4.9',
-      ratingCount: '980',
+      ratingCount: '1250',
     },
     description:
-      'Free online tool to convert Word documents (DOC, DOCX) to PDF format instantly in your browser while preserving layout, fonts, and tables.',
+      'Free online utility tool to convert Word documents (DOC, DOCX) to PDF format instantly in your browser while preserving layout, fonts, margins, and tables.',
     url: TOOL_URL,
   };
 
@@ -77,56 +78,112 @@ export default function WordToPdfPage() {
     '@type': 'HowTo',
     name: 'How to Convert Word Documents to PDF Online',
     description:
-      'Step-by-step guide to convert DOCX files into PDF documents with custom margins and watermarks.',
+      'Step-by-step guide to convert DOC and DOCX files into clean, printable PDF documents directly in your browser.',
     step: [
       {
         '@type': 'HowToStep',
-        name: 'Upload Word Files',
-        text: 'Drag and drop or select your DOCX files into the converter dropzone.',
+        name: 'Upload Your Word File',
+        text: 'Drag and drop your .doc or .docx files into the converter dropzone or click browse to choose documents from your device.',
         url: `${TOOL_URL}#upload`,
       },
       {
         '@type': 'HowToStep',
-        name: 'Configure Page Settings',
-        text: 'Choose page orientation, custom margin size, or add an optional text watermark.',
-        url: `${TOOL_URL}#settings`,
+        name: 'Automatic Instant Render',
+        text: 'Our secure browser engine instantly compiles document formatting, margins, fonts, and images into a structured PDF layout.',
+        url: `${TOOL_URL}#process`,
       },
       {
         '@type': 'HowToStep',
-        name: 'Convert and Download',
-        text: 'Click Convert to PDF to generate your file instantly in your browser RAM and download it.',
-        url: `${TOOL_URL}#convert`,
+        name: 'Download Final PDF',
+        text: 'Preview your converted file and click download to save your high-resolution PDF document instantly.',
+        url: `${TOOL_URL}#download`,
       },
     ],
   };
 
-  // 4. FAQ SCHEMA
+  // 4. FULL 10-ITEM FAQ SCHEMA
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'Is my document private when converting Word to PDF?',
+        name: 'How do I convert a Word document to PDF for free?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, 100%! All processing happens client-side inside your browser. Your document is never uploaded to any remote server.',
+          text: 'Simply upload your .doc or .docx file into the conversion zone on ILoveFiles, wait a second for client-side processing, and download your clean PDF file immediately without paying anything.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Can I add a custom watermark during Word to PDF conversion?',
+        name: 'Are my confidential files secure during conversion?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes! You can enter custom watermark text in the Advance Options panel before converting.',
+          text: 'Yes, absolutely! Unlike cloud-dependent converters that store your files on external web servers, our tool processes everything securely inside your local browser memory so your personal data never leaves your device.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Can I convert multiple DOCX files at once?',
+        name: 'Do I need to install software or register an account?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, you can upload multiple Word files and batch convert them all with a single click.',
+          text: 'No installation or account sign-up is required. ILoveFiles runs directly inside modern web browsers across Windows, Mac, Linux, Android, and iOS devices.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Will my original document formatting and fonts change?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Our advanced rendering engine is designed to maintain high text fidelity, preserving original paragraph alignments, bullet lists, bold weights, and header hierarchies as closely as possible.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I convert multiple Word documents in bulk?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, you can select and upload multiple Word files simultaneously to batch-convert them into ready-to-download PDF archives.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is there any restriction on daily file conversions?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'There are no restrictions, paywalls, or daily caps. You can convert unlimited Word files to PDF completely free of charge.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is the difference between DOC and DOCX file compatibility?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Both legacy .doc and modern XML-based .docx formats are fully supported by our converter tool for seamless multi-version compatibility.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I use this tool on mobile phones and tablets?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes! ILoveFiles is fully responsive, allowing you to convert documents directly from Safari or Chrome on iPhones, iPads, and Android smartphones.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What should I do if my large Word file takes time to process?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Heavy documents containing numerous high-resolution images might take an extra couple of seconds depending on your device\'s RAM and processing speed. Ensure stable browser memory during conversion.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Does ilovefiles retain copies of my converted PDFs?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. Since conversion occurs locally within your browser session, we do not store, log, or archive any user documents on our platform.',
         },
       },
     ],

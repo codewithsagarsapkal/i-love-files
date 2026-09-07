@@ -158,21 +158,45 @@ export default function ImageBgRemoverClient() {
 
   const faqs = [
     {
-      q: "How does the AI Background Remover work on ilovefiles?",
-      a: "Our tool utilizes advanced client-side WebAssembly models (`@imgly/background-removal`) to intelligently detect foreground subjects, hair lines, and edges, stripping away the background directly inside your Web Browser."
-    },
-    {
-      q: "Are my photos uploaded to any external server?",
-      a: "No, never. The entire image isolation and canvas rendering process runs 100% locally on your computer or mobile device memory. Your photos stay completely private."
-    },
-    {
-      q: "What image formats are supported?",
-      a: "You can upload JPG, PNG, and WEBP formats. All resulting cutouts are exported as transparent, high-definition PNG images."
-    },
-    {
-      q: "Does this tool retain original photo color & resolution?",
-      a: "Yes! Our dual-layer canvas compositing algorithm retains 100% of the original photo's RGB color fidelity and original pixel resolution without artificial compression downscaling."
-    }
+    q: "How does the AI Background Remover work on ilovefiles?",
+    a: "Our tool utilizes an advanced neural network running locally in your browser via WebAssembly. It instantly scans pixel color contrasts, identifies foreground objects like humans or products, separates them from backgrounds, and outputs a transparent PNG."
+  },
+  {
+    q: "Are my uploaded photos and private documents secure?",
+    a: "Yes, 100% secure. All image processing occurs entirely within your browser memory. Your confidential photos and personal pictures are never uploaded, stored, or viewed on any external cloud servers."
+  },
+  {
+    q: "Do I need to install any software or plugins to use this tool?",
+    a: "No installation is required. ilovefiles is a fully web-based platform. You can remove backgrounds directly from any modern web browser on your desktop, laptop, tablet, or smartphone."
+  },
+  {
+    q: "What image formats are supported for background removal?",
+    a: "You can upload standard raster image formats including JPEG (.jpg, .jpeg), PNG (.png), and WebP (.webp). The output is always delivered in high-resolution lossless transparent PNG format."
+  },
+  {
+    q: "Is there any file size limit or daily usage restriction?",
+    a: "There are no daily limits, subscriptions, or credit systems. You can process and download as many images as you want completely free of cost on ilovefiles."
+  },
+  {
+    q: "Can I remove backgrounds from digital signatures or stamps?",
+    a: "Absolutely! The AI precision algorithm effortlessly isolates black/blue ink signatures and official stamps from white paper backgrounds, giving you a clean transparent layer for documents."
+  },
+  {
+    q: "Will my original image quality and resolution be reduced?",
+    a: "No, our processing engine preserves your original pixel dimensions and RGB color channels without lossy compression or unwanted color degradation around edges."
+  },
+  {
+    q: "How can I use the transparent cutout image after downloading?",
+    a: "Once downloaded as a PNG, you can overlay your subject onto any background color, custom graphics, marketing banners, e-commerce listings, or presentation slides using tools like Canva or Photoshop."
+  },
+  {
+    q: "Why is the background removal process taking a few seconds?",
+    a: "Since the heavy AI neural model runs locally inside your browser, the processing speed depends slightly on your device's RAM and CPU power. Most images finish cutting out within 2 to 4 seconds."
+  },
+  {
+    q: "Do I need to create an account or sign up to download images?",
+    a: "No registration or user account is required. You can visit ilovefiles, drop your image, remove the background, and download your file instantly without signing up."
+  }
   ];
 
   return (
@@ -357,80 +381,215 @@ export default function ImageBgRemoverClient() {
       )}
 
       {/* 3. SEO & INFORMATIONAL CONTENT SECTION */}
-      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-            Free Online <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">AI Background Remover</span>
-          </h2>
-          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Effortlessly remove backgrounds from portrait photos, product shots, signatures, and graphics. Get instant transparent PNGs with automated edge detection directly in your browser.
-          </p>
-        </div>
+<div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-16">
+  
+  {/* Main Header */}
+  <div className="text-center space-y-4 max-w-3xl mx-auto">
+    <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+      Free Online <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">AI Background Remover</span> — Instant Transparent PNG Cutter
+    </h2>
+    <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+      Welcome to <strong className="text-gray-900 dark:text-white font-semibold">ilovefiles</strong>, the ultimate free online AI background remover tool designed to erase photo backgrounds instantly. Whether you are editing e-commerce product shots, designing marketing graphics, removing background from signatures, or isolating portrait photos, our neural network AI engine delivers clean transparent PNG images directly in your web browser with zero hassle and absolute privacy.
+    </p>
+  </div>
 
-        {/* Feature Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Private Processing</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Your images are processed locally using WebAssembly. Files never touch any cloud server.
-            </p>
-          </div>
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Zap className="w-6 h-6 text-amber-500" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">High Precision Cutout</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Smart neural network isolator handles fine hair strands and detailed edges smoothly.
-            </p>
-          </div>
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Original Color Preservation</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              RGB channels are preserved 100% without lossy re-encoding or unwanted color shifts.
-            </p>
-          </div>
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Unlimited Free Exports</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              No credits required, no sign-ups, and no limits on daily image exports.
-            </p>
-          </div>
-        </div>
+  {/* Feature Cards Grid */}
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+      <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
+      <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Private Processing</h4>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+        Your images are processed locally using advanced browser WebAssembly. Confidential personal and product photos never touch any external cloud servers.
+      </p>
+    </div>
+    <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+      <Zap className="w-6 h-6 text-amber-500" />
+      <h4 className="text-base font-bold text-gray-900 dark:text-white">High Precision Cutout</h4>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+        Smart neural network isolator handles fine hair strands, complex clothing fabrics, and detailed product edges smoothly without jagged pixelation.
+      </p>
+    </div>
+    <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+      <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
+      <h4 className="text-base font-bold text-gray-900 dark:text-white">Original Color Preservation</h4>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+        RGB color channels are preserved 100% without lossy re-encoding, color fading, or unwanted color fringing around transparent borders.
+      </p>
+    </div>
+    <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+      <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+      <h4 className="text-base font-bold text-gray-900 dark:text-white">Unlimited Free Exports</h4>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+        No subscription plans, no hidden credit systems, no forced sign-ups, and absolutely zero daily caps on your image background removal exports.
+      </p>
+    </div>
+  </div>
 
-        {/* Accordion FAQ Section */}
-        <div className="space-y-8 max-w-4xl mx-auto pt-4">
-          <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
-              <HelpCircle className="w-4 h-4" />
-              <span>Got Questions?</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-              Frequently Asked Questions
-            </h3>
-          </div>
-
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => (
-              <details 
-                key={idx} 
-                className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all cursor-pointer shadow-sm [&_summary::-webkit-details-marker]:hidden"
-              >
-                <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
-                  <span>{faq.q}</span>
-                  <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
-                    <ChevronDown className="w-5 h-5" />
-                  </span>
-                </summary>
-                <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
-                  {faq.a}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
+  {/* SECTION 1: HOW TO USE (Center Aligned Header & Description) */}
+  <div className="space-y-6 pt-6">
+    <div className="text-center space-y-3 max-w-3xl mx-auto">
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+        <span>Step-by-Step Guide</span>
       </div>
+      <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+        How to Remove Image Background Online in 3 Simple Steps
+      </h3>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+        Removing background from your JPG, PNG, or WebP images on ilovefiles requires no professional Photoshop skills. Follow this simple workflow to get studio-quality cutouts in seconds:
+      </p>
+    </div>
+
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+        <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 font-bold flex items-center justify-center text-base">1</div>
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">Upload Your Picture</h4>
+        <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+          Click the upload button or drag and drop your image file (.JPG, .PNG, or .WEBP) directly into the tool dropzone area.
+        </p>
+      </div>
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+        <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 font-bold flex items-center justify-center text-base">2</div>
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">AI Background Erasing</h4>
+        <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+          Our intelligent background removal algorithm scans pixel contrasts, detects main foreground subjects, and erases background items instantly.
+        </p>
+      </div>
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+        <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 font-bold flex items-center justify-center text-base">3</div>
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">Download Transparent PNG</h4>
+        <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+          Preview your isolated subject with transparent background and click the download button to save your high-resolution PNG image file.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  {/* SECTION 2: USE CASES (Center Aligned Header & Description) */}
+  <div className="space-y-6 pt-6">
+    <div className="text-center space-y-3 max-w-3xl mx-auto">
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+        <span>Target Audience</span>
+      </div>
+      <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+        Who Benefits from Our Free AI Background Remover?
+      </h3>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+        Our tool is engineered to empower professionals across diverse industries, making image editing fast, frictionless, and accessible without expensive software licenses:
+      </p>
+    </div>
+
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">E-commerce Sellers</h4>
+        <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+          Clean up product photos for Amazon, Shopify, Flipkart, and WooCommerce stores by replacing cluttered backgrounds with pure white or transparent space.
+        </p>
+      </div>
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">Graphic Designers</h4>
+        <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+          Quickly extract assets, logos, and portrait cutouts for flyers, social media banners, YouTube thumbnails, and marketing creatives without manual pen tool paths.
+        </p>
+      </div>
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">Content Creators & Influencers</h4>
+        <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+          Isolate your selfies and portrait photos for Instagram reels, TikTok covers, and professional LinkedIn display profile pictures instantly.
+        </p>
+      </div>
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">Students & Professionals</h4>
+        <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+          Remove background from digital signature scans, ID card passport photographs, and college presentation graphics with supreme accuracy.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  {/* SECTION 3: TECHNICAL SPECS & SUPPORTED FORMATS TABLE (Center Aligned Header & Description) */}
+  <div className="space-y-6 pt-6">
+    <div className="text-center space-y-3 max-w-3xl mx-auto">
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+        <span>Technical Specs</span>
+      </div>
+      <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+        Supported Input Formats & System Specifications
+      </h3>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+        Review the technical breakdown of supported file extensions, color models, and browser compatibility standards for optimal performance:
+      </p>
+    </div>
+
+    <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03] shadow-sm">
+      <table className="w-full text-left border-collapse">
+        <thead>
+          <tr className="border-b border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.02]">
+            <th className="py-3.5 px-4 text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">Parameter</th>
+            <th className="py-3.5 px-4 text-xs font-bold text-gray-900 dark:text-white uppercase tracking-wider">Specification Details</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-200 dark:divide-white/10 text-sm text-gray-600 dark:text-gray-300">
+          <tr>
+            <td className="py-3 px-4 font-semibold text-gray-900 dark:text-white">Supported Input Formats</td>
+            <td className="py-3 px-4">JPEG (.jpg, .jpeg), PNG (.png), WebP (.webp)</td>
+          </tr>
+          <tr>
+            <td className="py-3 px-4 font-semibold text-gray-900 dark:text-white">Output File Format</td>
+            <td className="py-3 px-4">Lossless Transparent PNG (.png) with Alpha Channel</td>
+          </tr>
+          <tr>
+            <td className="py-3 px-4 font-semibold text-gray-900 dark:text-white">Processing Engine</td>
+            <td className="py-3 px-4">Client-side AI Neural Network & WebAssembly (Wasm)</td>
+          </tr>
+          <tr>
+            <td className="py-3 px-4 font-semibold text-gray-900 dark:text-white">Maximum File Size</td>
+            <td className="py-3 px-4">Up to 25 MB per image upload</td>
+          </tr>
+          <tr>
+            <td className="py-3 px-4 font-semibold text-gray-900 dark:text-white">Data Privacy</td>
+            <td className="py-3 px-4">100% Client-side. Zero server storage or image tracking.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {/* SECTION 4: 10 IN-DEPTH FAQS (Center Aligned Header & Description) */}
+  <div className="space-y-8 max-w-4xl mx-auto pt-4">
+    <div className="text-center space-y-3">
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+        <HelpCircle className="w-4 h-4" />
+        <span>Got Questions?</span>
+      </div>
+      <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+        Frequently Asked Questions (FAQs)
+      </h3>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+        Find comprehensive answers regarding security, image quality, batch processing, and browser compatibility for our AI background remover tool.
+      </p>
+    </div>
+
+    <div className="space-y-4">
+      {faqs.map((faq, idx) => (
+        <details 
+          key={idx} 
+          className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all cursor-pointer shadow-sm [&_summary::-webkit-details-marker]:hidden"
+        >
+          <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+            <span>{faq.q}</span>
+            <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+              <ChevronDown className="w-5 h-5" />
+            </span>
+          </summary>
+          <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+            {faq.a}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+
+</div>
 
     </div>
   );

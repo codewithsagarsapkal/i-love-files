@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
+import QRCode from 'qrcode';
 import { 
-  QrCode, Download, RefreshCw, Trash2, ArrowLeft, Sparkles, 
+  QrCode, Download, Trash2, ArrowLeft, Sparkles, 
   Zap, CheckCircle, Shield, Clock, Layers, HelpCircle, ChevronDown, 
   Link as LinkIcon, Type, Mail, Phone, Wifi, Copy, Check, Sliders
 } from 'lucide-react';
@@ -22,7 +23,7 @@ type QRType = 'url' | 'text' | 'email' | 'phone' | 'wifi';
 export default function QRCodeGeneratorClient() {
   // Tool States
   const [qrType, setQrType] = useState<QRType>('url');
-  const [textInput, setTextInput] = useState('https://ilovefiles.com');
+  const [textInput, setTextInput] = useState('https://ilovefiles.in');
   const [emailInput, setEmailInput] = useState({ to: '', subject: '', body: '' });
   const [phoneInput, setPhoneInput] = useState('');
   const [wifiInput, setWifiInput] = useState({ ssid: '', password: '', encryption: 'WPA' });
@@ -33,9 +34,6 @@ export default function QRCodeGeneratorClient() {
   const [size, setSize] = useState<number>(300);
   const [copied, setCopied] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
-
-  // Ref for file download
-  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // FAQ Content
   const faqs = [
@@ -58,55 +56,65 @@ export default function QRCodeGeneratorClient() {
   ];
 
   // Get raw string content based on active tab type
-  const getQRContent = (): string => {
+  const getQRContent = useCallback((): string => {
     switch (qrType) {
       case 'url':
       case 'text':
-        return textInput || 'https://ilovefiles.com';
+        return textInput.trim();
       case 'email':
+        if (!emailInput.to) return '';
         return `mailto:${emailInput.to}?subject=${encodeURIComponent(emailInput.subject)}&body=${encodeURIComponent(emailInput.body)}`;
       case 'phone':
+        if (!phoneInput) return '';
         return `tel:${phoneInput}`;
       case 'wifi':
+        if (!wifiInput.ssid) return '';
         return `WIFI:S:${wifiInput.ssid};T:${wifiInput.encryption};P:${wifiInput.password};;`;
       default:
         return textInput;
     }
-  };
+  }, [qrType, textInput, emailInput, phoneInput, wifiInput]);
 
-  // Generate QR Code using Google Chart API / Canvas rendering engine fallback
+  // Generate QR Code using Client-Side QRCode Engine
   useEffect(() => {
     const rawContent = getQRContent();
-    if (!rawContent) return;
-
-    // Standard high-reliability rendering fallback endpoint for client preview
-    const cleanFg = fgColor.replace('#', '');
-    const cleanBg = bgColor.replace('#', '');
-    const encodedData = encodeURIComponent(rawContent);
-    const apiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodedData}&color=${cleanFg}&bgcolor=${cleanBg}&margin=2`;
     
-    setQrDataUrl(apiUrl);
-  }, [qrType, textInput, emailInput, phoneInput, wifiInput, fgColor, bgColor, size]);
-
-  const handleDownload = async () => {
-    try {
-      const response = await fetch(qrDataUrl);
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `qrcode-ilovefiles-${Date.now()}.png`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error('Download failed:', error);
+    if (!rawContent) {
+      setQrDataUrl('');
+      return;
     }
+
+    QRCode.toDataURL(rawContent, {
+      width: size,
+      margin: 2,
+      color: {
+        dark: fgColor,
+        light: bgColor,
+      },
+    })
+      .then((url) => {
+        setQrDataUrl(url);
+      })
+      .catch((err) => {
+        console.error('QR Generation Error:', err);
+        setQrDataUrl('');
+      });
+  }, [getQRContent, fgColor, bgColor, size]);
+
+  const handleDownload = () => {
+    if (!qrDataUrl) return;
+    const link = document.createElement('a');
+    link.href = qrDataUrl;
+    link.download = `qrcode-ilovefiles-${Date.now()}.png`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   const handleCopyLink = () => {
-    navigator.clipboard.writeText(getQRContent());
+    const content = getQRContent();
+    if (!content) return;
+    navigator.clipboard.writeText(content);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -177,7 +185,10 @@ export default function QRCodeGeneratorClient() {
                 return (
                   <button
                     key={item.id}
-                    onClick={() => setQrType(item.id as QRType)}
+                    onClick={() => {
+                      setQrType(item.id as QRType);
+                      if (item.id === 'url' && !textInput) setTextInput('https://ilovefiles.com');
+                    }}
                     className={`flex flex-col items-center gap-2 p-3 rounded-xl border text-xs font-bold transition-all ${
                       isActive 
                         ? 'bg-violet-600 text-white border-violet-600 shadow-md shadow-violet-600/20' 
@@ -273,6 +284,7 @@ export default function QRCodeGeneratorClient() {
                   {['WPA', 'WEP', 'nopass'].map((enc) => (
                     <button
                       key={enc}
+                      type="button"
                       onClick={() => setWifiInput({ ...wifiInput, encryption: enc })}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                         wifiInput.encryption === enc 
@@ -345,13 +357,13 @@ export default function QRCodeGeneratorClient() {
 
         {/* RIGHT COLUMN: LIVE PREVIEW & DOWNLOAD (5 COLS) */}
         <div className="lg:col-span-5 h-full">
-          <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-5 rounded-2xl shadow-sm text-center flex flex-col items-center justify-between h-full">
+          <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-5 rounded-2xl shadow-sm text-center flex flex-col items-center justify-between h-full min-h-[350px]">
             <span className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">
               Live Preview
             </span>
 
             {/* PREVIEW CONTAINER */}
-            <div className="p-3 rounded-2xl bg-white border border-gray-200 dark:border-white/10 shadow-inner flex items-center justify-center my-auto">
+            <div className="p-4 rounded-2xl bg-white border border-gray-200 dark:border-white/10 shadow-inner flex items-center justify-center my-auto min-h-[200px] w-full">
               {qrDataUrl ? (
                 <img 
                   src={qrDataUrl} 
@@ -359,9 +371,9 @@ export default function QRCodeGeneratorClient() {
                   className="w-44 h-44 sm:w-48 sm:h-48 object-contain rounded-lg transition-transform duration-200 hover:scale-105" 
                 />
               ) : (
-                <div className="flex flex-col items-center gap-2 text-gray-400">
-                  <QrCode className="w-10 h-10" />
-                  <span className="text-xs font-medium">Enter content to generate</span>
+                <div className="flex flex-col items-center gap-2 text-gray-400 py-6">
+                  <QrCode className="w-10 h-10 animate-pulse" />
+                  <span className="text-xs font-medium">Enter details to preview QR code</span>
                 </div>
               )}
             </div>
@@ -370,7 +382,8 @@ export default function QRCodeGeneratorClient() {
             <div className="w-full space-y-2.5">
               <button
                 onClick={handleDownload}
-                className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white font-bold text-sm shadow-lg shadow-violet-600/20 hover:opacity-95 transition-all flex items-center justify-center gap-2"
+                disabled={!qrDataUrl}
+                className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white font-bold text-sm shadow-lg shadow-violet-600/20 hover:opacity-95 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Download className="w-4 h-4" />
                 <span>Download PNG Image</span>
@@ -378,7 +391,8 @@ export default function QRCodeGeneratorClient() {
 
               <button
                 onClick={handleCopyLink}
-                className="w-full py-2 px-4 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 text-xs font-bold hover:bg-gray-200 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2"
+                disabled={!getQRContent()}
+                className="w-full py-2 px-4 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 text-xs font-bold hover:bg-gray-200 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
                 <span>{copied ? 'Raw Text Copied!' : 'Copy Raw Text'}</span>
@@ -394,7 +408,7 @@ export default function QRCodeGeneratorClient() {
 
       </div>
 
-      {/* AD SLOT 1: BELOW TOOL ACTION CONTROLS */}
+      {/* AD SLOT 1 */}
       {SHOW_ADS && (
         <div className="w-full flex flex-col items-center justify-center">
           <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">
@@ -409,7 +423,7 @@ export default function QRCodeGeneratorClient() {
         </div>
       )}
 
-      {/* AD SLOT 2: MIDDLE CONTENT HORIZONTAL AD */}
+      {/* AD SLOT 2 */}
       {SHOW_ADS && (
         <div className="w-full flex flex-col items-center justify-center my-6">
           <div className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-wider text-center mb-1 font-semibold">

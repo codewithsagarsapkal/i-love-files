@@ -600,58 +600,252 @@ export default function ExifCleanerClient() {
         </div>
       )}
 
-      {/* 3. SEO & INFORMATIONAL CONTENT SECTION */}
-      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
+      {/* 3. SEO & INFORMATIONAL CONTENT SECTION */} 
+      <div className="mt-40 pt-16 border-t border-gray-200 dark:border-white/10 space-y-20">
+        
+        {/* MAIN SEO HEADER */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+            <Sparkles className="w-4 h-4" />
+            <span>Ultimate Privacy Utility</span>
+          </div>
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
             Online EXIF Metadata Remover by <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">ilovefiles</span>
           </h2>
-          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Safely inspect and strip sensitive EXIF metadata from your photos before sharing online. Our tool automatically removes GPS coordinates, camera models, exposure settings, and timestamps while preserving image quality.
+          <p className="text-[15px] sm:text-[16px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+            Safely inspect and strip sensitive hidden metadata from your photos before sharing them online. Our browser-based utility automatically deletes private GPS tracking coordinates, camera hardware serial numbers, shutter speed tags, exposure configurations, and original timestamps while preserving 100% pixel clarity and original image quality.
           </p>
         </div>
 
-        {/* Feature Cards Grid */}
+        {/* FEATURE CARDS GRID */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Shield className="w-6 h-6 text-emerald-500" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Private</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">All processing happens directly inside your web browser.</p>
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm hover:border-violet-500/40 transition-all">
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-500">
+              <Shield className="w-6 h-6" />
+            </div>
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Private & Secure</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">All processing happens locally inside your web browser. Your private images are never uploaded or stored on any external server.</p>
           </div>
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Zap className="w-6 h-6 text-amber-500" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Instant Stripping</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">Clean individual images or entire photo albums in seconds.</p>
+
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm hover:border-violet-500/40 transition-all">
+            <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-500">
+              <Zap className="w-6 h-6" />
+            </div>
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Instant Stripping Speed</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">Clean individual photographs or massive multi-gigabyte photo albums instantly in seconds without lag or rendering delays.</p>
           </div>
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Layers className="w-6 h-6 text-violet-500" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Bulk Download</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">Clean multiple files at once and package them into a single ZIP.</p>
+
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm hover:border-violet-500/40 transition-all">
+            <div className="w-12 h-12 rounded-xl bg-violet-500/10 flex items-center justify-center text-violet-500">
+              <Layers className="w-6 h-6" />
+            </div>
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Batch ZIP Download</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">Clean multiple files at once in a single queue and package them into an organized compressed ZIP archive for quick download.</p>
           </div>
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Clock className="w-6 h-6 text-pink-500" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Zero Quality Loss</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">Re-renders image pixel buffers at full original resolution.</p>
+
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm hover:border-violet-500/40 transition-all">
+            <div className="w-12 h-12 rounded-xl bg-pink-500/10 flex items-center justify-center text-pink-500">
+              <Clock className="w-6 h-6" />
+            </div>
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Zero Quality Degradation</h4>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">Re-renders and sanitizes image pixel buffers accurately at full original resolution without applying lossy compression filters.</p>
           </div>
         </div>
 
-        {/* Accordion FAQ Section */}
+        {/* HOW TO USE GUIDE (CENTER ALIGNED HEADINGS) */}
+        <div className="space-y-8 max-w-6xl mx-auto bg-white dark:bg-white/[0.02] border border-gray-200/90 dark:border-white/5 p-8 sm:p-12 rounded-3xl shadow-sm">
+          <div className="text-center space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              <span>Step-by-Step Guide</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              How to Use the EXIF Metadata Cleaner
+            </h3>
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+              Follow these simple instructions to inspect and strip private metadata tags from your image collection in seconds.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+            <div className="p-6 rounded-2xl bg-gray-50 dark:bg-white/[0.02] border border-gray-200/60 dark:border-white/5 space-y-3 text-center">
+              <div className="w-10 h-10 rounded-full bg-violet-600 text-white font-bold flex items-center justify-center mx-auto text-sm shadow-md">1</div>
+              <h4 className="font-bold text-gray-900 dark:text-white text-base">Upload Your Images</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Drag and drop your JPEG, PNG, or WebP files into the designated drop zone or click to browse files from your device storage.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-gray-50 dark:bg-white/[0.02] border border-gray-200/60 dark:border-white/5 space-y-3 text-center">
+              <div className="w-10 h-10 rounded-full bg-violet-600 text-white font-bold flex items-center justify-center mx-auto text-sm shadow-md">2</div>
+              <h4 className="font-bold text-gray-900 dark:text-white text-base">Inspect EXIF Fields</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Review extracted metadata tags including hidden GPS coordinates, camera models, exposure time, and copyright details instantly.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-gray-50 dark:bg-white/[0.02] border border-gray-200/60 dark:border-white/5 space-y-3 text-center">
+              <div className="w-10 h-10 rounded-full bg-violet-600 text-white font-bold flex items-center justify-center mx-auto text-sm shadow-md">3</div>
+              <h4 className="font-bold text-gray-900 dark:text-white text-base">Clean & Download</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Click clean metadata and securely download your sanitized individual photos or packed ZIP bundles instantly to your local drive.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* USE CASES SECTION (CENTER ALIGNED HEADINGS) */}
+        <div className="space-y-8 max-w-6xl mx-auto">
+          <div className="text-center space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              <span>Target Audience</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Who Benefits from EXIF Data Removal?
+            </h3>
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+              Our tool serves a wide range of professionals and privacy-conscious users worldwide.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center">
+              <h4 className="font-bold text-gray-900 dark:text-white text-base">Photographers & Creators</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Protect your exact shooting locations, client project sites, and high-end camera equipment settings from unwanted data scraping.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center">
+              <h4 className="font-bold text-gray-900 dark:text-white text-base">Journalists & Activists</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Safeguard confidential whistleblowers, sensitive field locations, and report sources by purging embedded geographic tracking markers.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center">
+              <h4 className="font-bold text-gray-900 dark:text-white text-base">Everyday Social Users</h4>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Prevent stalking and home address leaks when uploading vacation, family, or property pictures across public social networks.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* TECHNICAL SPECS & SUPPORTED FORMATS TABLE (CENTER ALIGNED HEADINGS) */}
+        <div className="space-y-8 max-w-6xl mx-auto">
+          <div className="text-center space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              <span>Compatibility & Specs</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Supported Formats & Technical Specifications
+            </h3>
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+              Comprehensive overview of image formats and metadata tags supported by our cleaning engine.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-white/10 bg-white dark:bg-white/[0.03]">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-gray-50 dark:bg-white/[0.05] border-b border-gray-200 dark:border-white/10 text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300 font-bold">
+                  <th className="p-4 text-center">Image Format</th>
+                  <th className="p-4 text-center">Extension</th>
+                  <th className="p-4 text-center">GPS Removal</th>
+                  <th className="p-4 text-center">Camera Tags</th>
+                  <th className="p-4 text-center">Batch Processing</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-white/5 text-sm text-gray-600 dark:text-gray-400">
+                <tr>
+                  <td className="p-4 text-center font-semibold text-gray-900 dark:text-white">JPEG / JPG</td>
+                  <td className="p-4 text-center">.jpg, .jpeg</td>
+                  <td className="p-4 text-center text-emerald-500 font-bold">Fully Supported</td>
+                  <td className="p-4 text-center text-emerald-500 font-bold">Fully Supported</td>
+                  <td className="p-4 text-center text-emerald-500 font-bold">Yes (ZIP)</td>
+                </tr>
+                <tr>
+                  <td className="p-4 text-center font-semibold text-gray-900 dark:text-white">Portable Network Graphics</td>
+                  <td className="p-4 text-center">.png</td>
+                  <td className="p-4 text-center text-emerald-500 font-bold">Fully Supported</td>
+                  <td className="p-4 text-center text-emerald-500 font-bold">Fully Supported</td>
+                  <td className="p-4 text-center text-emerald-500 font-bold">Yes (ZIP)</td>
+                </tr>
+                <tr>
+                  <td className="p-4 text-center font-semibold text-gray-900 dark:text-white">WebP Raster Image</td>
+                  <td className="p-4 text-center">.webp</td>
+                  <td className="p-4 text-center text-emerald-500 font-bold">Fully Supported</td>
+                  <td className="p-4 text-center text-emerald-500 font-bold">Fully Supported</td>
+                  <td className="p-4 text-center text-emerald-500 font-bold">Yes (ZIP)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* 10 IN-DEPTH ACCORDION FAQ SECTION (CENTER ALIGNED HEADINGS) */}
         <div className="space-y-8 max-w-4xl mx-auto pt-4">
-          <div className="text-center space-y-2">
+          <div className="text-center space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
               <HelpCircle className="w-4 h-4" />
               <span>Got Questions?</span>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">Frequently Asked Questions</h3>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Frequently Asked Questions
+            </h3>
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+              Find answers to common questions regarding photo privacy, metadata extraction, and browser security.
+            </p>
           </div>
 
           <div className="space-y-4">
-            {faqs.map((faq, idx) => (
-              <details key={idx} className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+            {[
+              {
+                q: "What is EXIF metadata and why should I remove it?",
+                a: "EXIF (Exchangeable Image File Format) metadata is hidden data stored inside your digital photographs whenever you take a picture. It contains sensitive information such as exact GPS location coordinates, date and time stamp, camera manufacturer, lens model, shutter speed, aperture, and ISO. Removing EXIF data prevents stalkers, data scrapers, and malicious trackers from discovering your whereabouts or personal habits."
+              },
+              {
+                q: "Are my photos uploaded to any external server during cleaning?",
+                a: "No, absolutely not! ilovefiles uses advanced client-side browser processing technology. Your images are parsed, read, and sanitized directly within your browser memory using HTML5 APIs and JavaScript. Your confidential files never leave your device."
+              },
+              {
+                q: "Does removing EXIF data reduce the visual quality or resolution of my photos?",
+                a: "Never. Our cleaning utility only strips the textual metadata headers embedded in the file container. It leaves the core image pixel matrix and compression untouched, ensuring 100% original visual fidelity and resolution."
+              },
+              {
+                q: "Can I process and clean multiple images at the same time?",
+                a: "Yes! You can upload multiple JPEG, PNG, or WebP images simultaneously, review their individual metadata tags, clean them in bulk, and download them conveniently packed into a single compressed ZIP archive."
+              },
+              {
+                q: "Do I need to create an account or install software to use this tool?",
+                a: "No registration, sign-up, email verification, or browser extension installation is required. The tool is 100% web-based, free to use, and accessible instantly on any device."
+              },
+              {
+                q: "What types of hidden information does this tool successfully erase?",
+                a: "Our tool erases GPS latitude/longitude coordinates, altitude data, device hardware serial numbers, author tags, software edits, color space profiles, camera serial numbers, and original timestamps."
+              },
+              {
+                q: "Is this EXIF cleaner compatible with mobile phones and tablets?",
+                a: "Yes, our responsive web interface works seamlessly across all modern smartphones (iOS Safari, Android Chrome) and desktop web browsers (Chrome, Firefox, Edge, Safari)."
+              },
+              {
+                q: "Why do social media platforms sometimes strip EXIF data automatically?",
+                a: "Major social networks strip metadata to reduce bandwidth consumption and protect user privacy. However, uploading raw photos to forums, classifieds, direct file-sharing links, or open blogs often preserves this sensitive location data unless pre-cleaned."
+              },
+              {
+                q: "How can I verify if my downloaded image is fully clean?",
+                a: "You can upload your newly cleaned image back into our tool's dropzone. The inspection panel will confirm that all GPS and camera metadata tags have been successfully purged."
+              },
+              {
+                q: "Is there any daily conversion or file size limit?",
+                a: "There are no artificial limits or paywalls on ilovefiles. You can clean as many photos as you need completely free of charge."
+              }
+            ].map((faq, idx) => (
+              <details key={idx} className="group p-5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
                 <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
                   <span>{faq.q}</span>
-                  <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
-                    <ChevronDown className="w-5 h-5" />
+                  <span className="p-1.5 rounded-xl bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform shrink-0 ml-4">
+                    <ChevronDown className="w-4 h-4" />
                   </span>
                 </summary>
                 <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
@@ -661,6 +855,7 @@ export default function ExifCleanerClient() {
             ))}
           </div>
         </div>
+
       </div>
 
     </div>

@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     'clean photo exif data'
   ],
   alternates: {
-    canonical: 'https://ilovefiles.com/tools/exif-cleaner',
+    canonical: 'https://ilovefiles.in/tools/exif-cleaner',
   },
   openGraph: {
     title: 'Remove EXIF Data & GPS Location from Photos Online | iLoveFiles',
     description:
       'Protect your privacy by stripping sensitive camera metadata and GPS location tags from images before sharing online.',
-    url: 'https://ilovefiles.com/tools/exif-cleaner',
+    url: 'https://ilovefiles.in/tools/exif-cleaner',
     siteName: 'iLoveFiles',
     type: 'website',
   },
@@ -44,31 +44,79 @@ export default function ExifCleanerPage() {
         name: 'What is EXIF data and why should I remove it?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'EXIF (Exchangeable Image File Format) data contains hidden information embedded in your photos, including exact GPS coordinates, camera model, date, time, and camera settings. Removing this data protects your privacy when sharing photos publicly.',
+          text: 'EXIF (Exchangeable Image File Format) metadata contains hidden information embedded in your photos, including exact GPS coordinates, camera model, date, time, and camera settings. Removing this data protects your privacy when sharing photos publicly.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Are my photos uploaded to any server during cleaning?',
+        name: 'Are my photos uploaded to any external server during cleaning?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'No. All photo processing and EXIF metadata stripping occur 100% locally inside your web browser. Your images are never sent or stored on external servers.',
+          text: 'No, absolutely not! ilovefiles uses advanced client-side browser processing technology. Your images are parsed, read, and sanitized directly within your browser memory using HTML5 APIs and JavaScript. Your confidential files never leave your device.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Does removing EXIF metadata lower image quality?',
+        name: 'Does removing EXIF data reduce the visual quality or resolution of my photos?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'No. The image pixel data is re-rendered onto a fresh HTML5 canvas container without altering visual sharpness, resolution, or clarity.',
+          text: 'Never. Our cleaning utility only strips the textual metadata headers embedded in the file container. It leaves the core image pixel matrix and compression untouched, ensuring 100% original visual fidelity and resolution.',
         },
       },
       {
         '@type': 'Question',
-        name: 'Can I clean multiple photos at once?',
+        name: 'Can I process and clean multiple images at the same time?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. You can select multiple JPG, PNG, or WebP images, inspect their metadata side-by-side, clean them in bulk, and download all safe photos in a single ZIP file.',
+          text: 'Yes! You can upload multiple JPEG, PNG, or WebP images simultaneously, review their individual metadata tags, clean them in bulk, and download them conveniently packed into a single compressed ZIP archive.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do I need to create an account or install software to use this tool?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No registration, sign-up, email verification, or browser extension installation is required. The tool is 100% web-based, free to use, and accessible instantly on any device.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What types of hidden information does this tool successfully erase?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Our tool erases GPS latitude/longitude coordinates, altitude data, device hardware serial numbers, author tags, software edits, color space profiles, camera serial numbers, and original timestamps.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is this EXIF cleaner compatible with mobile phones and tablets?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, our responsive web interface works seamlessly across all modern smartphones (iOS Safari, Android Chrome) and desktop web browsers (Chrome, Firefox, Edge, Safari).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Why do social media platforms sometimes strip EXIF data automatically?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Major social networks strip metadata to reduce bandwidth consumption and protect user privacy. However, uploading raw photos to forums, classifieds, direct file-sharing links, or open blogs often preserves this sensitive location data unless pre-cleaned.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How can I verify if my downloaded image is fully clean?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'You can upload your newly cleaned image back into our tool dropzone. The inspection panel will confirm that all GPS and camera metadata tags have been successfully purged.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is there any daily conversion or file size limit?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'There are no artificial limits or paywalls on ilovefiles. You can clean as many photos as you need completely free of charge.',
         },
       },
     ],

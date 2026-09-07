@@ -518,7 +518,7 @@ export default function RemovePdfPagesClient() {
             Remove PDF Pages Online Free - <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Fast & Secure</span> Page Remover
           </h2>
           <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Need to delete extra pages or remove blank PDF pages from your document? Our tool lets you <strong>remove PDF pages online free</strong> without installing software. Whether you want to <strong>remove unwanted PDF pages</strong>, delete duplicate pages, or <strong>remove and add PDF pages</strong> to update your document, our web-based tool handles it all securely in your browser.
+            Need to delete extra pages or remove blank PDF pages from your document? Our tool lets you remove PDF pages online free without installing software. Whether you want to remove unwanted PDF pages, delete duplicate pages, or remove and add PDF pages to update your document, our web-based tool handles it all securely in your browser.
           </p>
         </div>
 
@@ -534,7 +534,7 @@ export default function RemovePdfPagesClient() {
               </div>
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Upload Your File</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Select your document to <strong>remove PDF pages</strong>. You can process files from any device to <strong>remove PDF pages on Mac</strong>, Windows, or <strong>remove PDF pages on iPhone</strong>.
+                Select your document to remove PDF pages. You can process files from any device to remove PDF pages on Mac, Windows, or remove PDF pages on iPhone.
               </p>
             </div>
 
@@ -544,7 +544,7 @@ export default function RemovePdfPagesClient() {
               </div>
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Select Pages to Delete</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Click thumbnails to <strong>remove some PDF pages</strong>, <strong>remove duplicate PDF pages</strong>, or type custom page ranges like &ldquo;2, 4-6&rdquo; to <strong>remove extra PDF pages</strong>.
+                Click thumbnails to remove some PDF pages, remove duplicate PDF pages, or type custom page ranges like &ldquo;2, 4-6&rdquo; to remove extra PDF pages.
               </p>
             </div>
 
@@ -554,7 +554,7 @@ export default function RemovePdfPagesClient() {
               </div>
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Download New PDF</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Click delete to process. Your updated document is generated instantly with <strong>remove PDF pages free</strong> functionality and zero server uploads.
+                Click delete to process. Your updated document is generated instantly with remove PDF pages free functionality and zero server uploads.
               </p>
             </div>
           </div>
@@ -571,7 +571,7 @@ export default function RemovePdfPagesClient() {
               <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
               <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Client-Side Privacy</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Safely <strong>remove PDF pages online</strong> without privacy risks. Your files stay on your device completely offline.
+                Safely remove PDF pages online without privacy risks. Your files stay on your device completely offline.
               </p>
             </div>
 
@@ -579,7 +579,7 @@ export default function RemovePdfPagesClient() {
               <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Merge & Remove Pages</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Easily <strong>combine and remove PDF pages</strong> or <strong>merge and remove PDF pages</strong> in one smooth workflow.
+                Easily combine and remove PDF pages or merge and remove PDF pages in one smooth workflow.
               </p>
             </div>
 
@@ -587,7 +587,7 @@ export default function RemovePdfPagesClient() {
               <Plus className="w-6 h-6 text-amber-500" />
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Remove & Add New Pages</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Use our suite to <strong>remove PDF pages and add new</strong> pages, or <strong>add remove PDF pages online</strong> seamlessly.
+                Use our suite to remove PDF pages and add new pages, or add remove PDF pages online seamlessly.
               </p>
             </div>
 
@@ -595,7 +595,7 @@ export default function RemovePdfPagesClient() {
               <Zap className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Cross-Platform Support</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Find out <strong>how to remove PDF pages on Mac</strong> or <strong>how to remove PDF pages on iPhone</strong> without complex software.
+                Find out how to remove PDF pages on Mac or how to remove PDF pages on iPhone without complex software.
               </p>
             </div>
           </div>

@@ -557,31 +557,40 @@ export default function ImageToPdfClient() {
       )}
 
       {/* 3. SEO & INFORMATIONAL CONTENT SECTION */}
-      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
+      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-16">
         
         {/* SEO HERO SECTION */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
+        <div className="text-center space-y-4 max-w-4xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
             Fast, Secure & 100% Free <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Image to PDF Converter Online</span>
           </h2>
           <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Looking for an unlimited way to <strong>convert image to pdf free</strong>? Our web tool serves as a complete <strong>image to pdf maker</strong> suite. Easily select photos, <strong>add image to pdf</strong>, arrange page sequences, and <strong>combine image to pdf</strong> in seconds—all without limitations or registration.
+            Looking for an unlimited way to convert image to pdf free? Our advanced web tool serves as a complete image to pdf maker suite. Easily select photos, add image to pdf, arrange page sequences, compress images to a specific file target, and combine image to pdf instantly in your browser—all without technical limitations, watermarks, or software registration.
           </p>
         </div>
 
         {/* HOW TO CONVERT STEPS */}
-        <div className="space-y-6">
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white text-center">
-            How to Convert Images to PDF in 3 Simple Steps
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="space-y-6 max-w-6xl mx-auto text-center">
+          <div className="space-y-2">
+            <span className="px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              Step-by-Step Guide
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              How to Convert Images to PDF in 3 Simple Steps
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+              Follow our quick workflow to merge your pictures into a professional document document effortlessly.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left pt-2">
             <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
               <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-base">
                 1
               </div>
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Select or Upload Images</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Choose JPG, PNG, or WebP photos. You can easily <strong>image add to pdf</strong> or <strong>image insert to pdf</strong> workflow by clicking select or dragging files.
+                Choose multiple JPG, PNG, or WebP graphic assets. You can smoothly execute an image add to pdf or image insert to pdf operation by clicking the uploader or dragging files directly.
               </p>
             </div>
 
@@ -591,7 +600,7 @@ export default function ImageToPdfClient() {
               </div>
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Adjust Layout & Sequence</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Reorder uploaded pictures using drag and drop to <strong>images merge to pdf</strong> exactly in the order you want with custom page margins.
+                Reorder uploaded pictures using clean drag-and-drop mechanics to images merge to pdf exactly in the sequence you need with custom page layout settings.
               </p>
             </div>
 
@@ -601,61 +610,224 @@ export default function ImageToPdfClient() {
               </div>
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Convert & Download</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Click convert to run our <strong>online image to pdf converter</strong> engine and <strong>convert image to pdf</strong> instantly.
+                Click convert to run our high-performance online image to pdf converter engine and convert image to pdf instantly with a single click.
               </p>
             </div>
           </div>
         </div>
 
         {/* FEATURES CARDS GRID */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Secure & Private</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              All photo processing runs client-side inside your browser. Your confidential files are never stored or uploaded to external servers.
+        <div className="space-y-6 max-w-6xl mx-auto text-center">
+          <div className="space-y-2">
+            <span className="px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              Core Capabilities
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Why Choose Our Image to PDF Utility?
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+              Engineered for absolute performance, privacy, and maximum output accuracy.
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Zap className="w-6 h-6 text-amber-500" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Ultra-Optimized File Size</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Need to submit job applications? Easily generate clean <strong>image to pdf 200kb</strong> output documents without quality degradation.
-            </p>
-          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left pt-2">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Secure & Private</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                All photo processing runs client-side inside your browser sandbox. Your confidential files are never exposed or stored externally.
+              </p>
+            </div>
 
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Multi-Format Merge</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Effortlessly <strong>image combine to pdf</strong> regardless of whether your input consists of JPGs, PNG scans, or WebP graphic assets.
-            </p>
-          </div>
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Zap className="w-6 h-6 text-amber-500" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Optimized File Size</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Need to submit job forms? Easily generate clean image to pdf 200kb output documents without losing clarity.
+              </p>
+            </div>
 
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <FileText className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">No Limits & No Signup</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Enjoy zero limits on file count or file sizes. Convert as many documents as you need completely free of charge.
-            </p>
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Multi-Format Merge</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Effortlessly image combine to pdf regardless of whether your source files are JPGs, phone camera PNG scans, or WebP elements.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <FileText className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">No Limits & Signup</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Enjoy zero limits on document counts. Convert as many files as you want completely free under our professional image to pdf converter platform.
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* ACCORDION FAQ SECTION */}
+        {/* USE CASES SECTION */}
+        <div className="space-y-6 max-w-6xl mx-auto text-center">
+          <div className="space-y-2">
+            <span className="px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              Audience Benefits
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Who Benefits From This Tool?
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+              Tailored solutions for students, developers, accounting professionals, and enterprise digital operations.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left pt-2">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-2 shadow-sm">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-violet-500"></span>
+                Students & Job Seekers
+              </h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Quickly compile certificate scans, assignment snapshots, and resume graphics into a unified PDF. Perfect when portals demand restricted upload sizes like an <strong>image to pdf under 1mb</strong> format.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-2 shadow-sm">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-pink-500"></span>
+                Developers & UI Designers
+              </h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Package mockup screenshots, UI wireframes, and design artifacts into comprehensive documentation portfolios to share with clients seamlessly.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-2 shadow-sm">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-amber-500"></span>
+                Finance & Accounting Teams
+              </h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Consolidate receipt photos, expense vouchers, and invoice snapshots safely into organized multi-page files for easy auditing and tax reporting.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-2 shadow-sm">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                Legal & Administration Staff
+              </h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Assemble official identification proofs, scanned affidavit pages, and signed documents cleanly without installing complex desktop software.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* SUPPORTED FORMATS & TECHNICAL SPECS TABLE */}
+        <div className="space-y-6 max-w-6xl mx-auto text-center">
+          <div className="space-y-2">
+            <span className="px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+              Technical Matrix
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Supported Formats & Specifications
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+              A detailed technical breakdown of file inputs and output parameters supported by our engine.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-gray-200/90 dark:border-white/5 bg-white dark:bg-white/[0.03] shadow-sm text-left">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-200 dark:border-white/10 bg-gray-50/50 dark:bg-black/20 text-gray-900 dark:text-white">
+                  <th className="p-4 font-bold">Parameter</th>
+                  <th className="p-4 font-bold">Specification Details</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-white/5 text-gray-600 dark:text-gray-400">
+                <tr>
+                  <td className="p-4 font-semibold text-gray-900 dark:text-white">Accepted Input Formats</td>
+                  <td className="p-4">JPG, JPEG, PNG, WebP, BMP, and GIF image files.</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-gray-900 dark:text-white">Output Document Format</td>
+                  <td className="p-4">Standard ISO Portable Document Format (.PDF).</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-gray-900 dark:text-white">Processing Environment</td>
+                  <td className="p-4">100% Client-Side Web Assembly & HTML5 Canvas Rendering.</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-gray-900 dark:text-white">File Size Limits</td>
+                  <td className="p-4">Unlimited batch counts with high-speed local processing.</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-gray-900 dark:text-white">Security & Encryption</td>
+                  <td className="p-4">Zero server retention; files are processed locally on your device.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* IN-DEPTH ACCORDION FAQ SECTION (10 FAQs) */}
         <div className="space-y-8 max-w-4xl mx-auto pt-4">
           <div className="text-center space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
               <HelpCircle className="w-4 h-4" />
-              <span>Got Questions?</span>
+              <span>Expert Answers</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
               Frequently Asked Questions
             </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+              Everything you need to know about converting and merging your image assets into PDFs.
+            </p>
           </div>
 
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => (
+          <div className="space-y-4 text-left">
+            {[
+              {
+                q: "How can I convert image to PDF for free without any software installation?",
+                a: "You can use our online image to pdf converter directly in any modern web browser like Chrome, Safari, or Edge. Simply upload your photos, reorder them if needed, and click convert to download your file instantly without installing any app."
+              },
+              {
+                q: "Is it safe to upload confidential photos and documents here?",
+                a: "Yes, absolutely! Our tool operates entirely client-side using browser-based rendering. Your pictures never get uploaded or stored on any external server, ensuring 100% data confidentiality."
+              },
+              {
+                q: "Can I combine multiple pictures into a single PDF document?",
+                a: "Yes, you can easily select multiple files at once or add images sequentially to merge and combine them into a single multi-page PDF document."
+              },
+              {
+                q: "How do I compress my image to PDF under 200KB or 1MB?",
+                a: "Our tool processes files efficiently, helping you keep output document sizes compact. For strict portal constraints, you can optimize individual photo resolutions before uploading."
+              },
+              {
+                q: "What image formats are supported by this converter?",
+                a: "Our platform supports all popular image formats including JPEG, JPG, PNG, and WebP, making it a universal tool for all your document needs."
+              },
+              {
+                q: "Do I need to create an account or pay a subscription fee?",
+                a: "No registration, login, or subscription is required. The tool is 100% free with unlimited conversions for all users."
+              },
+              {
+                q: "Can I rearrange the order of images before generating the PDF?",
+                a: "Yes! Our intuitive interface allows you to reorder images easily so your pages appear in the exact numerical or visual sequence you prefer."
+              },
+              {
+                q: "Will my image quality drop when converting to PDF?",
+                a: "We maintain optimal graphic rendering quality during conversion, ensuring crisp text, sharp lines, and clear photos in your downloaded PDF document."
+              },
+              {
+                q: "Can I use this tool on my mobile phone or tablet?",
+                a: "Yes, our responsive web design works seamlessly across Android smartphones, iPhones, iPads, and desktop computers alike."
+              },
+              {
+                q: "How can I contact support if I encounter any issue?",
+                a: "You can reach out to us anytime via our website's Contact Us page for assistance, feature requests, or technical feedback."
+              }
+            ].map((faq, idx) => (
               <details 
                 key={idx} 
                 className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all cursor-pointer shadow-sm [&_summary::-webkit-details-marker]:hidden"

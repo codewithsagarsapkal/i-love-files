@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import ProtectPdfClient from './ProtectPdfClient';
 
 export const metadata: Metadata = {
-  title: 'Protect PDF Online Free',
+  title: 'Free Password Protect PDF Online',
   description: 'Password protect PDF file online free. Encrypt PDF documents with AES security, prevent editing, copying, and unauthorized access locally inside your browser.',
   alternates: {
     canonical: 'https://ilovefiles.in/tools/protect-pdf',
   },
   openGraph: {
-    title: 'Protect PDF Online Free | iLoveFiles',
+    title: 'Free Password Protect PDF Online | iLoveFiles',
     description: 'Protect PDF from editing, copying, and viewing. Instant client-side password protection with bank-grade encryption.',
     url: 'https://ilovefiles.in/tools/protect-pdf',
     type: 'website',

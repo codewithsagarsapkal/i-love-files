@@ -586,86 +586,317 @@ export default function ImageCompressorClient() {
       )}
 
       {/* SEO & INFORMATIONAL CONTENT SECTION */}
-      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-            Free <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Bulk Image Compressor Online</span>
-          </h2>
-          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Need to shrink photos for government portal applications, web publishing, or email attachments? <strong className="text-gray-900 dark:text-white">ILoveFiles Smart Image Compressor</strong> allows you to compress JPG, PNG, and WebP images to exact targets like 20kb, 50kb, 100kb, and 200kb without losing sharpness.
-          </p>
-        </div>
+<div className="mt-40 pt-16 border-t border-gray-200 dark:border-white/10 space-y-16">
+  
+  {/* Main Header */}
+  <div className="text-center space-y-4 max-w-3xl mx-auto">
+    <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+      Free <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Bulk Image Compressor & Resizer Online</span>
+    </h2>
+    <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+      Welcome to <strong className="text-gray-900 dark:text-white">ilovefiles</strong> — the ultimate high-performance browser-based toolkit. Need to shrink photos for government portal applications, job application forms, web publishing, e-commerce product listings, or email attachments? Our advanced <strong className="text-gray-900 dark:text-white">Bulk Image Compressor Online</strong> allows you to optimize, resize, and compress JPG, PNG, and WebP images down to exact targets like 20kb, 50kb, 100kb, and 200kb without losing visual sharpness or clarity.
+    </p>
+  </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Private Processing</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Your confidential photos and documents are processed locally inside your browser using WebAssembly. No data hits server storage.
-            </p>
-          </div>
+  {/* Feature Cards Grid */}
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+      <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
+      <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Private Processing</h4>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+        Your confidential photos and personal documents are processed locally inside your browser. No files are uploaded to any external cloud server.
+      </p>
+    </div>
 
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Zap className="w-6 h-6 text-amber-500" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Bulk Batch Compression</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Upload dozens of images simultaneously. Compress them in seconds and download all optimized photos at once via ZIP file.
-            </p>
-          </div>
+    <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+      <Zap className="w-6 h-6 text-amber-500" />
+      <h4 className="text-base font-bold text-gray-900 dark:text-white">Bulk Batch Compression</h4>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+        Upload dozens of images simultaneously. Compress them in seconds and download all optimized photos instantly in a single ZIP package.
+      </p>
+    </div>
 
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Format & Size Optimization</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Convert between WebP, PNG, and JPG while stripping unnecessary EXIF data to minimize file footprint seamlessly.
-            </p>
-          </div>
+    <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+      <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
+      <h4 className="text-base font-bold text-gray-900 dark:text-white">Format & Size Optimization</h4>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+        Seamlessly convert between WebP, PNG, and JPG while stripping unnecessary EXIF meta data to shrink overall file footprints.
+      </p>
+    </div>
 
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Zero Daily Restrictions</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              No account registration, forced subscriptions, or daily limits. Compress as many images as you need, anytime.
-            </p>
-          </div>
-        </div>
+    <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+      <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+      <h4 className="text-base font-bold text-gray-900 dark:text-white">Zero Daily Restrictions</h4>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+        No account registration, forced subscriptions, or daily limits. Compress as many high-resolution photos as you need, completely free.
+      </p>
+    </div>
+  </div>
 
-        {/* ACCORDION FAQ SECTION FOR SEO */}
-        <div className="space-y-8 max-w-4xl mx-auto pt-4">
-          <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
-              <HelpCircle className="w-4 h-4" />
-              <span>Got Questions?</span>
-            </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-              Frequently Asked Questions
-            </h3>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
-              Everything you need to know about compressing images on ILoveFiles.
-            </p>
-          </div>
+  {/* SECTION 1: HOW TO USE */}
+  <div className="space-y-6 max-w-6xl mx-auto">
+    <div className="text-center space-y-2">
+      <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+        How to Compress Images Online Using <span className="text-violet-600 dark:text-violet-400">ilovefiles</span>
+      </h3>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+        Follow these three simple steps to shrink your PNG, JPG, or WebP images in seconds.
+      </p>
+    </div>
 
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => (
-              <details 
-                key={idx} 
-                className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm"
-              >
-                <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
-                  <span>{faq.q}</span>
-                  <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
-                    <ChevronDown className="w-5 h-5" />
-                  </span>
-                </summary>
-                <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
-                  {faq.a}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm text-center">
+        <div className="w-10 h-10 mx-auto rounded-full bg-violet-600 text-white font-bold flex items-center justify-center text-sm">1</div>
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">Upload Your Images</h4>
+        <p className="text-[14px] text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
+          Drag and drop your pictures into the upload box or click to select multiple JPEG, PNG, or WebP files from your computer or smartphone storage.
+        </p>
       </div>
+
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm text-center">
+        <div className="w-10 h-10 mx-auto rounded-full bg-violet-600 text-white font-bold flex items-center justify-center text-sm">2</div>
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">Adjust Quality & Size</h4>
+        <p className="text-[14px] text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
+          Select your compression slider settings or choose target file limits (such as under 50kb or 100kb) to match specific upload portal guidelines.
+        </p>
+      </div>
+
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm text-center">
+        <div className="w-10 h-10 mx-auto rounded-full bg-violet-600 text-white font-bold flex items-center justify-center text-sm">3</div>
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">Download Optimized Files</h4>
+        <p className="text-[14px] text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
+          Preview the compressed file sizes instantly and click download to get your optimized single files or batch ZIP archive right away.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  {/* SECTION 2: USE CASES */}
+  <div className="space-y-6 max-w-6xl mx-auto">
+    <div className="text-center space-y-2">
+      <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+        Who Benefits from Our <span className="text-violet-600 dark:text-violet-400">Image Compression Tool?</span>
+      </h3>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+        Designed to assist professionals, students, creators, and developers across various domains.
+      </p>
+    </div>
+
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-2 shadow-sm">
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">Students & Job Seekers</h4>
+        <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
+          Government job portals, entrance exam applications (like UPSC, SSC, banking exams), and university admission forms strictly require scanned passport photos and signatures to be under specific sizes like 20kb or 50kb. Our tool makes this precise resizing effortless.
+        </p>
+      </div>
+
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-2 shadow-sm">
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">Web Developers & Designers</h4>
+        <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
+          Heavy unoptimized images severely slow down website loading speeds, hurting SEO rankings and Core Web Vitals. Developers use ilovefiles to shrink assets into WebP/JPEG formats for lightning-fast WordPress and Next.js website deployments.
+        </p>
+      </div>
+
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-2 shadow-sm">
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">E-Commerce Store Owners</h4>
+        <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
+          Running Shopify, WooCommerce, or Amazon stores requires uploading hundreds of clean product photos. Batch compressing product catalogs ensures fast page loading, resulting in higher conversion rates and smoother user checkout journeys.
+        </p>
+      </div>
+
+      <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-2 shadow-sm">
+        <h4 className="text-base font-bold text-gray-900 dark:text-white">Photographers & Marketers</h4>
+        <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal leading-relaxed">
+          Digital creators often need to share large portfolios via email or client portals where attachment size caps exist. Quickly compress high-res DSLR shots without noticeable quality loss before sending them to clients.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  {/* SECTION 3: TECHNICAL SPECS & SUPPORTED FORMATS TABLE */}
+  <div className="space-y-6 max-w-6xl mx-auto">
+    <div className="text-center space-y-2">
+      <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+        Supported Formats & <span className="text-violet-600 dark:text-violet-400">Technical Specifications</span>
+      </h3>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+        Review our compatibility matrix and compression capabilities.
+      </p>
+    </div>
+
+    <div className="overflow-x-auto rounded-2xl border border-gray-200/90 dark:border-white/5 bg-white dark:bg-white/[0.03] shadow-sm">
+      <table className="w-full text-left border-collapse">
+        <thead>
+          <tr className="border-b border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.02]">
+            <th className="p-4 text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white">Image Format</th>
+            <th className="p-4 text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white">Input Support</th>
+            <th className="p-4 text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white">Output Format</th>
+            <th className="p-4 text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white">Best Used For</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-gray-100 dark:divide-white/5 text-sm text-gray-600 dark:text-gray-400">
+          <tr>
+            <td className="p-4 font-semibold text-gray-900 dark:text-white">JPEG / JPG</td>
+            <td className="p-4">Yes (Full Support)</td>
+            <td className="p-4">JPG / JPEG / WebP</td>
+            <td className="p-4">Photographs, scanned documents, and exam forms.</td>
+          </tr>
+          <tr>
+            <td className="p-4 font-semibold text-gray-900 dark:text-white">PNG</td>
+            <td className="p-4">Yes (Full Support)</td>
+            <td className="p-4">PNG / WebP</td>
+            <td className="p-4">Logos, transparent graphics, UI screenshots.</td>
+          </tr>
+          <tr>
+            <td className="p-4 font-semibold text-gray-900 dark:text-white">WebP</td>
+            <td className="p-4">Yes (Full Support)</td>
+            <td className="p-4">WebP / JPG</td>
+            <td className="p-4">Modern high-performance web assets.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  {/* SECTION 4: IN-DEPTH FAQS (10 QUESTIONS) */}
+  <div className="space-y-8 max-w-4xl mx-auto pt-4">
+    <div className="text-center space-y-2">
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+        <HelpCircle className="w-4 h-4" />
+        <span>Got Questions?</span>
+      </div>
+      <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+        Frequently Asked Questions
+      </h3>
+      <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+        Everything you need to know about bulk image compression on ilovefiles.
+      </p>
+    </div>
+
+    <div className="space-y-4">
+      <details className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/45 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+        <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+          <span>1. How do I compress images to an exact file size like 20kb or 50kb?</span>
+          <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+            <ChevronDown className="w-5 h-5" />
+          </span>
+        </summary>
+        <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+          Upload your image into our bulk compressor, select your target dimension or quality slider, and our browser engine will dynamically shrink the image data until it matches your required size threshold. You can instantly verify the output file size before downloading.
+        </p>
+      </details>
+
+      <details className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/45 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+        <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+          <span>2. Is my personal image data secure and private on ilovefiles?</span>
+          <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+            <ChevronDown className="w-5 h-5" />
+          </span>
+        </summary>
+        <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+          Yes, 100% secure. Unlike other online converters that upload your photos to remote servers, ilovefiles executes all compression processes locally inside your web browser. Your private pictures never leave your device storage.
+        </p>
+      </details>
+
+      <details className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/45 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+        <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+          <span>3. Can I compress multiple images at the same time (Batch Processing)?</span>
+          <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+            <ChevronDown className="w-5 h-5" />
+          </span>
+        </summary>
+        <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+          Absolutely! You can select and upload dozens of JPG, PNG, or WebP files simultaneously. Our bulk processor handles all images in parallel and packages them into a convenient ZIP archive for quick downloading.
+        </p>
+      </details>
+
+      <details className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/45 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+        <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+          <span>4. Will compressing photos reduce their visual quality noticeably?</span>
+          <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+            <ChevronDown className="w-5 h-5" />
+          </span>
+        </summary>
+        <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+          Our intelligent quantization algorithm removes hidden metadata (EXIF) and optimizes color palettes with minimal perceptible loss. The resulting image maintains exceptional clarity while drastically cutting down megabytes.
+        </p>
+      </details>
+
+      <details className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/45 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+        <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+          <span>5. Do I need to install any software or browser extension to use this tool?</span>
+          <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+            <ChevronDown className="w-5 h-5" />
+          </span>
+        </summary>
+        <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+          No installation needed whatsoever! ilovefiles is completely web-based and runs directly inside Chrome, Safari, Firefox, or Edge on both desktop computers and mobile phones.
+        </p>
+      </details>
+
+      <details className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/45 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+        <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+          <span>6. Are there any hidden charges or daily usage limits?</span>
+          <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+            <ChevronDown className="w-5 h-5" />
+          </span>
+        </summary>
+        <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+          None at all. ilovefiles is 100% free with unlimited conversions. There are no paywalls, premium tiers, or registration walls blocking your access.
+        </p>
+      </details>
+
+      <details className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/45 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+        <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+          <span>7. Which image formats are supported by the compressor?</span>
+          <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+            <ChevronDown className="w-5 h-5" />
+          </span>
+        </summary>
+        <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+          Our tool supports standard JPEG, JPG, PNG with transparency, and modern WebP image formats seamlessly.
+        </p>
+      </details>
+
+      <details className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/45 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+        <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+          <span>8. Can I use this image compressor on my mobile phone or tablet?</span>
+          <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+            <ChevronDown className="w-5 h-5" />
+          </span>
+        </summary>
+        <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+          Yes! The platform is fully responsive and optimized for Android and iOS devices. You can pick photos directly from your phone gallery and compress them on the go.
+        </p>
+      </details>
+
+      <details className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/45 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+        <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+          <span>9. How does image compression help improve website SEO and performance?</span>
+          <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+            <ChevronDown className="w-5 h-5" />
+          </span>
+        </summary>
+        <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+          Large images are the primary cause of slow web pages. By compressing and converting images to lighter formats, web pages load significantly faster, improving Google Core Web Vitals, user retention, and search engine rankings.
+        </p>
+      </details>
+
+      <details className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/45 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+        <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+          <span>10. What should I do if my compressed image size is still too large?</span>
+          <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+            <ChevronDown className="w-5 h-5" />
+          </span>
+        </summary>
+        <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+          If you need an even smaller file size, you can lower the quality slider setting slightly or resize the image dimensions (width/height pixels) before running the compression again.
+        </p>
+      </details>
+    </div>
+  </div>
+
+</div>
 
     </div>
   );

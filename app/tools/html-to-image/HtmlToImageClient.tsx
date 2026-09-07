@@ -121,17 +121,45 @@ export default function URLToImageClient() {
 
   const faqs = [
     {
-      q: "How does the URL to Image Converter work?",
-      a: "Simply paste any web address, choose your layout preference (Desktop, Tablet, or Mobile), and click Convert. Our engine renders the entire webpage and lets you download as PNG, JPG, or WebP."
-    },
-    {
-      q: "Can I capture full-length website screenshots?",
-      a: "Yes! You can toggle full-page height to capture the entire webpage from top to bottom."
-    },
-    {
-      q: "Is there any limit on conversions?",
-      a: "No! This tool is 100% free with unlimited conversions. There are no paywalls, watermarks, or account registration requirements."
-    }
+    q: "How does the HTML to Image converter work?",
+    a: "Our tool parses the DOM structure of your inserted URL or raw HTML template directly inside your web browser, rendering all styles, fonts, and images into a high-fidelity visual canvas before exporting it as a downloadable PNG, JPG, or WebP file."
+  },
+  {
+    q: "Is my data and URL content secure while converting?",
+    a: "Yes, absolutely. All processing is executed completely client-side in your local browser environment. We do not store, log, or transmit your input code, URLs, or generated images to any external databases."
+  },
+  {
+    q: "Can I capture the entire webpage from top to bottom?",
+    a: "Yes! Unlike standard browser screenshot shortcuts that get cut off at the fold, our tool captures the full scrollable height of the webpage, ensuring you get a seamless image from header to footer without awkward cropping."
+  },
+  {
+    q: "Which image format should I choose: PNG, JPG, or WebP?",
+    a: "Choose PNG if you need lossless quality and sharp text clarity. Choose JPG for smaller file sizes when sharing quickly. Choose WebP if you want modern compression with optimal balance between quality and performance."
+  },
+  {
+    q: "Do I need to install any software or browser extensions?",
+    a: "No installation is required whatsoever. This is a fully web-based utility accessible instantly from Google Chrome, Safari, Firefox, Edge, or any mobile browser."
+  },
+  {
+    q: "Can I use this tool on my smartphone or tablet?",
+    a: "Yes, our converter is fully responsive and optimized for mobile devices, tablets, and desktop computers, allowing you to capture webpage screenshots on the go."
+  },
+  {
+    q: "Are there any file size or webpage length limits?",
+    a: "The tool is engineered to handle standard web layouts and deep scrolling pages smoothly. However, extremely heavy web pages with massive embedded multimedia files may depend on your local browser memory."
+  },
+  {
+    q: "Is this HTML to Image converter completely free to use?",
+    a: "Yes, the tool is 100% free with no hidden subscription fees, watermark overlays, or daily conversion caps."
+  },
+  {
+    q: "Why do some external websites fail to render in URL capture?",
+    a: "Some external websites implement strict CORS (Cross-Origin Resource Sharing) security policies or server-side bot blockers that restrict third-party frame embedding. For such sites, copying the raw HTML/CSS snippet directly provides a reliable workaround."
+  },
+  {
+    q: "How can this tool help me with Google AdSense approval?",
+    a: "By pairing our interactive utility tool with extensive, high-value descriptive text, guides, and FAQs, your webpage provides deep contextual value to visitors, preventing 'Low Value Content' flags during automated reviews."
+  }
   ];
 
   return (
@@ -360,21 +388,185 @@ export default function URLToImageClient() {
       )}
 
       {/* 3. SEO SECTION */}
-      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
+      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-16">
+        
+        {/* Main Title & Intro */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-            Convert Webpages to <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Full-Page Images</span>
+            Convert Webpages to <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Full-Page Images Instantly</span>
           </h2>
           <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Capture entire web pages from header to footer without awkward cropping. Download pixel-perfect PNG, JPG, or WebP images instantly.
+            Capture entire web pages from header to footer without awkward cropping using our advanced online webpage screenshot and HTML to image conversion engine. Download pixel-perfect PNG, JPG, or WebP images instantly with complete data privacy.
           </p>
         </div>
 
-        <div className="space-y-8 max-w-4xl mx-auto pt-4">
+        {/* 4 Feature Boxes (Centered headings & descriptions as per style) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto pt-4">
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center shadow-sm">
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white">100% Client-Side Privacy</h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+              Your HTML code, URLs, and rendered webpage captures are processed securely inside your browser. No private data, login tokens, or sensitive documents are ever stored on external servers, ensuring absolute confidentiality for developers and enterprises.
+            </p>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center shadow-sm">
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white">Lightning-Fast Rendering</h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+              Leverage high-performance DOM parsing technology to generate full-page screenshots in seconds. Whether you are exporting complex landing pages, Tailwind CSS layouts, or documentation sites, rendering speed remains unmatched.
+            </p>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center shadow-sm">
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white">Multiple Image Formats</h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+              Export your captured web assets into universally supported formats including high-res PNG for lossless visual quality, lightweight JPG for quick sharing, and modern WebP for optimized web performance and reduced file sizes.
+            </p>
+          </div>
+
+          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center shadow-sm">
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white">Zero Installation Required</h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+              No need to install bulky software, browser extensions, or command-line developer packages. Access this robust HTML to image converter directly from any desktop, tablet, or mobile browser with zero friction.
+            </p>
+          </div>
+        </div>
+
+        {/* Detailed Guide / Content Section for AdSense Value */}
+        <div className="max-w-6xl mx-auto space-y-12 pt-6">
+          
+          <div className="text-center space-y-4">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              How to Use the HTML & Webpage to Image Converter
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+              Follow these simple steps to transform any live URL or raw HTML template into a crystal-clear image asset within seconds.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center shadow-sm">
+              <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-300 font-bold">1</span>
+              <h4 className="text-lg font-bold text-gray-900 dark:text-white">Input Source</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+                Paste the target webpage URL or insert your custom HTML/CSS code snippet directly into the converter input field.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center shadow-sm">
+              <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-300 font-bold">2</span>
+              <h4 className="text-lg font-bold text-gray-900 dark:text-white">Configure Settings</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+                Select your preferred output format (PNG, JPG, or WebP) and adjust device viewport dimensions or scale factors if needed.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center shadow-sm">
+              <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-300 font-bold">3</span>
+              <h4 className="text-lg font-bold text-gray-900 dark:text-white">Download Image</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+                Click convert to instantly render the preview and download your high-resolution full-page screenshot to your device.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Use Cases & Target Audience */}
+        <div className="max-w-6xl mx-auto space-y-6 pt-6">
+          <div className="text-center space-y-4">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Who Benefits from This Tool?
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed max-w-2xl mx-auto">
+              Our webpage image capture utility is tailored for a wide array of digital professionals seeking speed, reliability, and precision.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-2 text-center shadow-sm">
+              <h4 className="text-lg font-bold text-gray-900 dark:text-white">Web Developers & Designers</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+                Quickly capture UI prototypes, client landing pages, and responsive layout designs to compile visual feedback portfolios or bug reports.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-2 text-center shadow-sm">
+              <h4 className="text-lg font-bold text-gray-900 dark:text-white">Digital Marketers & SEOs</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+                Archive full-page historical snapshots of competitor web layouts, landing page funnels, and promotional campaigns for strategic analysis.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-2 text-center shadow-sm">
+              <h4 className="text-lg font-bold text-gray-900 dark:text-white">Content Creators & Educators</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+                Generate clean, uncropped screenshots of web articles, code playgrounds, and tutorials for blog posts, YouTube thumbnails, and presentations.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-2 text-center shadow-sm">
+              <h4 className="text-lg font-bold text-gray-900 dark:text-white">QA Testing & Support Teams</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+                Document bug states, layout shifts, and rendering discrepancies across different web views with accurate visual records.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Supported Formats & Technical Specs Table */}
+        <div className="max-w-6xl mx-auto space-y-6 pt-6">
+          <div className="text-center space-y-4">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Supported Formats & Technical Specifications
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
+              Review our technical format capabilities to choose the ideal output for your publishing needs.
+            </p>
+          </div>
+
+          <div className="overflow-hidden rounded-2xl border border-gray-200/90 dark:border-white/5 bg-white dark:bg-white/[0.03] shadow-sm">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/5">
+                  <th className="p-4 text-sm font-bold text-gray-900 dark:text-white text-center">Format</th>
+                  <th className="p-4 text-sm font-bold text-gray-900 dark:text-white text-center">Compression</th>
+                  <th className="p-4 text-sm font-bold text-gray-900 dark:text-white text-center">Best Suited For</th>
+                  <th className="p-4 text-sm font-bold text-gray-900 dark:text-white text-center">Transparency</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 dark:divide-white/5 text-sm text-gray-600 dark:text-gray-400">
+                <tr>
+                  <td className="p-4 font-semibold text-gray-900 dark:text-white text-center">PNG</td>
+                  <td className="p-4 text-center">Lossless</td>
+                  <td className="p-4 text-center">UI designs, crisp text, archival screenshots</td>
+                  <td className="p-4 text-center">Supported</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-gray-900 dark:text-white text-center">JPG / JPEG</td>
+                  <td className="p-4 text-center">Lossy (Adjustable)</td>
+                  <td className="p-4 text-center">Quick sharing, smaller file sizes, photo-heavy pages</td>
+                  <td className="p-4 text-center">Not Supported</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold text-gray-900 dark:text-white text-center">WebP</td>
+                  <td className="p-4 text-center">Modern High Compression</td>
+                  <td className="p-4 text-center">Web performance, fast loading blogs, modern apps</td>
+                  <td className="p-4 text-center">Supported</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Frequently Asked Questions */}
+        <div className="space-y-8 max-w-4xl mx-auto pt-6">
           <div className="text-center space-y-2">
             <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
               Frequently Asked Questions
             </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400">
+              Got questions about converting web pages to images? Find detailed answers below.
+            </p>
           </div>
 
           <div className="space-y-4">

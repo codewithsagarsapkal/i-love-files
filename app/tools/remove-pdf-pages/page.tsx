@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import RemovePdfPagesClient from './RemovePdfPagesClient';
 
 export const metadata: Metadata = {
-  title: 'Remove PDF Pages Online Free',
+  title: 'Free PDF Pages Remover Online',
   description: 'Easily remove pdf pages online free. Delete blank, extra, duplicate, or unwanted pdf pages from your PDF file on Mac, iPhone, and Windows securely.',
   alternates: {
     canonical: 'https://ilovefiles.in/tools/remove-pdf-pages',
   },
   openGraph: {
-    title: 'Remove PDF Pages Online Free - ILoveFiles',
+    title: 'Free PDF Pages Remover Online | ILoveFiles',
     description: 'Delete extra or unwanted pages from PDF files online for free. 100% secure client-side processing with zero file uploads.',
     url: 'https://ilovefiles.in/tools/remove-pdf-pages',
     type: 'website',

@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import OrganizePdfClient from './OrganizePdfClient';
 
 export const metadata: Metadata = {
-  title: 'Organize PDF Files Online Free',
+  title: 'Free PDF Organizer Online',
   description: 'Organize PDF pages online for free. Reorder, remove, and re-arrange PDF pages easily with our 100% secure client-side PDF page organizer.',
   alternates: {
     canonical: 'https://ilovefiles.in/tools/organize-pdf',
   },
   openGraph: {
-    title: 'Organize PDF Files Online Free - Reorder PDF Pages | iLoveFiles',
+    title: 'Free PDF Organizer Online - Reorder PDF Pages | iLoveFiles',
     description: 'Organize PDF pages online for free. Easily re-organize PDF pages, combine documents, and delete unwanted pages with zero server uploads.',
     url: 'https://ilovefiles.in/tools/organize-pdf',
     siteName: 'ILoveFiles',

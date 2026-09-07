@@ -3,7 +3,7 @@ import PDFtoEXCELConverterClient from './PDFtoEXCELConverterClient';
 
 // 1. DYNAMIC & RICH SEO METADATA
 export const metadata: Metadata = {
-  title: 'Free PDF to Excel Converter Online - Extract Tables to XLSX | ilovefiles',
+  title: 'Free PDF to Excel Converter Online',
   description:
     'Convert PDF files to editable Excel spreadsheets (.xlsx, .csv) for free. Extract tabular data directly in your browser with 100% privacy and no file size limits.',
   keywords: [

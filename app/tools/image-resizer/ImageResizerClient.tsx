@@ -607,54 +607,31 @@ export default function ImageResizerClient() {
       )}
 
       {/* SEO & INFORMATIONAL CONTENT SECTION */}
-      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
+      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-16">
         
-        {/* KEYWORDS TAGS */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
+        {/* 1. KEYWORDS TAGS & MAIN TITLE */}
+        <div className="text-center space-y-4 max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-semibold">
             <FileImage className="w-4 h-4" />
             <span>Fast & Free Online Photo Size & Dimension Resizer</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+          <h2 className="text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white">
             Free Online <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Image Resizer in KB, MB, CM & Pixels</span>
           </h2>
-          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Resize image to 20kb, 50kb, 100kb, or 200kb for government forms, social media posts, and online portals. <strong className="text-gray-900 dark:text-white">ILoveFiles Image Resizer</strong> works directly in your web browser with zero server uploads.
+          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal max-w-3xl mx-auto">
+            Resize image to 20kb, 50kb, 100kb, or 200kb effortlessly for government application forms, university portals, job applications, social media posts, and e-commerce product listings. The ILoveFiles Image Resizer works directly inside your web browser with absolute privacy and zero server uploads.
           </p>
           
-          <div className="flex flex-wrap justify-center gap-2 pt-2">
-            {[
-              'image resizer in kb',
-              'resize image to 20kb',
-              'image resizer 50kb',
-              'image resizer 100kb',
-              'image resizer 200kb',
-              'image resizer in mb',
-              'image resizer in cm',
-              'image resizer in pixels',
-              'simple image resizer',
-              'bulk image resizer',
-              'pi7 image resize',
-              'ip7 image resizer',
-              'adobe image resizer',
-              'ai image resizer',
-              'image dimension resizer',
-              'ilovefiles image resizer'
-            ].map((tag) => (
-              <span key={tag} className="px-3 py-1.5 rounded-xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs text-violet-600 dark:text-violet-300 font-medium">
-                {tag}
-              </span>
-            ))}
-          </div>
+          
         </div>
 
-        {/* FEATURE CARDS */}
+        {/* 2. FEATURE CARDS */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
             <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
             <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Private Processing</h4>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Your confidential photos and documents are processed locally inside your browser using Canvas APIs. No data hits server storage.
+              Your confidential photos and documents are processed locally inside your browser using HTML5 Canvas APIs. No data hits server storage.
             </p>
           </div>
 
@@ -670,7 +647,7 @@ export default function ImageResizerClient() {
             <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
             <h4 className="text-base font-bold text-gray-900 dark:text-white">Social Media Presets</h4>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              One-click preset buttons for Instagram Posts, Reels, YouTube Thumbnails, and Twitter images to save time.
+              One-click preset buttons for Instagram Posts, Reels, YouTube Thumbnails, and Twitter banners to save your valuable time.
             </p>
           </div>
 
@@ -678,13 +655,13 @@ export default function ImageResizerClient() {
             <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
             <h4 className="text-base font-bold text-gray-900 dark:text-white">Zero Restrictions</h4>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              No account registration, forced subscriptions, or daily limits. Resize as many images as you need, anytime.
+              No account registration, forced subscriptions, or daily limits. Resize as many images as you need, anytime completely free.
             </p>
           </div>
         </div>
 
-        {/* HOW TO USE */}
-        <div className="space-y-8 max-w-4xl mx-auto">
+        {/* 3. HOW TO USE */}
+        <div className="space-y-8 max-w-6xl mx-auto">
           <div className="text-center space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-semibold">
               <CheckCircle2 className="w-3.5 h-3.5" />
@@ -715,7 +692,7 @@ export default function ImageResizerClient() {
               </div>
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Set Target Dimensions</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Enter your desired pixel width/height, choose scale percentages, or click social presets.
+                Enter your desired pixel width/height, choose scale percentages, or click social media and government form presets.
               </p>
             </div>
 
@@ -731,7 +708,118 @@ export default function ImageResizerClient() {
           </div>
         </div>
 
-        {/* ACCORDION FAQ SECTION FOR SEO */}
+        {/* 4. USE CASES SECTION */}
+        <div className="space-y-8 max-w-6xl mx-auto">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-semibold">
+              <span>Who Is This For?</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Who Can Benefit From ILoveFiles Image Resizer?
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+              Tailored utility built for students, professionals, developers, and creators.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl space-y-3 shadow-sm">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-violet-600"></span>
+                Students & Job Seekers
+              </h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Frequently need to resize image to 20kb, 50kb, or 100kb for uploading passport size photographs, signatures, and marksheets on government portals, UPSC, SSC, banking, and university admission forms without getting file size error alerts.
+              </p>
+            </div>
+
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl space-y-3 shadow-sm">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-pink-600"></span>
+                Web Developers & Designers
+              </h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Require a reliable simple image resizer and bulk compressor to convert heavy PNG or JPEG photos into lightweight WebP formats to speed up website loading times and improve Core Web Vitals performance scores.
+              </p>
+            </div>
+
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl space-y-3 shadow-sm">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-amber-500"></span>
+                E-Commerce Store Owners
+              </h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Manage online shops on Shopify, WooCommerce, or Amazon. They use our image dimension resizer to maintain uniform aspect ratios and standard pixel sizes across thousands of product catalog photos.
+              </p>
+            </div>
+
+            <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-6 rounded-2xl space-y-3 shadow-sm">
+              <h4 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
+                Content Creators & Marketers
+              </h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Quickly resize banners, YouTube thumbnails, Instagram carousel images, and Facebook ad creatives to precise pixel dimensions without losing visual clarity.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* 5. SUPPORTED FORMATS & TECHNICAL SPECS TABLE */}
+        <div className="space-y-8 max-w-6xl mx-auto">
+          <div className="text-center space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-semibold">
+              <span>Technical Specifications</span>
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Supported Formats & Specifications
+            </h3>
+            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+              Overview of compatible image types and output flexibility.
+            </p>
+          </div>
+
+          <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 rounded-2xl overflow-hidden shadow-sm">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-black/40 text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
+                    <th className="p-4">Feature / Parameter</th>
+                    <th className="p-4">Supported Details</th>
+                  </tr>
+                </thead>
+                <tbody className="text-sm divide-y divide-gray-100 dark:divide-white/5 text-gray-600 dark:text-gray-400">
+                  <tr>
+                    <td className="p-4 font-semibold text-gray-900 dark:text-white">Input Image Formats</td>
+                    <td className="p-4">JPEG, JPG, PNG, WEBP, BMP, HEIC</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-semibold text-gray-900 dark:text-white">Output Export Formats</td>
+                    <td className="p-4">JPG/JPEG, PNG, WebP</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-semibold text-gray-900 dark:text-white">File Size Reduction Range</td>
+                    <td className="p-4">From 10 KB up to 5 MB+</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-semibold text-gray-900 dark:text-white">Dimension Controls</td>
+                    <td className="p-4">Exact Pixel dimensions (Width x Height), Percentage scaling, Aspect Ratio lock</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-semibold text-gray-900 dark:text-white">Platform Compatibility</td>
+                    <td className="p-4">All modern browsers (Chrome, Safari, Firefox, Edge, Android/iOS Mobile)</td>
+                  </tr>
+                  <tr>
+                    <td className="p-4 font-semibold text-gray-900 dark:text-white">Privacy Standard</td>
+                    <td className="p-4">100% Client-Side Processing (No server uploads)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        {/* 6. IN-DEPTH FAQS SECTION */}
         <div className="space-y-8 max-w-4xl mx-auto pt-4">
           <div className="text-center space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
@@ -747,7 +835,48 @@ export default function ImageResizerClient() {
           </div>
 
           <div className="space-y-4">
-            {faqs.map((faq, idx) => (
+            {[
+              {
+                q: "How can I resize an image to 20kb or 50kb for government exam forms?",
+                a: "Upload your photo in the ILoveFiles Image Resizer tool, enter your target file size limit (e.g. 20KB or 50KB) or lower the quality slider slightly, and click resize. The tool instantly compresses the image while maintaining clear facial visibility required for government portals like UPSC, SSC, and banking exams."
+              },
+              {
+                q: "Is my personal photo data safe and secure on ILoveFiles?",
+                a: "Yes, 100% secure. Unlike other online tools that upload your private photos to remote servers, our tool processes all resizings entirely within your web browser using HTML5 Canvas. Your files never leave your device."
+              },
+              {
+                q: "Can I resize multiple images at the same time using bulk resizer?",
+                a: "Yes! You can select and upload multiple images simultaneously. Our bulk batch resizer will process all your photos together, allowing you to download them individually or as a single convenient ZIP package."
+              },
+              {
+                q: "What image formats are supported by this online tool?",
+                a: "You can upload all standard image formats including JPEG, JPG, PNG, WEBP, and BMP, and export your resized photos into high-quality JPG, PNG, or WebP formats."
+              },
+              {
+                q: "Do I need to install any software or application to use this tool?",
+                a: "No installation or browser extension is required. ILoveFiles is a web-based platform accessible directly from any desktop computer, laptop, tablet, or mobile phone browser."
+              },
+              {
+                q: "How does the image dimension resizer work in pixels and cm?",
+                a: "You can specify exact pixel values for width and height. For physical dimensions like centimeters (cm) or inches, the tool automatically calculates standard DPI equivalents so your prints and uploads fit exact size criteria."
+              },
+              {
+                q: "Is there any cost or limit on how many images I can resize?",
+                a: "No, ILoveFiles Image Resizer is completely free with unlimited conversions. There are no registration forms, hidden paywalls, or watermarks added to your images."
+              },
+              {
+                q: "Why is my resized image losing quality?",
+                a: "Quality loss occurs when aggressive compression is applied to reach very small file sizes like 20KB. To minimize blurriness, try reducing the pixel dimensions slightly before lowering the compression quality."
+              },
+              {
+                q: "How do I use preset dimensions for social media?",
+                a: "We provide one-click quick preset buttons for popular social media formats including Instagram square posts, stories, reels, YouTube channel art, and Twitter banners right above the settings panel."
+              },
+              {
+                q: "How can I contact support if I face any issue?",
+                a: "You can reach out to our team anytime via the Contact Us page in the footer. We continuously update our tools to provide the fastest and cleanest experience."
+              }
+            ].map((faq, idx) => (
               <details 
                 key={idx} 
                 className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm"

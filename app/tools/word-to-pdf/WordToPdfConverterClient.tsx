@@ -482,86 +482,255 @@ export default function WordToPdfConverterClient() {
       )}
 
       {/* 3. SEO & INFORMATIONAL CONTENT SECTION */}
-      <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-12">
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-            Free <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Word to PDF Converter Online</span>
-          </h2>
-          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Need to convert Word documents into universally accessible PDF files for official submissions or print? <strong className="text-gray-900 dark:text-white">ILoveFiles Word to PDF Converter</strong> allows you to turn DOC and DOCX files into high-quality PDFs seamlessly without installing software.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Client-Side Privacy</h4>
+        <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-16">
+          
+          {/* Main Heading & Intro */}
+          <div className="text-center space-y-4 max-w-3xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+              Free <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">Word to PDF Converter Online</span>
+            </h2>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Your confidential Word documents are converted inside browser memory. Zero file transfers to cloud servers.
+              Need to convert Word documents into universally accessible PDF files for official submissions, academic portfolios, or professional print? <strong className="text-gray-900 dark:text-white">ILoveFiles Word to PDF Converter</strong> allows you to turn DOC and DOCX files into high-quality PDFs seamlessly without installing external software or heavy office suites.
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Zap className="w-6 h-6 text-amber-500" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Bulk Word Processing</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Select multiple DOCX files at once, convert them instantly, and download all generated PDFs in a ZIP file.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Layout & Text Fidelity</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Preserves text styling, headings, and document structure accurately into standard printable A4 PDF pages.
-            </p>
-          </div>
-
-          <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-            <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Zero Daily Limits</h4>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              No account registration, subscriptions, or file caps. Convert as many Word documents as you want for free.
-            </p>
-          </div>
-        </div>
-
-        {/* ACCORDION FAQ SECTION */}
-        <div className="space-y-8 max-w-4xl mx-auto pt-4">
-          <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
-              <HelpCircle className="w-4 h-4" />
-              <span>Got Questions?</span>
+          {/* Core Feature Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Client-Side Privacy</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Your confidential Word documents are converted safely inside browser memory. Zero file transfers to external cloud servers.
+              </p>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-              Frequently Asked Questions
-            </h3>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
-              Everything you need to know about converting Word files to PDF on ILoveFiles.
-            </p>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Zap className="w-6 h-6 text-amber-500" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Bulk Word Processing</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Select multiple DOCX files at once, convert them instantly, and download all generated PDF documents efficiently.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Layout & Text Fidelity</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                Preserves text styling, headings, tables, and document structures accurately into standard printable PDF files.
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+              <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Zero Daily Limits</h4>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                No account registration, subscriptions, or file size caps. Convert as many Word documents as you want for free.
+              </p>
+            </div>
           </div>
 
-          <div className="space-y-4">
-            {faqs.map((faq, idx) => (
-              <details 
-                key={idx} 
-                className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm"
-              >
-                <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
-                  <span>{faq.q}</span>
-                  <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
-                    <ChevronDown className="w-5 h-5" />
-                  </span>
-                </summary>
-                <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
-                  {faq.a}
+          {/* Detailed Guide / How to Use Section */}
+          <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-8 rounded-3xl shadow-sm space-y-6">
+            <div className="text-center space-y-2 max-w-4xl mx-auto">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+                How to Convert Word to PDF Online in 3 Simple Steps
+              </h3>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+                Follow this quick, easy guide to transform your Microsoft Word files into clean PDF documents within seconds using ilovefiles.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+              <div className="p-5 rounded-2xl bg-gray-50 dark:bg-black/30 border border-gray-100 dark:border-white/5 space-y-3">
+                <div className="w-8 h-8 rounded-xl bg-violet-600 text-white font-bold flex items-center justify-center text-sm shadow-md">1</div>
+                <h4 className="font-bold text-gray-900 dark:text-white text-base">Upload Your Word File</h4>
+                <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                  Drag and drop your .doc or .docx files into the conversion box or click browse to choose documents directly from your device storage.
                 </p>
-              </details>
-            ))}
-          </div>
-        </div>
+              </div>
 
-      </div>
+              <div className="p-5 rounded-2xl bg-gray-50 dark:bg-black/30 border border-gray-100 dark:border-white/5 space-y-3">
+                <div className="w-8 h-8 rounded-xl bg-violet-600 text-white font-bold flex items-center justify-center text-sm shadow-md">2</div>
+                <h4 className="font-bold text-gray-900 dark:text-white text-base">Automatic Instant Render</h4>
+                <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                  Our secure browser engine instantly compiles your document formatting, margins, fonts, and images into a structured PDF layout.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-gray-50 dark:bg-black/30 border border-gray-100 dark:border-white/5 space-y-3">
+                <div className="w-8 h-8 rounded-xl bg-violet-600 text-white font-bold flex items-center justify-center text-sm shadow-md">3</div>
+                <h4 className="font-bold text-gray-900 dark:text-white text-base">Download Final PDF</h4>
+                <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                  Preview your converted file and click the download button to save your high-resolution PDF document instantly.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Use Cases Section */}
+          <div className="space-y-6">
+            <div className="text-center space-y-2 max-w-2xl mx-auto">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+                Who Benefits from the Word to PDF Utility?
+              </h3>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+                Designed for everyday professionals, students, and digital creators requiring fast and accurate file conversions.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+                <h4 className="text-base font-bold text-gray-900 dark:text-white">Students & Scholars</h4>
+                <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                  Convert essays, research papers, and thesis files from Word format into strict PDF submission guidelines required by universities.
+                </p>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+                <h4 className="text-base font-bold text-gray-900 dark:text-white">Software Developers</h4>
+                <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                  Quickly transform software documentation, API references, and project specifications into uneditable read-only format.
+                </p>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+                <h4 className="text-base font-bold text-gray-900 dark:text-white">Finance Teams</h4>
+                <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                  Lock financial proposals, business contracts, and billing invoices into secure standard layout files before sharing with clients.
+                </p>
+              </div>
+
+              <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
+                <h4 className="text-base font-bold text-gray-900 dark:text-white">HR & Accountants</h4>
+                <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
+                  Publish corporate resumes, employment agreements, and salary statement reports uniformly across varied platforms.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Technical Specifications & Supported Formats Table */}
+          <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-8 rounded-3xl shadow-sm space-y-6">
+            <div className="text-center space-y-2 max-w-2xl mx-auto">
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+                Technical Specifications & Formats Matrix
+              </h3>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+                Review comprehensive details regarding compatibility, encryption standards, and file format parameters.
+              </p>
+            </div>
+
+            <div className="overflow-x-auto pt-2">
+              <table className="w-full text-left border-collapse text-[15px]">
+                <thead>
+                  <tr className="border-b border-gray-200 dark:border-white/10 text-gray-900 dark:text-white font-bold">
+                    <th className="py-3 px-4">Parameter</th>
+                    <th className="py-3 px-4">Specification Details</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100 dark:divide-white/5 text-gray-600 dark:text-gray-400 font-normal">
+                  <tr>
+                    <td className="py-3 px-4 font-semibold text-gray-900 dark:text-white">Supported Input Formats</td>
+                    <td className="py-3 px-4">.doc, .docx, .rtf, .txt word document files</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 px-4 font-semibold text-gray-900 dark:text-white">Output File Format</td>
+                    <td className="py-3 px-4">Standard ISO-compliant .pdf document</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 px-4 font-semibold text-gray-900 dark:text-white">Processing Architecture</td>
+                    <td className="py-3 px-4">Client-side browser engine (WASM / Web Workers)</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 px-4 font-semibold text-gray-900 dark:text-white">Security & Encryption</td>
+                    <td className="py-3 px-4">Zero server uploads; auto-cleared local cache session</td>
+                  </tr>
+                  <tr>
+                    <td className="py-3 px-4 font-semibold text-gray-900 dark:text-white">Maximum File Size</td>
+                    <td className="py-3 px-4">No strict ceiling (optimized for heavy multi-page files)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* ACCORDION FAQ SECTION */}
+          <div className="space-y-8 max-w-4xl mx-auto pt-4">
+            <div className="text-center space-y-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
+                <HelpCircle className="w-4 h-4" />
+                <span>Got Questions?</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
+                Frequently Asked Questions
+              </h3>
+              <p className="text-[15px] text-gray-600 dark:text-gray-400 font-normal">
+                Everything you need to know about converting Word files to PDF on ILoveFiles.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              {[
+                {
+                  q: "How do I convert a Word document to PDF for free?",
+                  a: "Simply upload your .doc or .docx file into the conversion zone on ILoveFiles, wait a second for client-side processing, and download your clean PDF file immediately without paying anything."
+                },
+                {
+                  q: "Are my confidential files secure during conversion?",
+                  a: "Yes, absolutely! Unlike cloud-dependent converters that store your files on external web servers, our tool processes everything securely inside your local browser memory so your personal data never leaves your device."
+                },
+                {
+                  q: "Do I need to install software or register an account?",
+                  a: "No installation or account sign-up is required. ILoveFiles runs directly inside modern web browsers across Windows, Mac, Linux, Android, and iOS devices."
+                },
+                {
+                  q: "Will my original document formatting and fonts change?",
+                  a: "Our advanced rendering engine is designed to maintain high text fidelity, preserving original paragraph alignments, bullet lists, bold weights, and header hierarchies as closely as possible."
+                },
+                {
+                  q: "Can I convert multiple Word documents in bulk?",
+                  a: "Yes, you can select and upload multiple Word files simultaneously to batch-convert them into ready-to-download PDF archives."
+                },
+                {
+                  q: "Is there any restriction on daily file conversions?",
+                  a: "There are no restrictions, paywalls, or daily caps. You can convert unlimited Word files to PDF completely free of charge."
+                },
+                {
+                  q: "What is the difference between DOC and DOCX file compatibility?",
+                  a: "Both legacy .doc and modern XML-based .docx formats are fully supported by our converter tool for seamless multi-version compatibility."
+                },
+                {
+                  q: "Can I use this tool on mobile phones and tablets?",
+                  a: "Yes! ILoveFiles is fully responsive, allowing you to convert documents directly from Safari or Chrome on iPhones, iPads, and Android smartphones."
+                },
+                {
+                  q: "What should I do if my large Word file takes time to process?",
+                  a: "Heavy documents containing numerous high-resolution images might take an extra couple of seconds depending on your device's RAM and processing speed. Ensure stable browser memory during conversion."
+                },
+                {
+                  q: "Does ilovefiles retain copies of my converted PDFs?",
+                  a: "No. Since conversion occurs locally within your browser session, we do not store, log, or archive any user documents on our platform."
+                }
+              ].map((faq, idx) => (
+                <details 
+                  key={idx} 
+                  className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm"
+                >
+                  <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">
+                    <span>{faq.q}</span>
+                    <span className="p-1 rounded-lg bg-gray-100 dark:bg-white/5 text-gray-500 group-open:rotate-180 transition-transform">
+                      <ChevronDown className="w-5 h-5" />
+                    </span>
+                  </summary>
+                  <p className="mt-4 text-[15px] font-normal text-gray-600 dark:text-gray-400 leading-relaxed border-t border-gray-100 dark:border-white/5 pt-4">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </div>
+
+        </div>
 
     </div>
   );

@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import PdfMergerClient from './PdfMergerClient';
 
 export const metadata: Metadata = {
-  title: 'Merge PDF Files Online Free',
+  title: 'Free PDF Merger Online',
   description: 'Combine multiple PDF files into one document online for free without limits or sign-up. 100% secure client-side PDF merger with zero server uploads.',
   alternates: {
     canonical: 'https://ilovefiles.in/tools/pdf-merger',
   },
   openGraph: {
-    title: 'Merge PDF Files Online Free | iLoveFiles',
+    title: 'Free PDF Merger Online | iLoveFiles',
     description: 'Combine multiple PDF files into one document online for free. 100% secure client-side merging with zero limits.',
     url: 'https://ilovefiles.in/tools/pdf-merger',
     type: 'website',
