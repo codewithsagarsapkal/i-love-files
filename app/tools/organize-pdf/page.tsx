@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://ilovefiles.in/tools/organize-pdf',
   },
   openGraph: {
-    title: 'Free PDF Organizer Online - Reorder PDF Pages | iLoveFiles',
+    title: 'Free PDF Organizer Online - Reorder PDF Pages - iLoveFiles',
     description: 'Organize PDF pages online for free. Easily re-organize PDF pages, combine documents, and delete unwanted pages with zero server uploads.',
     url: 'https://ilovefiles.in/tools/organize-pdf',
     siteName: 'ILoveFiles',

@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     canonical: 'https://ilovefiles.in/tools/image-bg-remover',
   },
   openGraph: {
-    title: 'Free AI Background Remover Online | ilovefiles',
+    title: 'Free AI Image Background Remover Online',
     description:
       'Instantly remove backgrounds from photos with client-side AI. High-definition transparent PNG export, 100% private & unlimited.',
     url: 'https://ilovefiles.in/tools/image-bg-remover',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Free AI Background Remover Online | ilovefiles',
+    title: 'Free AI Image Background Remover Online - ilovefiles',
     description:
       'Instantly remove photo backgrounds with AI directly in your browser. 100% private & high-precision PNG cutout.',
   },

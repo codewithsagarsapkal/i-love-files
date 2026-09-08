@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     canonical: TOOL_URL,
   },
   openGraph: {
-    title: 'Free Excel to PDF Converter Online | ilovefiles',
+    title: 'Free Excel to PDF Converter Online - ilovefiles',
     description: 'Convert XLS, XLSX, and CSV spreadsheets to high-quality PDF documents online for free with exact sheet colors.',
     url: TOOL_URL,
     siteName: 'ilovefiles',

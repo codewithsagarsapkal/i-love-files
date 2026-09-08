@@ -2,13 +2,13 @@ import { Metadata } from 'next';
 import UnlockPdfClient from './UnlockPdfClient';
 
 export const metadata: Metadata = {
-  title: 'Free PDF Unlocker Online',
+  title: 'Free PDF Password Remover Online',
   description: 'Instant free PDF password remover online. Remove password protection, restrictions, and security from e-Aadhaar, bank statements, and protected PDF files safely in your browser.',
   alternates: {
     canonical: 'https://ilovefiles.in/tools/unlock-pdf',
   },
   openGraph: {
-    title: 'Free PDF Unlocker Online - PDF Password Remover | iLoveFiles',
+    title: 'Free PDF Password Remover Online - iLoveFiles',
     description: 'Remove PDF password online free. Decrypt protected PDFs, bank statements, and Aadhaar card PDFs directly in your browser.',
     url: 'https://ilovefiles.in/tools/unlock-pdf',
     type: 'website',

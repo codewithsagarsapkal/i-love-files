@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     canonical: '/about',
   },
   openGraph: {
-    title: 'About Us - ILoveFiles',
+    title: 'About Us',
     description: 'Learn more about I Love Files, your all-in-one platform for fast, private, and free online PDF and media file processing.',
     url: 'https://ilovefiles.in/about',
   },

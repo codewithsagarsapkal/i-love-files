@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://ilovefiles.in/tools/remove-pdf-pages',
   },
   openGraph: {
-    title: 'Free PDF Pages Remover Online | ILoveFiles',
+    title: 'Free PDF Pages Remover Online - ILoveFiles',
     description: 'Delete extra or unwanted pages from PDF files online for free. 100% secure client-side processing with zero file uploads.',
     url: 'https://ilovefiles.in/tools/remove-pdf-pages',
     type: 'website',

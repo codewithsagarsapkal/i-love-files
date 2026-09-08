@@ -2,7 +2,7 @@ import { Metadata } from 'next';
 import HtmlToImageClient from './HtmlToImageClient';
 
 export const metadata: Metadata = {
-  title: 'Free HTML to Image Converter Online | iLoveFiles',
+  title: 'Free HTML to Image Converter Online',
   description:
     'Free online HTML and Webpage to Image converter. Easily convert HTML code, CSS, SVG, and live web pages into high-quality PNG, JPEG, or WebP images. Fast, secure, and browser-based full-page screenshot generator.',
   keywords: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     canonical: 'https://technosagar.in/tools/html-to-image',
   },
   openGraph: {
-    title: 'Free HTML to Image Converter Online | iLoveFiles',
+    title: 'Free HTML to Image Converter Online - iLoveFiles',
     description:
       'Convert HTML code and live web pages to high-resolution full-page images instantly in your browser. Supports PNG, JPEG, and WebP.',
     url: 'https://technosagar.in/tools/html-to-image',

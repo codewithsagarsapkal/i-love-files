@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://ilovefiles.in/tools/pdf-compressor',
   },
   openGraph: {
-    title: 'Free PDF Compressor Online | iLoveFiles',
+    title: 'Free PDF Compressor Online - iLoveFiles',
     description: 'Compress PDF file size online free to 100KB, 200KB, or 500KB. Fast, extreme PDF compressor working 100% in your browser.',
     url: 'https://ilovefiles.in/tools/pdf-compressor',
     type: 'website',

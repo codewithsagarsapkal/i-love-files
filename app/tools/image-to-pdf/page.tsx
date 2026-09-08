@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://ilovefiles.in/tools/image-to-pdf',
   },
   openGraph: {
-    title: 'Free Image to PDF Converter Online | iLoveFiles',
+    title: 'Free Image to PDF Converter Online - iLoveFiles',
     description: 'Convert multiple images into a clean PDF document instantly. 100% secure client-side online image to pdf converter.',
     url: 'https://ilovefiles.in/tools/image-to-pdf',
     type: 'website',

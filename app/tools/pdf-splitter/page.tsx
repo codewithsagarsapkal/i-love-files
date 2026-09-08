@@ -15,7 +15,7 @@ export const metadata = {
     canonical: 'https://ilovefiles.in/tools/pdf-splitter',
   },
   openGraph: {
-    title: 'Free PDF Splitter online | iLoveFiles',
+    title: 'Free PDF Splitter online - iLoveFiles',
     description: 'Free online PDF splitter tool. Extract PDF pages, split PDF files instantly without uploading your documents to external servers.',
     url: 'https://ilovefiles.in/tools/pdf-splitter',
     siteName: 'iLoveFiles',

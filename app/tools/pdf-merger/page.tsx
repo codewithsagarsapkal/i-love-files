@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://ilovefiles.in/tools/pdf-merger',
   },
   openGraph: {
-    title: 'Free PDF Merger Online | iLoveFiles',
+    title: 'Free PDF Merger Online - iLoveFiles',
     description: 'Combine multiple PDF files into one document online for free. 100% secure client-side merging with zero limits.',
     url: 'https://ilovefiles.in/tools/pdf-merger',
     type: 'website',

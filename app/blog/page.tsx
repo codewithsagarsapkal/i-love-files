@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     canonical: '/blog',
   },
   openGraph: {
-    title: 'Blog & Tutorials - ILoveFiles',
+    title: 'Blog & Tutorials - iLoveFiles',
     description: 'Explore step-by-step guides and tutorials on PDF compression, image resizing, file conversions, and digital asset management on I Love Files.',
     url: 'https://ilovefiles.in/blog',
   },

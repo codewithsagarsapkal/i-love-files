@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     canonical: 'https://ilovefiles.com/tools/pdf-to-excel-converter',
   },
   openGraph: {
-    title: 'Free PDF to Excel Converter Online | ilovefiles',
+    title: 'Free PDF to Excel Converter Online - ilovefiles',
     description:
       'Instantly extract tables from PDF to editable Microsoft Excel (.xlsx) spreadsheets without registration or server uploads.',
     url: 'https://ilovefiles.com/tools/pdf-to-excel-converter',

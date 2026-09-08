@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://ilovefiles.in/tools/edit-pdf',
   },
   openGraph: {
-    title: 'Free PDF Editor Online | iLoveFiles',
+    title: 'Free PDF Editor Online - iLoveFiles',
     description: 'Edit PDF text online, add images, draw annotations, and insert shapes directly in your browser with zero registration required.',
     url: 'https://ilovefiles.in/tools/edit-pdf',
     type: 'website',

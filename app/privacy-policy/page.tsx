@@ -3,7 +3,7 @@ import { Shield, Lock, EyeOff, Cookie, ExternalLink, Mail, CheckCircle2 } from '
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy - I Love Files',
+  title: 'Privacy Policy',
   description: 'Understand how I Love Files protects your personal data, file privacy, cookies, and Google AdSense policies.',
   alternates: {
     canonical: '/privacy-policy',

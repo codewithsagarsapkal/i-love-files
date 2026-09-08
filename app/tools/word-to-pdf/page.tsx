@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     canonical: TOOL_URL,
   },
   openGraph: {
-    title: 'Free Word to PDF Converter Online - Convert DOC & DOCX | ilovefiles',
+    title: 'Free Word to PDF Converter Online - ilovefiles',
     description:
       'Turn DOC and DOCX files into high-quality PDFs seamlessly. 100% client-side conversion keeping your formatting, tables, and text intact.',
     url: TOOL_URL,

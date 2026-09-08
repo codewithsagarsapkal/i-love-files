@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     canonical: 'https://ilovefiles.in/tools/image-compressor',
   },
   openGraph: {
-    title: 'Free Bulk Image Compressor Online | iLoveFiles',
+    title: 'Free Bulk Image Compressor Online - iLoveFiles',
     description: 'Compress unlimited images online for free on ilovefiles. Adjust quality, change formats, and download as ZIP or individually.',
     url: 'https://ilovefiles.in/tools/image-compressor',
     type: 'website',

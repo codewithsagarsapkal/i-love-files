@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     canonical: '/contact',
   },
   openGraph: {
-    title: 'Contact Us - ILoveFiles',
+    title: 'Contact Us - iLoveFiles',
     description: 'Have questions, feedback, or need assistance with I Love Files? Get in touch with our support team for fast assistance.',
     url: 'https://ilovefiles.in/contact',
   },

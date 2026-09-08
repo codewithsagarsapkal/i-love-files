@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     canonical: 'https://ilovefiles.com/tools/qr-code-generator',
   },
   openGraph: {
-    title: 'Free QR Code Generator Online | iLoveFiles',
+    title: 'Free QR Code Generator Online - iLoveFiles',
     description:
       'Create custom, permanent QR codes instantly. Support for URLs, Wi-Fi passwords, vCards, and plain text with zero server tracking.',
     url: 'https://ilovefiles.com/tools/qr-code-generator',

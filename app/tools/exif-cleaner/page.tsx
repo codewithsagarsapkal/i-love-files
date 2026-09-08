@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     canonical: 'https://ilovefiles.in/tools/exif-cleaner',
   },
   openGraph: {
-    title: 'Remove EXIF Data & GPS Location from Photos Online | iLoveFiles',
+    title: 'Remove EXIF Data & GPS Location from Photos Online - iLoveFiles',
     description:
       'Protect your privacy by stripping sensitive camera metadata and GPS location tags from images before sharing online.',
     url: 'https://ilovefiles.in/tools/exif-cleaner',

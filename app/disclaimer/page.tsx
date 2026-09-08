@@ -3,13 +3,13 @@ import { AlertTriangle, ShieldAlert, FileX, Info, ExternalLink, CheckCircle2 } f
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Disclaimer - I Love Files',
+  title: 'Disclaimer',
   description: 'Read the official disclaimer regarding file processing, tool accuracy, and external link usage on I Love Files.',
   alternates: {
     canonical: '/disclaimer',
   },
   openGraph: {
-    title: 'Disclaimer - ILoveFiles',
+    title: 'Disclaimer - iLoveFiles',
     description: 'Read the official disclaimer regarding file processing, tool accuracy, and external link usage on I Love Files.',
     url: 'https://ilovefiles.in/disclaimer',
   },

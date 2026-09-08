@@ -6,13 +6,13 @@ import {
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Terms & Conditions - ILoveFiles',
+  title: 'Terms & Conditions',
   description: 'Read the terms and conditions for using the web tools and conversion services on I Love Files.',
   alternates: {
     canonical: '/terms',
   },
   openGraph: {
-    title: 'Terms & Conditions - ILoveFiles',
+    title: 'Terms & Conditions - iLoveFiles',
     description: 'Read the terms and conditions for using the web tools and conversion services on I Love Files.',
     url: 'https://ilovefiles.in/terms',
   },

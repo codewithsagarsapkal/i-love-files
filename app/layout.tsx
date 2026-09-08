@@ -21,8 +21,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://ilovefiles.in"),
   title: {
-    default: "iLoveFiles - Fast, Private & Free Online Image & PDF Tools",
-    template: "%s | iLoveFiles",
+    default: "Fast, Private & Free Online Image & PDF Tools - iLoveFiles",
+    template: "%s - iLoveFiles",
   },
   description:
     "Convert, compress, merge, split, and edit PDF & image files directly in your browser. 100% secure, ultra-fast client-side processing without uploading files to servers.",

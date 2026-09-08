@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     canonical: 'https://ilovefiles.in/tools/pdf-to-image',
   },
   openGraph: {
-    title: 'Free PDF to Image Converter Online | iLoveFiles',
+    title: 'Free PDF to Image Converter Online - iLoveFiles',
     description: 'Extract PDF pages to high-quality JPG or PNG images online for free. Secure, fast, and no software required.',
     url: 'https://ilovefiles.in/tools/pdf-to-image',
     type: 'website',

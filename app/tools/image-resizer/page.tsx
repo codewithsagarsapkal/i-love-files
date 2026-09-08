@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     canonical: `${baseUrl}/tools/image-resizer`,
   },
   openGraph: {
-    title: 'Free Image Resizer Online in KB, MB, CM & Pixels | iLoveFiles',
+    title: 'Free Image Resizer Online in KB, MB, CM & Pixels - iLoveFiles',
     description: 'Resize single or bulk photos in KB, MB, CM, or pixels instantly. Private in-browser image resizing tool.',
     url: `${baseUrl}/tools/image-resizer`,
     siteName: 'ILoveFiles',
