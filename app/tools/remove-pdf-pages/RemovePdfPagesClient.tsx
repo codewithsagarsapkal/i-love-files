@@ -243,21 +243,45 @@ export default function RemovePdfPagesClient() {
   const remainingCount = pages.length - removedCount;
 
   const faqs = [
-    {
+   {
       q: "How to remove pdf pages from pdf file online?",
-      a: "Simply upload your PDF, click on any thumbnail card to mark remove unwanted pdf pages or remove blank pdf pages, and click Delete Selected Pages. You get an instant download link to your new PDF."
+      a: "Simply upload your PDF to iLoveFiles, click on any thumbnail card to mark unwanted or blank pages, and click Delete Selected Pages. You get an instant download link for your updated PDF."
     },
     {
       q: "How to remove pdf pages on mac & Preview?",
-      a: "To remove PDF pages in Preview on Mac, open the PDF, show the sidebar thumbnails, select the page you want to remove, and press Delete. Alternatively, use our free online tool to process it instantly in any browser without opening desktop apps."
+      a: "To remove PDF pages in Preview on Mac, open the PDF, show the sidebar thumbnails, select the page you want to remove, and press Delete. Alternatively, use our free online tool on iLoveFiles to process it instantly in any browser without opening desktop apps."
     },
     {
       q: "How to remove pdf pages on iphone?",
-      a: "Open Safari on your iPhone, navigate to ilovefiles.com, select your PDF file, tap on the page thumbnails you wish to delete, and download your updated PDF directly into your Files app."
+      a: "Open Safari on your iPhone, navigate to ilovefiles.in, select your PDF file, tap on the page thumbnails you wish to delete, and download your updated PDF directly into your Files app."
     },
     {
       q: "Can I remove and add pdf pages online free?",
-      a: "Yes! You can remove pages using this tool, and use our other PDF editing tools to merge or add fresh content to your document in seconds."
+      a: "Yes! You can remove pages using this tool, and use our other PDF editing tools on iLoveFiles to merge or add fresh content to your document in seconds."
+    },
+    {
+      q: "Is my document safe when removing PDF pages?",
+      a: "100% safe. All file processing happens locally in your web browser using client-side JavaScript. Your private files are never uploaded to any remote server or cloud."
+    },
+    {
+      q: "Can I select and delete multiple PDF pages at once?",
+      a: "Yes! You can select as many page thumbnails as you want or specify custom page ranges to delete multiple pages simultaneously in a single click."
+    },
+    {
+      q: "Will deleting pages lower the quality of the remaining pages?",
+      a: "No. The original formatting, text clarity, vector elements, and images of the remaining pages stay 100% untouched and preserved."
+    },
+    {
+      q: "Does removing pages help reduce PDF file size?",
+      a: "Yes! By deleting extra, duplicate, or blank pages, you strip away unneeded objects and media, resulting in a noticeably smaller output PDF file."
+    },
+    {
+      q: "Do I need to sign up or install software to use this tool?",
+      a: "No registration, email address, subscription, or software installation is required. You can start removing PDF pages instantly on any device."
+    },
+    {
+      q: "How do I spot and delete blank pages from my PDF?",
+      a: "Our tool generates clear visual thumbnail previews for every page in your PDF document, making it easy to spot blank pages and click to select them for removal."
     }
   ];
 

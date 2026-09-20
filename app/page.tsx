@@ -8,7 +8,7 @@ import {
   Sparkles, ArrowRight, Lock, Unlock, FileArchive, 
   Layers, Trash2, Edit3, FileType, Zap,
   HelpCircle, ChevronDown, Cpu, LockKeyhole,
-  Eraser, FileCode, QrCode, FileSpreadsheet, Table
+  Eraser, FileCode, QrCode, FileSpreadsheet, Table, Video
 } from 'lucide-react';
 
 export default function Home() {
@@ -22,7 +22,7 @@ export default function Home() {
       badge: "AI Tool"
     },
     {
-      name: "Smart Image Compressor",
+      name: "Image Compressor",
       desc: "Compress JPG, PNG, WebP under specific KB/MB with high quality.",
       icon: Minimize2,
       link: "/tools/image-compressor",
@@ -34,6 +34,13 @@ export default function Home() {
       icon: RefreshCw,
       link: "/tools/image-converter",
       badge: "Batch"
+    },
+    {
+      name: "HEIC to JPG",
+      desc: "Convert iPhone HEIC photos to widely supported JPG format instantly.",
+      icon: FileType,
+      link: "/tools/heic-to-jpg",
+      badge: "Convert"
     },
     {
       name: "Resizer & Cropper",
@@ -124,6 +131,13 @@ export default function Home() {
       badge: "Data"
     },
     {
+      name: "Pages to PDF",
+      desc: "Convert Apple Pages documents into universal PDF format seamlessly.",
+      icon: FileText,
+      link: "/tools/pages-to-pdf",
+      badge: "Mac/Apple"
+    },
+    {
       name: "Protect PDF",
       desc: "Set strong password encryption to secure sensitive PDFs.",
       icon: Lock,
@@ -157,6 +171,31 @@ export default function Home() {
       icon: Edit3,
       link: "/tools/pdf-editor",
       badge: "Editor"
+    }
+  ];
+
+  // Video Tools List
+  const videoTools = [
+    {
+      name: "MOV to MP4",
+      desc: "Convert Apple MOV video files to standard MP4 format easily.",
+      icon: Video,
+      link: "/tools/mov-to-mp4",
+      badge: "Convert"
+    },
+    {
+      name: "MP4 to MOV",
+      desc: "Convert MP4 videos into MOV format for editing software compatibility.",
+      icon: Video,
+      link: "/tools/mp4-to-mov",
+      badge: "Convert"
+    },
+    {
+      name: "Video Compressor",
+      desc: "Compress video files locally without losing quality.",
+      icon: Minimize2,
+      link: "/tools/video-compressor",
+      badge: "Optimize"
     }
   ];
 
@@ -196,7 +235,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "name": "I Love Files Online Utilities",
-    "itemListElement": [...imageTools, ...pdfTools].map((tool, index) => ({
+    "itemListElement": [...imageTools, ...pdfTools, ...videoTools].map((tool, index) => ({
       "@type": "ListItem",
       "position": index + 1,
       "name": tool.name,
@@ -230,7 +269,7 @@ export default function Home() {
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white max-w-4xl mx-auto leading-tight">
-            All-In-One <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 via-pink-600 to-indigo-600 dark:from-violet-400 dark:via-pink-400 dark:to-indigo-400">Free Image & PDF Tools</span> Workspace
+            All-In-One <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 via-pink-600 to-indigo-600 dark:from-violet-400 dark:via-pink-400 dark:to-indigo-400">Free Image, PDF & Video Tools</span> Workspace
           </h1>
 
           <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg max-w-2xl mx-auto font-normal">
@@ -329,6 +368,51 @@ export default function Home() {
                       </div>
                     </div>
                     <div className="mt-6 flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform">
+                      <span>Open Tool</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* VIDEO TOOLS */}
+          <div className="space-y-6 pt-6">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                <Video className="w-6 h-6" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Video Processing Tools</h2>
+                <p className="text-sm font-normal text-gray-600 dark:text-gray-400">Convert and compress video files locally in browser</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {videoTools.map((tool, idx) => {
+                const Icon = tool.icon;
+                return (
+                  <Link 
+                    key={idx} 
+                    href={tool.link} 
+                    className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 shadow-sm hover:shadow-md dark:shadow-none transition-all flex flex-col justify-between group"
+                  >
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-start">
+                        <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform">
+                          <Icon className="w-6 h-6" />
+                        </div>
+                        <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 text-emerald-700 dark:text-emerald-300 border border-gray-200 dark:border-white/10">
+                          {tool.badge}
+                        </span>
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">{tool.name}</h3>
+                        <p className="text-sm font-normal text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">{tool.desc}</p>
+                      </div>
+                    </div>
+                    <div className="mt-6 flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 group-hover:translate-x-1 transition-transform">
                       <span>Open Tool</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </div>

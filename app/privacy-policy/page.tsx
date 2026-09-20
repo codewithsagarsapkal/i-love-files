@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Understand how I Love Files protects your personal data, file privacy, cookies, and Google AdSense policies.',
+  description: 'Understand how I Love Files protects your privacy with 100% client-side file processing, zero server storage, and Google AdSense compliance.',
   alternates: {
     canonical: '/privacy-policy',
   },
@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">
-          Last Updated: August 2026
+          Last Updated: September 2026
         </p>
       </div>
 
@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
           <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
             <EyeOff className="w-4 h-4" /> Zero Storage
           </div>
-          <p className="text-xs text-gray-500 dark:text-gray-400">Files are never inspected, copied, or sold.</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">Files are never uploaded, saved, or sold.</p>
         </div>
         <div className="p-4 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-1">
           <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-sm">
@@ -58,30 +58,30 @@ export default function PrivacyPolicyPage() {
             1. Introduction
           </h2>
           <p className="text-[15px] leading-relaxed font-normal">
-            At <strong className="text-gray-900 dark:text-white">I Love Files</strong> (accessible from <a href="https://ilovefiles.in" className="text-amber-600 dark:text-amber-400 hover:underline font-medium">https://ilovefiles.in</a>), one of our main priorities is the privacy of our visitors. This Privacy Policy document outlines the types of information that is collected and recorded by I Love Files and how we use it.
+            At <strong className="text-gray-900 dark:text-white">I Love Files</strong> (accessible from <a href="https://ilovefiles.in" className="text-amber-600 dark:text-amber-400 hover:underline font-medium">https://ilovefiles.in</a>), our primary commitment is protecting the privacy of our visitors. As a 100% free web-based utility platform, we ensure that your files, media, and personal data remain strictly confidential and under your direct control.
           </p>
         </section>
 
         {/* SECTION 2 */}
         <section className="space-y-3 pt-4 border-t border-gray-100 dark:border-white/5">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
-            2. File Handling & Privacy Guarantee
+            2. File Handling & Zero-Upload Guarantee
           </h2>
           <p className="text-[15px] leading-relaxed font-normal">
-            We respect the privacy and security of your documents and media files above all else:
+            We prioritize the absolute security of your documents, images, and media files through a privacy-first engineering architecture:
           </p>
           <ul className="space-y-2.5 pt-1 text-[15px] font-normal">
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-              <span><strong className="text-gray-900 dark:text-white">Browser Processing:</strong> Wherever possible, file operations are executed locally within your Web Browser using WebAssembly technology.</span>
+              <span><strong className="text-gray-900 dark:text-white">Browser Processing:</strong> All file conversions, compression, and editing occur locally within your Web Browser using JavaScript and WebAssembly technologies.</span>
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-              <span><strong className="text-gray-900 dark:text-white">Auto-Deletion:</strong> Files uploaded to our server for heavy conversions are automatically permanently deleted within 1 hour after processing.</span>
+              <span><strong className="text-gray-900 dark:text-white">No Cloud Uploads:</strong> Your files are never uploaded to, stored on, or transmitted across any remote server or cloud storage infrastructure.</span>
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-              <span><strong className="text-gray-900 dark:text-white">No Data Retention:</strong> We do not inspect, copy, read, or sell the content of files you process through our service.</span>
+              <span><strong className="text-gray-900 dark:text-white">Zero Data Retention:</strong> Because no file data reaches our servers, we cannot inspect, read, copy, or retain any of your processed files.</span>
             </li>
           </ul>
         </section>
@@ -92,12 +92,12 @@ export default function PrivacyPolicyPage() {
             3. Information We Collect
           </h2>
           <p className="text-[15px] leading-relaxed font-normal">
-            When you register an account or interact with our platform, we may collect minimal data to maintain operational integrity:
+            Since I Love Files operates as a completely free platform without user accounts or paid subscriptions, we collect minimal operational data:
           </p>
           <ul className="list-disc pl-6 space-y-2 text-[15px] font-normal">
-            <li><strong className="text-gray-900 dark:text-white">Account Information:</strong> Account details such as email address and full name (for registered users).</li>
-            <li><strong className="text-gray-900 dark:text-white">Payment Metadata:</strong> Transaction IDs and order IDs processed securely via Razorpay. We never store raw credit/debit card information.</li>
-            <li><strong className="text-gray-900 dark:text-white">Standard Server Logs:</strong> IP addresses, browser types, Internet Service Provider (ISP), date/time stamps, referring pages, and click metrics for diagnostics.</li>
+            <li><strong className="text-gray-900 dark:text-white">No Registration Required:</strong> We do not require account creation, logins, names, or email addresses to access or use any tool on our site.</li>
+            <li><strong className="text-gray-900 dark:text-white">No Financial Data:</strong> All features are 100% free forever. We do not process payments or collect credit card/banking information.</li>
+            <li><strong className="text-gray-900 dark:text-white">Standard Server Logs:</strong> Web servers automatically collect non-personally identifiable diagnostic information (such as IP addresses, browser types, referring pages, and timestamp metrics) strictly for performance, security, and abuse prevention.</li>
           </ul>
         </section>
 
@@ -107,14 +107,14 @@ export default function PrivacyPolicyPage() {
             4. Cookies and Google AdSense Policy
           </h2>
           <p className="text-[15px] leading-relaxed font-normal">
-            Like any other website, I Love Files uses "cookies". These cookies store information including visitors' preferences and the pages on the website that the visitor accessed or visited to optimize user experience.
+            I Love Files uses standard "cookies" to deliver optimal site performance and to support our free operations through third-party advertising partners like Google AdSense.
           </p>
           <div className="p-4.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-200 text-[15px] leading-relaxed space-y-2 font-normal">
             <p>
-              <strong className="font-bold">Google DoubleClick DART Cookie:</strong> Google is a third-party vendor on our site. It uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to ilovefiles.in and other sites on the internet.
+              <strong className="font-bold">Google DoubleClick DART Cookie:</strong> Google is a third-party advertising vendor on our site. It uses cookies (such as DART cookies) to serve ads to our site visitors based on their visits to ilovefiles.in and other websites on the internet.
             </p>
             <p className="pt-1">
-              Visitors may choose to decline the use of DART cookies by visiting the Google Ad and Content Network Privacy Policy at:
+              Visitors can choose to decline or opt out of personalized advertising by visiting Google's Ad & Content Network Privacy Policy:
             </p>
             <a 
               href="https://policies.google.com/technologies/ads" 
@@ -134,7 +134,7 @@ export default function PrivacyPolicyPage() {
             5. Third Party Privacy Policies
           </h2>
           <p className="text-[15px] leading-relaxed font-normal">
-            I Love Files's Privacy Policy does not apply to other advertisers or websites. Thus, we advise you to consult the respective Privacy Policies of third-party ad servers (such as Google AdSense) or analytics services for more detailed information regarding their practices.
+            I Love Files's Privacy Policy does not apply to other advertisers or external websites. We advise you to consult the respective Privacy Policies of third-party ad servers (such as Google AdSense) or analytics services for more detailed information regarding their practices.
           </p>
         </section>
 
@@ -144,7 +144,7 @@ export default function PrivacyPolicyPage() {
             6. Contact Information
           </h2>
           <p className="text-[15px] leading-relaxed font-normal">
-            If you have additional questions or require more information about our Privacy Policy, do not hesitate to reach out to us:
+            If you have additional questions, feedback, or require more details about our Privacy Policy, do not hesitate to reach out:
           </p>
           <div className="pt-1">
             <a 

@@ -216,21 +216,45 @@ export default function OrganizePdfClient() {
 
   const faqs = [
     {
-      q: "How can I organize PDF pages online for free?",
-      a: "Simply upload your document to our tool, drag and drop the page thumbnails to rearrange them into your ideal order, delete any unwanted pages, and click 'Save Organized PDF' to download your file."
-    },
-    {
-      q: "Are my PDF files safe and private?",
-      a: "Yes, 100%! All processing happens locally in your browser memory using client-side JavaScript APIs. Your documents are never uploaded, transferred, or stored on remote cloud servers."
-    },
-    {
-      q: "Can I remove individual pages from my PDF?",
-      a: "Yes! Hover over any page thumbnail in the grid view and click the trash/delete icon to remove unnecessary pages before saving your final document."
-    },
-    {
-      q: "Is there any limit on how many pages or PDFs I can organize?",
-      a: "No! This tool is 100% free with unlimited usage. There are no daily limits, paywalls, watermarks, or account registration requirements."
-    }
+    q: "How can I organize PDF pages online for free?",
+    a: "Simply upload your document to our tool, drag and drop the page thumbnails to rearrange them into your ideal order, delete any unwanted pages, and click 'Save Organized PDF' to download your file."
+  },
+  {
+    q: "Are my PDF files safe and private?",
+    a: "Yes, 100%! All processing happens locally in your browser memory using client-side JavaScript APIs. Your documents are never uploaded, transferred, or stored on remote cloud servers."
+  },
+  {
+    q: "Can I remove individual pages from my PDF?",
+    a: "Yes! Hover over any page thumbnail in the grid view and click the trash/delete icon to remove unnecessary pages before saving your final document."
+  },
+  {
+    q: "Is there any limit on how many pages or PDFs I can organize?",
+    a: "No! This tool is 100% free with unlimited usage. There are no daily limits, paywalls, watermarks, or account registration requirements."
+  },
+  {
+    q: "Can I rotate individual pages while organizing my PDF?",
+    a: "Yes! You can rotate specific pages 90°, 180°, or 270° clockwise or counter-clockwise directly on the page thumbnail before saving your document."
+  },
+  {
+    q: "Does organizing PDF pages reduce document text quality?",
+    a: "No. The pages are rearranged visually without re-compressing embedded vector fonts or images, preserving original document sharpness and clarity."
+  },
+  {
+    q: "Can I organize password-protected or encrypted PDF files?",
+    a: "If your PDF file requires an open password, you will need to unlock it prior to uploading so the browser engine can generate page thumbnails for reordering."
+  },
+  {
+    q: "How does client-side PDF organizing work on iLoveFiles?",
+    a: "Your browser utilizes WebAssembly and JavaScript libraries to process PDF structures locally in system RAM without transmitting data across external network servers."
+  },
+  {
+    q: "Can I merge and organize pages from multiple PDFs simultaneously?",
+    a: "Yes! You can select and upload multiple PDF documents at once, combine their pages into a unified visual grid, and arrange them in any order."
+  },
+  {
+    q: "Can I organize PDF documents on mobile devices?",
+    a: "Yes, iLoveFiles PDF Organizer features a touch-optimized responsive interface, allowing seamless drag-and-drop page reordering on iOS, Android, and tablets."
+  }
   ];
 
   return (

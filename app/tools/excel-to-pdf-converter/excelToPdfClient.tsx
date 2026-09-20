@@ -7,7 +7,7 @@ import {
   Zap, CheckCircle, Shield, Clock, Layers, HelpCircle, ChevronDown, 
   FileSpreadsheet, Sliders, Eye, Loader2
 } from 'lucide-react';
-import * as XLSX from 'xlsx';
+import * as XLSX from 'xlsx-js-style';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import JSZip from 'jszip';
@@ -133,90 +133,96 @@ export default function ExcelToPdfClient() {
     return null;
   };
 
-  // PDF Conversion with exact sheet styling (No forced tool colors)
-  const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
-    if (!item.workbook) throw new Error('Workbook missing');
+  // Fixed Conversion Function
+const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
+  if (!item.workbook) throw new Error('Workbook missing');
 
-    const doc = new jsPDF({
-      orientation: orientation,
-      unit: 'pt',
-      format: pageSize
-    });
+  const doc = new jsPDF({
+    orientation: orientation,
+    unit: 'pt',
+    format: pageSize
+  });
 
-    const sheetsToConvert = item.selectedSheet === 'all' 
-      ? item.sheetNames 
-      : [item.selectedSheet];
+  const sheetsToConvert = item.selectedSheet === 'all' 
+    ? item.sheetNames 
+    : [item.selectedSheet];
 
-    sheetsToConvert.forEach((sheetName, index) => {
-      if (index > 0) doc.addPage();
+  let isFirstPage = true;
 
-      const worksheet = item.workbook!.Sheets[sheetName];
-      const rawData: string[][] = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+  sheetsToConvert.forEach((sheetName) => {
+    const worksheet = item.workbook!.Sheets[sheetName];
+    if (!worksheet) return;
 
-      if (rawData.length > 0) {
-        const head = rawData[0] ? [rawData[0].map(cell => String(cell ?? ''))] : [];
-        const body = rawData.slice(1).map(row => row.map(cell => String(cell ?? '')));
+    // defval: '' se blank cells undefined nahi honge
+    const rawData: any[][] = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
 
-        doc.setFontSize(10);
-        doc.setTextColor(50, 50, 50);
-        doc.text(`Sheet: ${sheetName}`, 40, 25);
+    if (rawData && rawData.length > 0) {
+      if (!isFirstPage) {
+        doc.addPage();
+      }
+      isFirstPage = false;
 
-        autoTable(doc, {
-          head: head,
-          body: body,
-          startY: 35,
-          theme: 'grid',
-          styles: { 
-            fontSize: 8, 
-            cellPadding: 4, 
-            overflow: 'linebreak',
-            textColor: [30, 41, 59],
-            lineColor: [226, 232, 240]
-          },
-          // Clear fixed header theme to use exact Excel header colors
-          headStyles: { 
-            fillColor: [241, 245, 249], 
-            textColor: [15, 23, 42], 
-            fontStyle: 'bold' 
-          },
-          margin: { top: 35, right: 30, bottom: 30, left: 30 },
-          didParseCell: (data) => {
-            const rowIdx = data.row.index + (data.section === 'body' ? 1 : 0);
-            const colIdx = data.column.index;
-            const cellAddress = XLSX.utils.encode_cell({ r: rowIdx, c: colIdx });
-            const cell = worksheet[cellAddress];
+      const head = rawData[0] ? [rawData[0].map(cell => String(cell ?? ''))] : [];
+      const body = rawData.slice(1).map(row => row.map(cell => String(cell ?? '')));
 
-            if (cell && cell.s) {
-              // Apply exact Excel background fill color
-              if (cell.s.fill && cell.s.fill.fgColor) {
-                const fg = cell.s.fill.fgColor;
-                const rgb = fg.rgb ? parseHexOrColor(fg.rgb) : null;
-                if (rgb) {
-                  data.cell.styles.fillColor = rgb;
-                }
-              }
+      autoTable(doc, {
+        head: head,
+        body: body,
+        startY: 40,
+        margin: { top: 45, right: 25, bottom: 30, left: 25 },
+        theme: 'grid',
+        horizontalPageBreak: true, // Wide tables ko auto break karega
+        styles: { 
+          fontSize: 8, 
+          cellPadding: 4, 
+          overflow: 'linebreak',
+          textColor: [30, 41, 59],
+          lineColor: [226, 232, 240]
+        },
+        headStyles: { 
+          fillColor: [241, 245, 249], 
+          textColor: [15, 23, 42], 
+          fontStyle: 'bold' 
+        },
+        // Har page par Header Re-draw hoga
+        didDrawPage: (data) => {
+          doc.setFontSize(10);
+          doc.setTextColor(71, 85, 105);
+          doc.text(`Sheet: ${sheetName}`, 25, 25);
+        },
+        didParseCell: (data) => {
+          const rowIdx = data.row.index + (data.section === 'body' ? 1 : 0);
+          const colIdx = data.column.index;
+          const cellAddress = XLSX.utils.encode_cell({ r: rowIdx, c: colIdx });
+          const cell = worksheet[cellAddress];
 
-              // Apply exact Excel text color
-              if (cell.s.font && cell.s.font.color) {
-                const fontColor = cell.s.font.color;
-                const rgb = fontColor.rgb ? parseHexOrColor(fontColor.rgb) : null;
-                if (rgb) {
-                  data.cell.styles.textColor = rgb;
-                }
-              }
+          if (cell && cell.s) {
+            // Background fill extraction
+            if (cell.s.fill && cell.s.fill.fgColor) {
+              const fg = cell.s.fill.fgColor;
+              const rgb = fg.rgb ? parseHexOrColor(fg.rgb) : null;
+              if (rgb) data.cell.styles.fillColor = rgb;
+            }
 
-              // Font weight
-              if (cell.s.font && cell.s.font.bold) {
-                data.cell.styles.fontStyle = 'bold';
-              }
+            // Font color extraction
+            if (cell.s.font && cell.s.font.color) {
+              const fontColor = cell.s.font.color;
+              const rgb = fontColor.rgb ? parseHexOrColor(fontColor.rgb) : null;
+              if (rgb) data.cell.styles.textColor = rgb;
+            }
+
+            // Font weight
+            if (cell.s.font && cell.s.font.bold) {
+              data.cell.styles.fontStyle = 'bold';
             }
           }
-        });
-      }
-    });
+        }
+      });
+    }
+  });
 
-    return doc.output('blob');
-  };
+  return doc.output('blob');
+};
 
   // Global Convert All with Loading & Progress Animation
   const handleConvertAll = async () => {
@@ -346,7 +352,7 @@ export default function ExcelToPdfClient() {
           </Link>
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
-              <span>Smart Excel to PDF Converter Online</span>
+              <span>Excel to PDF Converter Online</span>
               <Sparkles className="w-5 h-5 text-violet-500" />
             </h1>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 mt-1 font-normal">

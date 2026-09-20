@@ -317,7 +317,7 @@ export default function ImageCompressorClient() {
           </Link>
           <div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
-              <span>Smart Image Compressor Online</span>
+              <span>Image Compressor Online</span>
               <Sparkles className="w-5 h-5 text-violet-500" />
             </h1>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 mt-1 font-normal">

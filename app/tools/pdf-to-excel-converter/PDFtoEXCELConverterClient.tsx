@@ -4,11 +4,18 @@ import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import { 
   FileSpreadsheet, Upload, Download, RefreshCw, Trash2, ArrowLeft, Sparkles, 
-  Zap, Shield, Clock, Layers, HelpCircle, ChevronDown, FileText, Check
+  Zap, Shield, Clock, Layers, HelpCircle, ChevronDown, FileText, Check, AlertCircle
 } from 'lucide-react';
 import AdBanner from '@/components/AdBanner';
 
-// 🔴 AD SLOTS FOR PDF TO EXCEL CONVERTER TOOL
+// 1. REAL CONVERSION LIBRARIES
+import * as XLSX from 'xlsx';
+import * as pdfjsLib from 'pdfjs-dist';
+
+// Configure PDF.js worker for client-side browser processing
+pdfjsLib.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjsLib.version}/build/pdf.worker.min.mjs`;
+
+// AD SLOTS FOR PDF TO EXCEL CONVERTER TOOL
 const AD_SLOTS = {
   ACTION_BANNER: '8432264569',
   MIDDLE_BANNER: '3076101302',
@@ -23,6 +30,8 @@ interface PDFFile {
   size: string;
   status: 'idle' | 'processing' | 'completed' | 'error';
   sheetsCount?: number;
+  workbook?: XLSX.WorkBook;
+  errorMessage?: string;
 }
 
 export default function PDFtoEXCELConverterClient() {
@@ -74,47 +83,145 @@ export default function PDFtoEXCELConverterClient() {
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
-  const handleConvert = () => {
+  // REAL PDF TO EXCEL CONVERSION LOGIC
+  const extractPdfToWorkbook = async (file: File): Promise<{ workbook: XLSX.WorkBook; sheetsCount: number }> => {
+    const arrayBuffer = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+    const workbook = XLSX.utils.book_new();
+
+    for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+      const page = await pdf.getPage(pageNum);
+      const textContent = await page.getTextContent();
+      
+      // Extract text items with X, Y coordinates
+      const items = textContent.items
+        // @ts-ignore
+        .map((item: any) => ({
+          text: item.str,
+          x: item.transform[4],
+          y: item.transform[5],
+        }))
+        .filter((item) => item.text.trim().length > 0);
+
+      // Group text items into rows based on vertical (Y) coordinate tolerance
+      const Y_TOLERANCE = 4;
+      const rows: { y: number; items: { x: number; text: string }[] }[] = [];
+
+      // Sort items top-to-bottom
+      items.sort((a, b) => b.y - a.y);
+
+      items.forEach((item) => {
+        const existingRow = rows.find((r) => Math.abs(r.y - item.y) <= Y_TOLERANCE);
+        if (existingRow) {
+          existingRow.items.push(item);
+        } else {
+          rows.push({ y: item.y, items: [item] });
+        }
+      });
+
+      // Sort row columns left-to-right (X) & build 2D array
+      let tableData: string[][] = rows.map((r) => {
+        r.items.sort((a, b) => a.x - b.x);
+        return r.items.map((i) => i.text.trim());
+      });
+
+      // If "Detect Tables Only" is enabled, filter out single-item non-tabular lines
+      if (extractTablesOnly) {
+        tableData = tableData.filter((row) => row.length > 1);
+      }
+
+      if (tableData.length === 0) {
+        tableData = [["No tabular data extracted from this page"]];
+      }
+
+      // Convert 2D array to Worksheet
+      const worksheet = XLSX.utils.aoa_to_sheet(tableData);
+      XLSX.utils.book_append_sheet(workbook, worksheet, `Page ${pageNum}`);
+    }
+
+    return { workbook, sheetsCount: pdf.numPages };
+  };
+
+  const handleConvert = async () => {
     if (files.length === 0) return;
     
     setIsProcessing(true);
     
-    // Convert status updates (UI/UX simulation for fast browser processing)
-    setFiles((prev) => prev.map((f) => ({ ...f, status: 'processing' })));
-
-    setTimeout(() => {
+    for (let i = 0; i < files.length; i++) {
+      const currentFile = files[i];
+      
       setFiles((prev) =>
-        prev.map((f) => ({
-          ...f,
-          status: 'completed',
-          sheetsCount: Math.floor(Math.random() * 3) + 1,
-        }))
+        prev.map((f) => (f.id === currentFile.id ? { ...f, status: 'processing' } : f))
       );
-      setIsProcessing(false);
-      setIsConverted(true);
-    }, 1500);
+
+      try {
+        const { workbook, sheetsCount } = await extractPdfToWorkbook(currentFile.file);
+        
+        setFiles((prev) =>
+          prev.map((f) =>
+            f.id === currentFile.id
+              ? { ...f, status: 'completed', sheetsCount, workbook }
+              : f
+          )
+        );
+      } catch (error) {
+        console.error('PDF Conversion Error:', error);
+        setFiles((prev) =>
+          prev.map((f) =>
+            f.id === currentFile.id
+              ? { ...f, status: 'error', errorMessage: 'Failed to extract table data' }
+              : f
+          )
+        );
+      }
+    }
+
+    setIsProcessing(false);
+    setIsConverted(true);
   };
 
-  // Single File Download Handler
-  const handleSingleDownload = (fileName: string) => {
-    const baseName = fileName.replace(/\.pdf$/i, '');
-    const dummyContent = `Extracted Table Data\nSheet 1\nRow 1, Value A, Value B\nRow 2, Value C, Value D`;
-    const blob = new Blob([dummyContent], { type: outputFormat === 'csv' ? 'text/csv' : 'application/vnd.ms-excel' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `${baseName}.${outputFormat}`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+  // REAL SINGLE FILE DOWNLOAD HANDLER
+  const handleSingleDownload = (fileId: string) => {
+    const targetFile = files.find((f) => f.id === fileId);
+    if (!targetFile || !targetFile.workbook) return;
+
+    const baseName = targetFile.name.replace(/\.pdf$/i, '');
+
+    if (outputFormat === 'csv') {
+      const firstSheetName = targetFile.workbook.SheetNames[0];
+      const firstSheet = targetFile.workbook.Sheets[firstSheetName];
+      const csvData = XLSX.utils.sheet_to_csv(firstSheet);
+      
+      const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${baseName}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } else {
+      const excelBuffer = XLSX.write(targetFile.workbook, { bookType: 'xlsx', type: 'array' });
+      const blob = new Blob([excelBuffer], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${baseName}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
   };
 
-  // Download All Files
+  // DOWNLOAD ALL FILES HANDLER
   const handleDownloadAll = () => {
     files.forEach((file) => {
-      if (file.status === 'completed') {
-        handleSingleDownload(file.name);
+      if (file.status === 'completed' && file.workbook) {
+        handleSingleDownload(file.id);
       }
     });
   };
@@ -333,7 +440,7 @@ export default function PDFtoEXCELConverterClient() {
                         
                         {/* Single Excel Download Button */}
                         <button
-                          onClick={() => handleSingleDownload(item.name)}
+                          onClick={() => handleSingleDownload(item.id)}
                           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold shadow-sm transition-all"
                           title="Download single file"
                         >
@@ -347,6 +454,13 @@ export default function PDFtoEXCELConverterClient() {
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-semibold">
                         <RefreshCw className="w-3 h-3 animate-spin" />
                         <span>Converting...</span>
+                      </span>
+                    )}
+
+                    {item.status === 'error' && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-semibold">
+                        <AlertCircle className="w-3.5 h-3.5" />
+                        <span>Error</span>
                       </span>
                     )}
 

@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://ilovefiles.in"),
   title: {
-    default: "Fast, Private & Free Online Image & PDF Tools - iLoveFiles",
+    default: "iLoveFiles - Fast, Private & Free Online Tools",
     template: "%s - iLoveFiles",
   },
   description:
