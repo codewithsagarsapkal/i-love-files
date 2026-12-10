@@ -13,8 +13,8 @@ export default function Footer() {
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-white font-semibold text-sm sm:text-base">100% Client-Side Privacy</h4>
-              <p className="text-xs sm:text-sm text-gray-400 mt-0.5 font-normal">Files process locally inside your browser.</p>
+              <h4 className="text-white font-semibold text-sm sm:text-base">Private by Design</h4>
+              <p className="text-xs sm:text-sm text-gray-400 mt-0.5 font-normal">Most tools run inside your browser.</p>
             </div>
           </div>
 
@@ -24,7 +24,7 @@ export default function Footer() {
             </div>
             <div>
               <h4 className="text-white font-semibold text-sm sm:text-base">Ultra Fast Speed</h4>
-              <p className="text-xs sm:text-sm text-gray-400 mt-0.5 font-normal">Instant processing without server waiting times.</p>
+              <p className="text-xs sm:text-sm text-gray-400 mt-0.5 font-normal">No upload queue for in-browser tools.</p>
             </div>
           </div>
 
@@ -33,8 +33,8 @@ export default function Footer() {
               <Lock className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-white font-semibold text-sm sm:text-base">Zero File Uploads</h4>
-              <p className="text-xs sm:text-sm text-gray-400 mt-0.5 font-normal">Your data never touches remote servers.</p>
+              <h4 className="text-white font-semibold text-sm sm:text-base">Nothing Stored</h4>
+              <p className="text-xs sm:text-sm text-gray-400 mt-0.5 font-normal">We never keep your files.</p>
             </div>
           </div>
         </div>

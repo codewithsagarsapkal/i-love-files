@@ -187,7 +187,7 @@ export default function QRCodeGeneratorClient() {
                     key={item.id}
                     onClick={() => {
                       setQrType(item.id as QRType);
-                      if (item.id === 'url' && !textInput) setTextInput('https://ilovefiles.com');
+                      if (item.id === 'url' && !textInput) setTextInput('https://ilovefiles.in');
                     }}
                     className={`flex flex-col items-center gap-2 p-3 rounded-xl border text-xs font-bold transition-all ${
                       isActive 

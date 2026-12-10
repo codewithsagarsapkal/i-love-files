@@ -14,13 +14,13 @@ export const metadata: Metadata = {
     'batch HEIC converter',
   ],
   alternates: {
-    canonical: 'https://ilovefiles.com/heic-to-jpg',
+    canonical: 'https://ilovefiles.in/tools/heic-to-jpg',
   },
   openGraph: {
     title: 'Free HEIC to JPG / PNG Converter Online | ILoveFiles',
     description:
       'Convert iPhone HEIC photos to high-quality JPG or PNG images in seconds. No file limits, 100% browser-side privacy.',
-    url: 'https://ilovefiles.com/heic-to-jpg',
+    url: 'https://ilovefiles.in/tools/heic-to-jpg',
     siteName: 'ILoveFiles',
     type: 'website',
   },

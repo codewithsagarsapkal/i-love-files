@@ -38,14 +38,6 @@ export default function PdfMergerPage() {
       },
       {
         '@type': 'Question',
-        name: 'How does this compare to iLovePDF merge or Adobe PDFMerge?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Unlike traditional online converters that upload your files to cloud servers, our engine works client-side in your browser for maximum speed and complete data privacy.',
-        },
-      },
-      {
-        '@type': 'Question',
         name: 'Is there a limit to how many PDF files I can merge into one?',
         acceptedAnswer: {
           '@type': 'Answer',

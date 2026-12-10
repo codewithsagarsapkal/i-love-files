@@ -29,17 +29,17 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://ilovefiles.com/tools/qr-code-generator',
+    canonical: 'https://ilovefiles.in/tools/qr-code-generator',
   },
   openGraph: {
     title: 'Free QR Code Generator Online - iLoveFiles',
     description:
       'Create custom, permanent QR codes instantly. Support for URLs, Wi-Fi passwords, vCards, and plain text with zero server tracking.',
-    url: 'https://ilovefiles.com/tools/qr-code-generator',
+    url: 'https://ilovefiles.in/tools/qr-code-generator',
     siteName: 'ilovefiles',
     images: [
       {
-        url: 'https://ilovefiles.com/og-qr-generator.png',
+        url: 'https://ilovefiles.in/og-image.jpg',
         width: 1200,
         height: 630,
         alt: 'ilovefiles Free QR Code Generator Tool',
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     title: 'Free QR Code Generator | ilovefiles',
     description:
       'Generate custom high-res QR codes for Wi-Fi, links, and text. Fast, browser-based, and permanent.',
-    images: ['https://ilovefiles.com/og-qr-generator.png'],
+    images: ['https://ilovefiles.in/og-image.jpg'],
   },
 };
 

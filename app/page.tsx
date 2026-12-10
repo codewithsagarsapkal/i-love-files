@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { 
   Minimize2, RefreshCw, Maximize2, ShieldAlert, 
@@ -12,190 +12,220 @@ import {
 } from 'lucide-react';
 
 export default function Home() {
-  // Image Tools List
+  // State for Sub-Category Filtering
+  const [pdfTab, setPdfTab] = useState('All');
+  const [imageTab, setImageTab] = useState('All');
+  const [videoTab, setVideoTab] = useState('All');
+
+  // Image Tools List with Category tags
   const imageTools = [
     {
       name: "AI Background Remover",
       desc: "Remove image background instantly with client-side AI precision.",
       icon: Eraser,
       link: "/tools/image-bg-remover",
-      badge: "AI Tool"
+      badge: "AI Tool",
+      category: "AI & Privacy"
     },
     {
       name: "Image Compressor",
       desc: "Compress JPG, PNG, WebP under specific KB/MB with high quality.",
       icon: Minimize2,
       link: "/tools/image-compressor",
-      badge: "Popular"
+      badge: "Popular",
+      category: "Compress & Resize"
     },
     {
       name: "Universal Format Converter",
       desc: "Convert PNG, JPG, WebP, AVIF & HEIC to any format instantly.",
       icon: RefreshCw,
       link: "/tools/image-converter",
-      badge: "Batch"
+      badge: "Batch",
+      category: "Convert"
     },
     {
       name: "HEIC to JPG",
       desc: "Convert iPhone HEIC photos to widely supported JPG format instantly.",
       icon: FileType,
       link: "/tools/heic-to-jpg",
-      badge: "Convert"
+      badge: "Convert",
+      category: "Convert"
     },
     {
       name: "Resizer & Cropper",
       desc: "Resize by pixels, aspect ratio, or social media presets.",
       icon: Maximize2,
       link: "/tools/image-resizer",
-      badge: "Presets"
+      badge: "Presets",
+      category: "Compress & Resize"
     },
     {
       name: "HTML to Image",
       desc: "Convert raw HTML code and web snippets directly into crisp images.",
       icon: FileCode,
       link: "/tools/html-to-image",
-      badge: "Code"
+      badge: "Code",
+      category: "Convert"
     },
     {
       name: "QR Code Generator",
       desc: "Generate customizable, high-resolution QR codes for URLs and text.",
       icon: QrCode,
       link: "/tools/qr-code-generator",
-      badge: "Utility"
+      badge: "Utility",
+      category: "AI & Privacy"
     },
     {
       name: "EXIF Privacy Cleaner",
       desc: "Remove location, camera info & metadata from photos.",
       icon: ShieldAlert,
       link: "/tools/exif-cleaner",
-      badge: "Privacy"
+      badge: "Privacy",
+      category: "AI & Privacy"
     }
   ];
 
-  // PDF Tools List
+  // PDF Tools List with Category tags
   const pdfTools = [
     {
       name: "PDF Merger",
       desc: "Combine multiple PDF files into one clean document.",
       icon: Combine,
       link: "/tools/pdf-merger",
-      badge: "Fast"
+      badge: "Fast",
+      category: "Organize & Edit"
     },
     {
       name: "PDF Splitter",
       desc: "Extract pages or split large PDFs into separate files.",
       icon: Scissors,
       link: "/tools/pdf-splitter",
-      badge: "Easy"
+      badge: "Easy",
+      category: "Organize & Edit"
     },
     {
       name: "Image to PDF",
       desc: "Convert JPG/PNG images into a single professional PDF.",
       icon: ImageIcon,
       link: "/tools/image-to-pdf",
-      badge: "Popular"
+      badge: "Popular",
+      category: "Convert"
     },
     {
       name: "PDF to High-Res Images",
       desc: "Convert each PDF page into high quality PNG/JPG images.",
       icon: FileText,
       link: "/tools/pdf-to-image",
-      badge: "HD Output"
+      badge: "HD Output",
+      category: "Convert"
     },
     {
       name: "PDF Compressor",
       desc: "Reduce PDF file size while maintaining optimum quality.",
       icon: FileArchive,
       link: "/tools/pdf-compressor",
-      badge: "Optimize"
+      badge: "Optimize",
+      category: "Optimize"
     },
     {
       name: "Word to PDF",
       desc: "Convert Word documents (.doc/.docx) to PDF format.",
       icon: FileType,
       link: "/tools/word-to-pdf",
-      badge: "Convert"
+      badge: "Convert",
+      category: "Convert"
     },
     {
       name: "Excel to PDF",
       desc: "Convert Excel spreadsheets (.xls/.xlsx) into clean PDF documents.",
       icon: FileSpreadsheet,
       link: "/tools/excel-to-pdf-converter",
-      badge: "Convert"
+      badge: "Convert",
+      category: "Convert"
     },
     {
       name: "PDF to Excel",
       desc: "Extract tables and structured data from PDF into editable Excel files.",
       icon: Table,
       link: "/tools/pdf-to-excel-converter",
-      badge: "Data"
+      badge: "Data",
+      category: "Convert"
     },
     {
       name: "Pages to PDF",
       desc: "Convert Apple Pages documents into universal PDF format seamlessly.",
       icon: FileText,
       link: "/tools/pages-to-pdf",
-      badge: "Mac/Apple"
+      badge: "Mac/Apple",
+      category: "Convert"
     },
     {
       name: "Protect PDF",
       desc: "Set strong password encryption to secure sensitive PDFs.",
       icon: Lock,
       link: "/tools/protect-pdf",
-      badge: "Secure"
+      badge: "Secure",
+      category: "Security"
     },
     {
       name: "Unlock PDF",
       desc: "Remove password, encryption, and security restrictions from PDF files.",
       icon: Unlock,
       link: "/tools/unlock-pdf",
-      badge: "Unlock"
+      badge: "Unlock",
+      category: "Security"
     },
     {
       name: "Organize PDF",
       desc: "Reorder, rotate, or re-arrange PDF pages effortlessly.",
       icon: Layers,
       link: "/tools/organize-pdf",
-      badge: "Organize"
+      badge: "Organize",
+      category: "Organize & Edit"
     },
     {
       name: "Remove PDF Pages",
       desc: "Delete unwanted pages directly from your PDF file.",
       icon: Trash2,
       link: "/tools/remove-pdf-pages",
-      badge: "Clean"
+      badge: "Clean",
+      category: "Organize & Edit"
     },
     {
       name: "PDF Editor",
       desc: "Annotate, draw, highlight, and edit content in PDF.",
       icon: Edit3,
       link: "/tools/pdf-editor",
-      badge: "Editor"
+      badge: "Editor",
+      category: "Organize & Edit"
     }
   ];
 
-  // Video Tools List
+  // Video Tools List with Category tags
   const videoTools = [
     {
       name: "MOV to MP4",
       desc: "Convert Apple MOV video files to standard MP4 format easily.",
       icon: Video,
       link: "/tools/mov-to-mp4",
-      badge: "Convert"
+      badge: "Convert",
+      category: "Convert"
     },
     {
       name: "MP4 to MOV",
       desc: "Convert MP4 videos into MOV format for editing software compatibility.",
       icon: Video,
       link: "/tools/mp4-to-mov",
-      badge: "Convert"
+      badge: "Convert",
+      category: "Convert"
     },
     {
       name: "Video Compressor",
       desc: "Compress video files locally without losing quality.",
       icon: Minimize2,
       link: "/tools/video-compressor",
-      badge: "Optimize"
+      badge: "Optimize",
+      category: "Compress"
     }
   ];
 
@@ -218,6 +248,11 @@ export default function Home() {
       a: "Yes! ILoveFiles is fully responsive for Mobile/Tablet devices. Once the page is loaded, most processing tools will function even without an active internet connection."
     }
   ];
+
+  // Category Filtering Logic
+  const filteredPdfTools = pdfTools.filter(tool => pdfTab === 'All' || tool.category === pdfTab);
+  const filteredImageTools = imageTools.filter(tool => imageTab === 'All' || tool.category === imageTab);
+  const filteredVideoTools = videoTools.filter(tool => videoTab === 'All' || tool.category === videoTab);
 
   // Structured Data Schema
   const webAppSchema = {
@@ -259,81 +294,11 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20">
-        
-        {/* HERO SECTION */}
-        <section className="text-center space-y-6 pt-8">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs sm:text-sm text-violet-600 dark:text-violet-300 border border-violet-500/30">
-            <Sparkles className="w-4 h-4 text-violet-500 dark:text-violet-400" />
-            <span>100% Free • No Registration Required • Runs Directly in Browser</span>
-          </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-20">
 
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-gray-900 dark:text-white max-w-4xl mx-auto leading-tight">
-            All-In-One <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 via-pink-600 to-indigo-600 dark:from-violet-400 dark:via-pink-400 dark:to-indigo-400">Free Image, PDF & Video Tools</span> Workspace
-          </h1>
-
-          <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg max-w-2xl mx-auto font-normal">
-            Process unlimited files locally without uploading to server. Compress, convert, merge, and edit instantly with zero limits.
-          </p>
-
-          <div className="flex justify-center gap-4 pt-4">
-            <a href="#tools" className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white font-semibold hover:opacity-90 transition-all shadow-lg shadow-violet-600/30 flex items-center gap-2">
-              <span>Explore All Free Tools</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
-        </section>
-
-        {/* TOOLS GRID SECTION */}
-        <section id="tools" className="space-y-12">
-          
-          {/* IMAGE TOOLS */}
-          <div className="space-y-6">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-pink-500/10 text-pink-600 dark:text-pink-400">
-                <ImageIcon className="w-6 h-6" />
-              </div>
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Image Processing Tools</h2>
-                <p className="text-sm font-normal text-gray-600 dark:text-gray-400">Super fast client-side image editing and format conversion</p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {imageTools.map((tool, idx) => {
-                const Icon = tool.icon;
-                return (
-                  <Link 
-                    key={idx} 
-                    href={tool.link} 
-                    className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/50 dark:hover:border-violet-500/50 shadow-sm hover:shadow-md dark:shadow-none transition-all flex flex-col justify-between group"
-                  >
-                    <div className="space-y-4">
-                      <div className="flex justify-between items-start">
-                        <div className="p-3 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform">
-                          <Icon className="w-6 h-6" />
-                        </div>
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 text-violet-700 dark:text-violet-300 border border-gray-200 dark:border-white/10">
-                          {tool.badge}
-                        </span>
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors">{tool.name}</h3>
-                        <p className="text-sm font-normal text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">{tool.desc}</p>
-                      </div>
-                    </div>
-                    <div className="mt-6 flex items-center gap-1 text-xs font-semibold text-violet-600 dark:text-violet-400 group-hover:translate-x-1 transition-transform">
-                      <span>Open Tool</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* PDF TOOLS */}
-          <div className="space-y-6 pt-6">
+        {/* 1. PDF UTILITY TOOLS (NOW TOP SECTION) */}
+        <section id="pdf-tools" className="space-y-6 pt-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
                 <FileText className="w-6 h-6" />
@@ -344,41 +309,124 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {pdfTools.map((tool, idx) => {
-                const Icon = tool.icon;
-                return (
-                  <Link 
-                    key={idx} 
-                    href={tool.link} 
-                    className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-indigo-500/50 dark:hover:border-indigo-500/50 shadow-sm hover:shadow-md dark:shadow-none transition-all flex flex-col justify-between group"
-                  >
-                    <div className="space-y-4">
-                      <div className="flex justify-between items-start">
-                        <div className="p-3 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform">
-                          <Icon className="w-6 h-6" />
-                        </div>
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 text-indigo-700 dark:text-indigo-300 border border-gray-200 dark:border-white/10">
-                          {tool.badge}
-                        </span>
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">{tool.name}</h3>
-                        <p className="text-sm font-normal text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">{tool.desc}</p>
-                      </div>
-                    </div>
-                    <div className="mt-6 flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform">
-                      <span>Open Tool</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </div>
-                  </Link>
-                );
-              })}
+            {/* PDF Filter Tabs */}
+            <div className="flex flex-wrap gap-1.5 p-1 bg-gray-100 dark:bg-white/5 rounded-xl border border-gray-200/80 dark:border-white/10 text-xs font-medium">
+              {['All', 'Organize & Edit', 'Convert', 'Optimize', 'Security'].map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setPdfTab(tab)}
+                  className={`px-3 py-1.5 rounded-lg transition-all ${
+                    pdfTab === tab
+                      ? 'bg-indigo-600 text-white shadow-sm font-semibold'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* VIDEO TOOLS */}
-          <div className="space-y-6 pt-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {filteredPdfTools.map((tool, idx) => {
+              const Icon = tool.icon;
+              return (
+                <Link 
+                  key={idx} 
+                  href={tool.link} 
+                  className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-indigo-500/50 dark:hover:border-indigo-500/50 shadow-sm hover:shadow-md dark:shadow-none transition-all flex flex-col justify-between group"
+                >
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-start">
+                      <div className="p-3 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform">
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 text-indigo-700 dark:text-indigo-300 border border-gray-200 dark:border-white/10">
+                        {tool.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300 transition-colors">{tool.name}</h3>
+                      <p className="text-sm font-normal text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">{tool.desc}</p>
+                    </div>
+                  </div>
+                  <div className="mt-6 flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform">
+                    <span>Open Tool</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 2. IMAGE PROCESSING TOOLS */}
+        <section id="image-tools" className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-pink-500/10 text-pink-600 dark:text-pink-400">
+                <ImageIcon className="w-6 h-6" />
+              </div>
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Image Processing Tools</h2>
+                <p className="text-sm font-normal text-gray-600 dark:text-gray-400">Super fast client-side image editing and format conversion</p>
+              </div>
+            </div>
+
+            {/* Image Filter Tabs */}
+            <div className="flex flex-wrap gap-1.5 p-1 bg-gray-100 dark:bg-white/5 rounded-xl border border-gray-200/80 dark:border-white/10 text-xs font-medium">
+              {['All', 'Compress & Resize', 'Convert', 'AI & Privacy'].map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setImageTab(tab)}
+                  className={`px-3 py-1.5 rounded-lg transition-all ${
+                    imageTab === tab
+                      ? 'bg-pink-600 text-white shadow-sm font-semibold'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {filteredImageTools.map((tool, idx) => {
+              const Icon = tool.icon;
+              return (
+                <Link 
+                  key={idx} 
+                  href={tool.link} 
+                  className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/50 dark:hover:border-violet-500/50 shadow-sm hover:shadow-md dark:shadow-none transition-all flex flex-col justify-between group"
+                >
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-start">
+                      <div className="p-3 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 group-hover:scale-110 transition-transform">
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 text-violet-700 dark:text-violet-300 border border-gray-200 dark:border-white/10">
+                        {tool.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-300 transition-colors">{tool.name}</h3>
+                      <p className="text-sm font-normal text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">{tool.desc}</p>
+                    </div>
+                  </div>
+                  <div className="mt-6 flex items-center gap-1 text-xs font-semibold text-violet-600 dark:text-violet-400 group-hover:translate-x-1 transition-transform">
+                    <span>Open Tool</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 3. VIDEO PROCESSING TOOLS */}
+        <section id="video-tools" className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                 <Video className="w-6 h-6" />
@@ -389,42 +437,58 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {videoTools.map((tool, idx) => {
-                const Icon = tool.icon;
-                return (
-                  <Link 
-                    key={idx} 
-                    href={tool.link} 
-                    className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 shadow-sm hover:shadow-md dark:shadow-none transition-all flex flex-col justify-between group"
-                  >
-                    <div className="space-y-4">
-                      <div className="flex justify-between items-start">
-                        <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform">
-                          <Icon className="w-6 h-6" />
-                        </div>
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 text-emerald-700 dark:text-emerald-300 border border-gray-200 dark:border-white/10">
-                          {tool.badge}
-                        </span>
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">{tool.name}</h3>
-                        <p className="text-sm font-normal text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">{tool.desc}</p>
-                      </div>
-                    </div>
-                    <div className="mt-6 flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 group-hover:translate-x-1 transition-transform">
-                      <span>Open Tool</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </div>
-                  </Link>
-                );
-              })}
+            {/* Video Filter Tabs */}
+            <div className="flex flex-wrap gap-1.5 p-1 bg-gray-100 dark:bg-white/5 rounded-xl border border-gray-200/80 dark:border-white/10 text-xs font-medium">
+              {['All', 'Convert', 'Compress'].map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setVideoTab(tab)}
+                  className={`px-3 py-1.5 rounded-lg transition-all ${
+                    videoTab === tab
+                      ? 'bg-emerald-600 text-white shadow-sm font-semibold'
+                      : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
             </div>
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {filteredVideoTools.map((tool, idx) => {
+              const Icon = tool.icon;
+              return (
+                <Link 
+                  key={idx} 
+                  href={tool.link} 
+                  className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 shadow-sm hover:shadow-md dark:shadow-none transition-all flex flex-col justify-between group"
+                >
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-start">
+                      <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform">
+                        <Icon className="w-6 h-6" />
+                      </div>
+                      <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 text-emerald-700 dark:text-emerald-300 border border-gray-200 dark:border-white/10">
+                        {tool.badge}
+                      </span>
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-300 transition-colors">{tool.name}</h3>
+                      <p className="text-sm font-normal text-gray-600 dark:text-gray-400 mt-2 line-clamp-2 leading-relaxed">{tool.desc}</p>
+                    </div>
+                  </div>
+                  <div className="mt-6 flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 group-hover:translate-x-1 transition-transform">
+                    <span>Open Tool</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </section>
 
-        {/* IMPROVED FEATURES SECTION */}
+        {/* 4. WHY CHOOSE I LOVE FILES SECTION */}
         <section className="pt-16 border-t border-gray-200 dark:border-white/10 space-y-12">
           <div className="text-center space-y-4 max-w-3xl mx-auto">
             <span className="text-xs font-bold uppercase tracking-widest text-violet-600 dark:text-violet-400 bg-violet-500/10 px-3 py-1 rounded-full">
@@ -443,9 +507,9 @@ export default function Home() {
               <div className="p-4 w-fit rounded-2xl bg-violet-500/10 text-violet-600 dark:text-violet-400 mb-6 group-hover:scale-110 transition-transform">
                 <LockKeyhole className="w-7 h-7" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Zero Server Uploads</h3>
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Your Files Stay With You</h3>
               <p className="text-sm font-normal text-gray-600 dark:text-gray-400 leading-relaxed">
-                Your financial reports, passport photos, and sensitive PDFs never leave your hardware. Everything runs within local browser RAM.
+                Most tools run entirely in your browser, so bank statements, ID photos and private PDFs never leave your device. The few tools that need a server delete your file right after conversion.
               </p>
             </div>
 
@@ -471,7 +535,30 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ACCORDION FAQ SECTION */}
+        {/* 5. HERO / WORKSPACE BANNER SECTION (SHIFTED BELOW WHY CHOOSE) */}
+        <section className="text-center space-y-6 py-12 px-6 rounded-3xl bg-gradient-to-b from-violet-500/5 via-pink-500/5 to-transparent border border-gray-200/80 dark:border-white/5">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-card text-xs sm:text-sm text-violet-600 dark:text-violet-300 border border-violet-500/30">
+            <Sparkles className="w-4 h-4 text-violet-500 dark:text-violet-400" />
+            <span>100% Free • No Registration Required • Runs Directly in Browser</span>
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white max-w-4xl mx-auto leading-tight">
+            All-In-One <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 via-pink-600 to-indigo-600 dark:from-violet-400 dark:via-pink-400 dark:to-indigo-400">Free Image, PDF & Video Tools</span> Workspace
+          </h1>
+
+          <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg max-w-2xl mx-auto font-normal">
+            Compress, convert, merge and edit PDFs, images and videos for free. Most tools run right in your browser, with no sign-up and no watermark.
+          </p>
+
+          <div className="flex justify-center gap-4 pt-4">
+            <a href="#pdf-tools" className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white font-semibold hover:opacity-90 transition-all shadow-lg shadow-violet-600/30 flex items-center gap-2">
+              <span>Explore All Free Tools</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </section>
+
+        {/* 6. ACCORDION FAQ SECTION */}
         <section className="space-y-8 max-w-4xl mx-auto pt-4">
           <div className="text-center space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">

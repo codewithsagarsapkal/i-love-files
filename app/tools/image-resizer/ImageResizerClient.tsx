@@ -271,10 +271,6 @@ export default function ImageResizerClient() {
       a: "No. Our pixel image resizer uses modern browser canvas rendering algorithms to maintain high color accuracy, clarity, and resolution balance without blurring your photos."
     },
     {
-      q: "Why choose ILoveFiles over Adobe image resizer or Pi7 image resizer?",
-      a: "Unlike traditional converters or pi7/ip7 image resizers that upload files to slow server queues, ILoveFiles processes everything 100% locally inside your web browser. It is faster, free, unlimited, and totally private."
-    },
-    {
       q: "Are my uploaded photos safe and private?",
       a: "Yes, 100% private and secure. Your images are never transmitted to any cloud server or third-party database. All processing happens entirely within your device browser memory."
     }

@@ -121,45 +121,29 @@ export default function URLToImageClient() {
 
   const faqs = [
     {
-    q: "How does the HTML to Image converter work?",
-    a: "Our tool parses the DOM structure of your inserted URL or raw HTML template directly inside your web browser, rendering all styles, fonts, and images into a high-fidelity visual canvas before exporting it as a downloadable PNG, JPG, or WebP file."
-  },
-  {
-    q: "Is my data and URL content secure while converting?",
-    a: "Yes, absolutely. All processing is executed completely client-side in your local browser environment. We do not store, log, or transmit your input code, URLs, or generated images to any external databases."
-  },
-  {
-    q: "Can I capture the entire webpage from top to bottom?",
-    a: "Yes! Unlike standard browser screenshot shortcuts that get cut off at the fold, our tool captures the full scrollable height of the webpage, ensuring you get a seamless image from header to footer without awkward cropping."
-  },
-  {
-    q: "Which image format should I choose: PNG, JPG, or WebP?",
-    a: "Choose PNG if you need lossless quality and sharp text clarity. Choose JPG for smaller file sizes when sharing quickly. Choose WebP if you want modern compression with optimal balance between quality and performance."
-  },
-  {
-    q: "Do I need to install any software or browser extensions?",
-    a: "No installation is required whatsoever. This is a fully web-based utility accessible instantly from Google Chrome, Safari, Firefox, Edge, or any mobile browser."
-  },
-  {
-    q: "Can I use this tool on my smartphone or tablet?",
-    a: "Yes, our converter is fully responsive and optimized for mobile devices, tablets, and desktop computers, allowing you to capture webpage screenshots on the go."
-  },
-  {
-    q: "Are there any file size or webpage length limits?",
-    a: "The tool is engineered to handle standard web layouts and deep scrolling pages smoothly. However, extremely heavy web pages with massive embedded multimedia files may depend on your local browser memory."
-  },
-  {
-    q: "Is this HTML to Image converter completely free to use?",
-    a: "Yes, the tool is 100% free with no hidden subscription fees, watermark overlays, or daily conversion caps."
-  },
-  {
-    q: "Why do some external websites fail to render in URL capture?",
-    a: "Some external websites implement strict CORS (Cross-Origin Resource Sharing) security policies or server-side bot blockers that restrict third-party frame embedding. For such sites, copying the raw HTML/CSS snippet directly provides a reliable workaround."
-  },
-  {
-    q: "How can this tool help me with Google AdSense approval?",
-    a: "By pairing our interactive utility tool with extensive, high-value descriptive text, guides, and FAQs, your webpage provides deep contextual value to visitors, preventing 'Low Value Content' flags during automated reviews."
-  }
+      q: "How does this tool work?",
+      a: "Paste the address of a public webpage. A screenshot service opens the page in a real browser, captures it at the width you choose, and sends the image back so you can download it as PNG, JPG or WebP."
+    },
+    {
+      q: "Is the webpage address sent anywhere?",
+      a: "Yes. To capture the page, the URL is sent to the screenshot service (Microlink), which loads the page from its servers. Only use addresses of public pages. Pages behind a login, and private links with tokens in them, should not be captured here."
+    },
+    {
+      q: "Can I capture the entire webpage from top to bottom?",
+      a: "Yes. Turn on full-page mode and the whole scrollable page is captured, not just the part visible on screen."
+    },
+    {
+      q: "Which image format should I choose?",
+      a: "PNG keeps text sharpest and is best for documentation and UI screenshots. JPG gives smaller files for sharing. WebP is smaller still and works in all modern browsers."
+    },
+    {
+      q: "Why do some websites fail to capture?",
+      a: "Some sites block automated browsers, show a cookie or login wall, or load content only after you scroll or click. Those pages may come out blank or incomplete."
+    },
+    {
+      q: "Is it free?",
+      a: "Yes, with no watermark and no sign-up. The screenshot service has a fair-use limit, so if many captures are made in a short time you may need to wait a little before trying again."
+    }
   ];
 
   return (
@@ -403,52 +387,52 @@ export default function URLToImageClient() {
         {/* 4 Feature Boxes (Centered headings & descriptions as per style) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto pt-4">
           <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center shadow-sm">
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white">100% Client-Side Privacy</h3>
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white">Public pages only</h3>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
-              Your HTML code, URLs, and rendered webpage captures are processed securely inside your browser. No private data, login tokens, or sensitive documents are ever stored on external servers, ensuring absolute confidentiality for developers and enterprises.
+              The page is loaded by a screenshot service, not by your own browser, so it sees the page the way a logged-out visitor would. Use it for public pages, not for anything behind a login.
             </p>
           </div>
 
           <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center shadow-sm">
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white">Lightning-Fast Rendering</h3>
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white">Full-page capture</h3>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
-              Leverage high-performance DOM parsing technology to generate full-page screenshots in seconds. Whether you are exporting complex landing pages, Tailwind CSS layouts, or documentation sites, rendering speed remains unmatched.
+              Most pages are captured in a few seconds, including the full scrollable height when full-page mode is on.
             </p>
           </div>
 
           <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center shadow-sm">
             <h3 className="text-xl font-bold text-gray-900 dark:text-white">Multiple Image Formats</h3>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
-              Export your captured web assets into universally supported formats including high-res PNG for lossless visual quality, lightweight JPG for quick sharing, and modern WebP for optimized web performance and reduced file sizes.
+              Download the capture as PNG for sharp text, JPG for small files, or WebP for the smallest size.
             </p>
           </div>
 
           <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center shadow-sm">
             <h3 className="text-xl font-bold text-gray-900 dark:text-white">Zero Installation Required</h3>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
-              No need to install bulky software, browser extensions, or command-line developer packages. Access this robust HTML to image converter directly from any desktop, tablet, or mobile browser with zero friction.
+              Works from any browser on a computer or phone. No extension or app to install.
             </p>
           </div>
         </div>
 
-        {/* Detailed Guide / Content Section for AdSense Value */}
+        {/* How to use */}
         <div className="max-w-6xl mx-auto space-y-12 pt-6">
           
           <div className="text-center space-y-4">
             <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-              How to Use the HTML & Webpage to Image Converter
+              How to take a screenshot of a webpage
             </h3>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
-              Follow these simple steps to transform any live URL or raw HTML template into a crystal-clear image asset within seconds.
+              Three steps, usually done in a few seconds.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 text-center shadow-sm">
               <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-300 font-bold">1</span>
-              <h4 className="text-lg font-bold text-gray-900 dark:text-white">Input Source</h4>
+              <h4 className="text-lg font-bold text-gray-900 dark:text-white">Paste the URL</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
-                Paste the target webpage URL or insert your custom HTML/CSS code snippet directly into the converter input field.
+                Paste the full address of the page, for example https://example.com.
               </p>
             </div>
 
@@ -456,7 +440,7 @@ export default function URLToImageClient() {
               <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-300 font-bold">2</span>
               <h4 className="text-lg font-bold text-gray-900 dark:text-white">Configure Settings</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
-                Select your preferred output format (PNG, JPG, or WebP) and adjust device viewport dimensions or scale factors if needed.
+                Pick the image format and the screen width (desktop, tablet or phone), and turn full-page mode on or off.
               </p>
             </div>
 
@@ -464,7 +448,7 @@ export default function URLToImageClient() {
               <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-violet-100 dark:bg-violet-900/40 text-violet-600 dark:text-violet-300 font-bold">3</span>
               <h4 className="text-lg font-bold text-gray-900 dark:text-white">Download Image</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed">
-                Click convert to instantly render the preview and download your high-resolution full-page screenshot to your device.
+                Press Capture, check the preview, then download the image.
               </p>
             </div>
           </div>

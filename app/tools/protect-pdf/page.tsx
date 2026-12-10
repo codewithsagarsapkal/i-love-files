@@ -30,26 +30,18 @@ export default function ProtectPdfPage() {
       },
       {
         '@type': 'Question',
-        name: 'Can I protect PDF from editing and copying without password leak?',
+        name: 'Is my PDF or password uploaded anywhere?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes! Our tool encrypts the PDF document locally in your browser. It protects PDF from copying and editing while ensuring your password and content never touch external servers.',
+          text: 'No. The PDF is encrypted inside your browser, so neither the file nor the password is sent to a server.',
         },
       },
       {
         '@type': 'Question',
-        name: 'How does this compare to Adobe Acrobat password protect PDF or iLovePDF protect PDF?',
+        name: 'Can I remove the password later?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Unlike cloud-based solutions like iLovePDF or Adobe Acrobat, our browser-native protector PDF tool encrypts files locally, offering faster speeds and complete data privacy.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can I convert protected PDF to unprotected or remove password protect PDF later?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'To unpassword protect PDF or convert protected PDF to unprotected, you must enter the original protected PDF password using a PDF protection remover tool. Performing protected PDF unlock without password is restricted due to standard AES security.',
+          text: 'Yes, as long as you know the password. Open the Unlock PDF tool, enter the password once, and download a copy without it. If the password is lost, the file cannot be opened, so keep it somewhere safe.',
         },
       },
     ],

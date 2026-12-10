@@ -72,7 +72,7 @@ export default function MOVToMP4Page() {
             name: 'Is converting MOV to MP4 on iLoveFiles completely free?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes! Our MOV to MP4 converter is 100% free with no watermarks, no file size caps, and no registration required.',
+              text: 'Yes! Our MOV to MP4 converter is 100% free with no watermarks and no registration required. Videos up to about 1.8 GB are supported.',
             },
           },
           {
@@ -121,7 +121,7 @@ export default function MOVToMP4Page() {
             name: 'Is there any file size limit for converting MOV files?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'There are no strict file size caps because the processing relies directly on your device memory rather than remote cloud server limits.',
+              text: 'Videos up to about 1.8 GB can be converted. The conversion runs in your browser, so the limit comes from your device memory rather than an upload cap. If the video already uses H.264, the conversion finishes in seconds without any quality loss.',
             },
           },
           {

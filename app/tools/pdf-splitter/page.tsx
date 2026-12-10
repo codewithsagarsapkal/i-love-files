@@ -4,13 +4,6 @@ import SplitPdfClient from './SplitPdfClient';
 export const metadata = {
   title: 'Free PDF Splitter online',
   description: 'Split PDF files online free with iLoveFiles. Extract specific PDF pages, separate PDF file pages into individual documents or ZIP, fast and 100% secure.',
-  keywords: [
-    'pdf split', 'pdf split online', 'pdf split pages', 'pdf split online free',
-    'pdf split and merge', 'pdf split i love pdf', 'pdf split free', 'pdf split pages online',
-    'pdf split file', 'i love pdf split', 'ilovepdf pdf split', 'adobe pdf split',
-    'pdf splitter', 'pdf splitter free', 'pdf splitter online', 'pdf page split',
-    'pdf file split', 'pdf file split online', 'pdf splitter online free', 'pdfs split'
-  ],
   alternates: {
     canonical: 'https://ilovefiles.in/tools/pdf-splitter',
   },

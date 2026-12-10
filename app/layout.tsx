@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s - iLoveFiles",
   },
   description:
-    "Convert, compress, merge, split, and edit PDF & image files directly in your browser. 100% secure, ultra-fast client-side processing without uploading files to servers.",
+    "Convert, compress, merge, split, and edit PDF & image files directly in your browser. Most tools run right in your browser, so your files stay on your device. Free, no sign-up, no watermark.",
   keywords: [
     "I Love Files",
     "ilovefiles",

@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     'mac pages to pdf'
   ],
   alternates: {
-    canonical: 'https://ilovefiles.com/pages-to-pdf',
+    canonical: 'https://ilovefiles.in/tools/pages-to-pdf',
   },
   openGraph: {
     title: 'Pages to PDF Converter - Free & Instant | ILoveFiles',
     description: 'Convert Apple Pages documents to PDF directly in your browser. Fast, free, and completely private.',
-    url: 'https://ilovefiles.com/pages-to-pdf',
+    url: 'https://ilovefiles.in/tools/pages-to-pdf',
     siteName: 'ILoveFiles',
     type: 'website',
   },
@@ -34,7 +34,7 @@ export default function PagesToPdfPage() {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name: 'Pages to PDF Converter',
-    url: 'https://ilovefiles.com/pages-to-pdf',
+    url: 'https://ilovefiles.in/tools/pages-to-pdf',
     description: 'Convert Apple Pages (.pages) documents to PDF format online for free without uploading files to any server.',
     applicationCategory: 'UtilityApplication',
     operatingSystem: 'All',

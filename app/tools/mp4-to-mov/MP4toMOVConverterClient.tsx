@@ -8,6 +8,7 @@ import {
   Shield, Clock, HelpCircle, Sliders, ChevronDown, Film, Volume2, VolumeX, FileVideo
 } from 'lucide-react';
 import AdBanner from '@/components/AdBanner';
+import { convertVideo } from '@/lib/videoConvert';
 
 // 🔴 APNI ADSENSE SLOT IDs YAHA ADD KAREIN
 const AD_SLOTS = {
@@ -28,6 +29,7 @@ interface VideoFileItem {
   convertedSize?: number;
   status: 'idle' | 'processing' | 'done' | 'error';
   progress: number;
+  error?: string;
 }
 
 export default function MP4toMOVConverterClient() {
@@ -85,45 +87,42 @@ export default function MP4toMOVConverterClient() {
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
-  // Simulated MOV Transcoding Logic (In production: hook with FFmpeg.WASM)
+  // Real conversion with ffmpeg.wasm (see lib/videoConvert.ts)
   const handleProcessVideos = async () => {
     if (files.length === 0 || isProcessing) return;
     setIsProcessing(true);
-    setLoadingText('Initializing MOV Container...');
 
-    for (let i = 0; i < files.length; i++) {
-      const item = files[i];
-      setLoadingText(`Packaging ${item.name} into MOV container...`);
-
+    const queue = files.filter((f) => f.status !== 'done' || hasSettingsChanged);
+    for (const item of queue) {
       setFiles((prev) =>
-        prev.map((f) => (f.id === item.id ? { ...f, status: 'processing', progress: 35 } : f))
+        prev.map((f) => (f.id === item.id ? { ...f, status: 'processing', progress: 0, error: undefined } : f))
       );
 
-      await new Promise((res) => setTimeout(res, 1100));
+      try {
+        const { blob } = await convertVideo(item.file, {
+          target: 'mov',
+          resolution,
+          quality,
+          mute: muteAudio,
+          onStatus: (text) => setLoadingText(`${item.name}: ${text}`),
+          onProgress: (p) =>
+            setFiles((prev) => prev.map((f) => (f.id === item.id ? { ...f, progress: p } : f))),
+        });
 
-      setFiles((prev) =>
-        prev.map((f) => (f.id === item.id ? { ...f, progress: 85 } : f))
-      );
-
-      await new Promise((res) => setTimeout(res, 700));
-
-      const convertedBlob = new Blob([item.file], { type: 'video/quicktime' });
-      const convertedUrl = URL.createObjectURL(convertedBlob);
-
-      setFiles((prev) =>
-        prev.map((f) =>
-          f.id === item.id
-            ? {
-                ...f,
-                status: 'done',
-                progress: 100,
-                convertedUrl,
-                convertedBlob,
-                convertedSize: Math.round(item.size * 1.05), // Typical MOV container size factor
-              }
-            : f
-        )
-      );
+        const convertedUrl = URL.createObjectURL(blob);
+        setFiles((prev) =>
+          prev.map((f) => {
+            if (f.id !== item.id) return f;
+            if (f.convertedUrl) URL.revokeObjectURL(f.convertedUrl);
+            return { ...f, status: 'done', progress: 100, convertedUrl, convertedBlob: blob, convertedSize: blob.size };
+          })
+        );
+      } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Conversion failed.';
+        setFiles((prev) =>
+          prev.map((f) => (f.id === item.id ? { ...f, status: 'error', progress: 0, error: message } : f))
+        );
+      }
     }
 
     setIsProcessing(false);
@@ -427,6 +426,19 @@ export default function MP4toMOVConverterClient() {
                       )}
                     </div>
                   </div>
+
+                  {item.status === 'processing' && (
+                    <div className="space-y-1">
+                      <div className="h-1.5 w-full rounded-full bg-gray-200 dark:bg-white/10 overflow-hidden">
+                        <div className="h-full bg-violet-600 transition-all" style={{ width: `${item.progress}%` }} />
+                      </div>
+                      <p className="text-[11px] text-gray-500 dark:text-gray-400">Converting... {item.progress}%</p>
+                    </div>
+                  )}
+
+                  {item.status === 'error' && item.error && (
+                    <p className="text-[11px] text-red-600 dark:text-red-400 font-medium">{item.error}</p>
+                  )}
 
                   {item.status === 'done' && item.convertedUrl && (
                     <a

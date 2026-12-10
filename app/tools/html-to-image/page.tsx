@@ -1,129 +1,64 @@
 import { Metadata } from 'next';
 import HtmlToImageClient from './HtmlToImageClient';
 
+const TOOL_URL = 'https://ilovefiles.in/tools/html-to-image';
+
 export const metadata: Metadata = {
-  title: 'Free HTML to Image Converter Online',
+  title: 'Free Webpage to Image - Full-Page Screenshot Online',
   description:
-    'Free online HTML and Webpage to Image converter. Easily convert HTML code, CSS, SVG, and live web pages into high-quality PNG, JPEG, or WebP images. Fast, secure, and browser-based full-page screenshot generator.',
-  keywords: [
-    'html to image',
-    'html to image converter',
-    'html to image converter online',
-    'html to image online',
-    'html to image converter free',
-    'html to image generator',
-    'html to image free',
-    'convert html to image',
-    'html code to image converter',
-    'html code to image',
-    'html css to image',
-    'html file to image',
-    'html link to image',
-    'html convert to image',
-    'html css to image converter',
-    'webpage screenshot generator',
-    'full page screenshot online',
-  ],
+    'Take a full-page screenshot of any public webpage and download it as PNG, JPG or WebP. Free, no sign-up, no watermark.',
   alternates: {
-    canonical: 'https://technosagar.in/tools/html-to-image',
+    canonical: TOOL_URL,
   },
   openGraph: {
-    title: 'Free HTML to Image Converter Online - iLoveFiles',
-    description:
-      'Convert HTML code and live web pages to high-resolution full-page images instantly in your browser. Supports PNG, JPEG, and WebP.',
-    url: 'https://technosagar.in/tools/html-to-image',
+    title: 'Free Webpage to Image - Full-Page Screenshot Online - iLoveFiles',
+    description: 'Paste a URL and get a full-page screenshot as PNG, JPG or WebP.',
+    url: TOOL_URL,
     type: 'website',
   },
 };
 
-export default function HtmlToImagePage() {
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'How does the HTML to Image converter work?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Our tool parses the DOM structure of your inserted URL or raw HTML template directly inside your web browser, rendering all styles, fonts, and images into a high-fidelity visual canvas before exporting it as a downloadable PNG, JPG, or WebP file.',
-        },
+// FAQ structured data must match the FAQ shown on the page (HtmlToImageClient.tsx).
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How does this tool work?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Paste the address of a public webpage. A screenshot service opens the page in a real browser, captures it at the width you choose, and sends the image back so you can download it as PNG, JPG or WebP.',
       },
-      {
-        '@type': 'Question',
-        name: 'Is my data and URL content secure while converting?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes, absolutely. All processing is executed completely client-side in your local browser environment. We do not store, log, or transmit your input code, URLs, or generated images to any external databases.',
-        },
+    },
+    {
+      '@type': 'Question',
+      name: 'Is the webpage address sent anywhere?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. To capture the page, the URL is sent to the screenshot service (Microlink), which loads the page from its servers. Only use addresses of public pages. Pages behind a login, and private links with tokens in them, should not be captured here.',
       },
-      {
-        '@type': 'Question',
-        name: 'Can I capture the entire webpage from top to bottom?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes! Unlike standard browser screenshot shortcuts that get cut off at the fold, our tool captures the full scrollable height of the webpage, ensuring you get a seamless image from header to footer without awkward cropping.',
-        },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can I capture the entire webpage from top to bottom?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Turn on full-page mode and the whole scrollable page is captured, not just the part visible on screen.',
       },
-      {
-        '@type': 'Question',
-        name: 'Which image format should I choose: PNG, JPG, or WebP?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Choose PNG if you need lossless quality and sharp text clarity. Choose JPG for smaller file sizes when sharing quickly. Choose WebP if you want modern compression with optimal balance between quality and performance.',
-        },
+    },
+    {
+      '@type': 'Question',
+      name: 'Why do some websites fail to capture?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Some sites block automated browsers, show a cookie or login wall, or load content only after you scroll or click. Those pages may come out blank or incomplete.',
       },
-      {
-        '@type': 'Question',
-        name: 'Do I need to install any software or browser extensions?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'No installation is required whatsoever. This is a fully web-based utility accessible instantly from Google Chrome, Safari, Firefox, Edge, or any mobile browser.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can I use this tool on my smartphone or tablet?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes, our converter is fully responsive and optimized for mobile devices, tablets, and desktop computers, allowing you to capture webpage screenshots on the go.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Are there any file size or webpage length limits?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'The tool is engineered to handle standard web layouts and deep scrolling pages smoothly. However, extremely heavy web pages with massive embedded multimedia files may depend on your local browser memory.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Is this HTML to Image converter completely free to use?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes, the tool is 100% free with no hidden subscription fees, watermark overlays, or daily conversion caps.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Why do some external websites fail to render in URL capture?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Some external websites implement strict CORS (Cross-Origin Resource Sharing) security policies or server-side bot blockers that restrict third-party frame embedding. For such sites, copying the raw HTML/CSS snippet directly provides a reliable workaround.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How can this tool help me with Google AdSense approval?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'By pairing our interactive utility tool with extensive, high-value descriptive text, guides, and FAQs, your webpage provides deep contextual value to visitors, preventing "Low Value Content" flags during automated reviews.',
-        },
-      },
-    ],
-  };
+    },
+  ],
+};
 
+export default function HtmlToImagePage() {
   return (
     <>
       <script

@@ -8,7 +8,7 @@ const PAGE_URL = `${SITE_URL}${PAGE_PATH}`;
 export const metadata: Metadata = {
   title: 'Free PDF Editor Online',
   description:
-    'Edit PDF files online for free. Add text, images, shapes, emojis, draw freehand, and adjust positions effortlessly. The best privacy-focused alternative to Sejda, Canva, and iLovePDF.',
+    'Edit PDF files online for free. Add text, images, shapes, emojis, draw freehand, and adjust positions effortlessly. No sign-up, no watermark.',
   keywords: [
     'free pdf editor',
     'edit pdf online',
@@ -79,14 +79,6 @@ export default function EditPdfPage() {
             acceptedAnswer: {
               '@type': 'Answer',
               text: `Simply open ${PAGE_URL} on your iPhone Safari or mobile browser, upload your PDF document, edit text online, add annotations, and tap download—no app installation needed.`,
-            },
-          },
-          {
-            '@type': 'Question',
-            name: 'Is this free PDF editor safe to use compared to Sejda or Adobe?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes! Unlike Sejda or Adobe edit PDF tools that upload files to server clouds, our editing tool processes everything client-side inside your browser for 100% data privacy.',
             },
           },
           {

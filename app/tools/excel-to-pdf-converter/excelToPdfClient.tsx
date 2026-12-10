@@ -8,8 +8,6 @@ import {
   FileSpreadsheet, Sliders, Eye, Loader2
 } from 'lucide-react';
 import * as XLSX from 'xlsx-js-style';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
 import JSZip from 'jszip';
 import AdBanner from '@/components/AdBanner';
 
@@ -20,6 +18,9 @@ const AD_SLOTS = {
 };
 
 const SHOW_ADS = false; // Production live karne par true karein
+
+// 🔴 Backend Render URL
+const BACKEND_CONVERT_URL = 'https://ilovefiles-backend.onrender.com/convert';
 
 interface ProcessedPdfResult {
   blob: Blob;
@@ -69,7 +70,6 @@ export default function ExcelToPdfClient() {
     for (const file of selectedFiles) {
       try {
         const buffer = await file.arrayBuffer();
-        // Preserving cell styles & colors from worksheet
         const workbook = XLSX.read(buffer, { type: 'array', cellStyles: true });
         
         validItems.push({
@@ -119,110 +119,22 @@ export default function ExcelToPdfClient() {
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
-  // Convert Hex / RGB color string to RGB Array
-  const parseHexOrColor = (colorStr: string): [number, number, number] | null => {
-    if (!colorStr) return null;
-    let cleanHex = colorStr.replace('#', '');
-    if (cleanHex.length === 8) cleanHex = cleanHex.substring(2); // Strip Alpha channel if present
-    if (cleanHex.length === 6) {
-      const r = parseInt(cleanHex.substring(0, 2), 16);
-      const g = parseInt(cleanHex.substring(2, 4), 16);
-      const b = parseInt(cleanHex.substring(4, 6), 16);
-      if (!isNaN(r) && !isNaN(g) && !isNaN(b)) return [r, g, b];
+  // Render Backend Server Call for High-Quality LibreOffice Conversion
+  const convertExcelToPdfServer = async (item: ExcelFileItem): Promise<Blob> => {
+    const formData = new FormData();
+    formData.append('file', item.file);
+
+    const response = await fetch(BACKEND_CONVERT_URL, {
+      method: 'POST',
+      body: formData,
+    });
+
+    if (!response.ok) {
+      throw new Error(`Server error: ${response.statusText}`);
     }
-    return null;
+
+    return await response.blob();
   };
-
-  // Fixed Conversion Function
-const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
-  if (!item.workbook) throw new Error('Workbook missing');
-
-  const doc = new jsPDF({
-    orientation: orientation,
-    unit: 'pt',
-    format: pageSize
-  });
-
-  const sheetsToConvert = item.selectedSheet === 'all' 
-    ? item.sheetNames 
-    : [item.selectedSheet];
-
-  let isFirstPage = true;
-
-  sheetsToConvert.forEach((sheetName) => {
-    const worksheet = item.workbook!.Sheets[sheetName];
-    if (!worksheet) return;
-
-    // defval: '' se blank cells undefined nahi honge
-    const rawData: any[][] = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
-
-    if (rawData && rawData.length > 0) {
-      if (!isFirstPage) {
-        doc.addPage();
-      }
-      isFirstPage = false;
-
-      const head = rawData[0] ? [rawData[0].map(cell => String(cell ?? ''))] : [];
-      const body = rawData.slice(1).map(row => row.map(cell => String(cell ?? '')));
-
-      autoTable(doc, {
-        head: head,
-        body: body,
-        startY: 40,
-        margin: { top: 45, right: 25, bottom: 30, left: 25 },
-        theme: 'grid',
-        horizontalPageBreak: true, // Wide tables ko auto break karega
-        styles: { 
-          fontSize: 8, 
-          cellPadding: 4, 
-          overflow: 'linebreak',
-          textColor: [30, 41, 59],
-          lineColor: [226, 232, 240]
-        },
-        headStyles: { 
-          fillColor: [241, 245, 249], 
-          textColor: [15, 23, 42], 
-          fontStyle: 'bold' 
-        },
-        // Har page par Header Re-draw hoga
-        didDrawPage: (data) => {
-          doc.setFontSize(10);
-          doc.setTextColor(71, 85, 105);
-          doc.text(`Sheet: ${sheetName}`, 25, 25);
-        },
-        didParseCell: (data) => {
-          const rowIdx = data.row.index + (data.section === 'body' ? 1 : 0);
-          const colIdx = data.column.index;
-          const cellAddress = XLSX.utils.encode_cell({ r: rowIdx, c: colIdx });
-          const cell = worksheet[cellAddress];
-
-          if (cell && cell.s) {
-            // Background fill extraction
-            if (cell.s.fill && cell.s.fill.fgColor) {
-              const fg = cell.s.fill.fgColor;
-              const rgb = fg.rgb ? parseHexOrColor(fg.rgb) : null;
-              if (rgb) data.cell.styles.fillColor = rgb;
-            }
-
-            // Font color extraction
-            if (cell.s.font && cell.s.font.color) {
-              const fontColor = cell.s.font.color;
-              const rgb = fontColor.rgb ? parseHexOrColor(fontColor.rgb) : null;
-              if (rgb) data.cell.styles.textColor = rgb;
-            }
-
-            // Font weight
-            if (cell.s.font && cell.s.font.bold) {
-              data.cell.styles.fontStyle = 'bold';
-            }
-          }
-        }
-      });
-    }
-  });
-
-  return doc.output('blob');
-};
 
   // Global Convert All with Loading & Progress Animation
   const handleConvertAll = async () => {
@@ -230,9 +142,7 @@ const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
 
     setIsProcessing(true);
     setProcessingProgress(10);
-    setLoadingText('Parsing Excel sheets & colors...');
-
-    await new Promise(res => setTimeout(res, 200));
+    setLoadingText('Connecting to LibreOffice conversion server...');
 
     try {
       const updatedFiles: ExcelFileItem[] = [];
@@ -240,12 +150,10 @@ const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
 
       for (let i = 0; i < total; i++) {
         const item = files[i];
-        setLoadingText(`Converting (${i + 1}/${total}): ${item.name}`);
-        setProcessingProgress(Math.round(((i + 0.5) / total) * 100));
-        
-        await new Promise(res => setTimeout(res, 150)); // Animation delay
+        setLoadingText(`Converting (${i + 1}/${total}): ${item.name} with LibreOffice...`);
+        setProcessingProgress(Math.round(((i + 0.3) / total) * 100));
 
-        const blob = convertExcelToPdfBlob(item);
+        const blob = await convertExcelToPdfServer(item);
         const baseName = item.name.substring(0, item.name.lastIndexOf('.')) || item.name;
 
         updatedFiles.push({
@@ -257,10 +165,11 @@ const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
       }
 
       setFiles(updatedFiles);
-      setLoadingText('Conversion complete! Ready to download.');
+      setLoadingText('Conversion complete! High-quality PDF ready.');
       await new Promise(res => setTimeout(res, 300));
     } catch (err) {
       console.error("Conversion error", err);
+      alert('Conversion failed. Please verify that the backend server is running.');
     } finally {
       setIsProcessing(false);
       setProcessingProgress(0);
@@ -292,14 +201,15 @@ const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
     try {
       const zip = new JSZip();
 
-      files.forEach((item, idx) => {
+      for (let idx = 0; idx < files.length; idx++) {
+        const item = files[idx];
         let pdfBlob = item.convertedPdf?.blob;
         if (!pdfBlob) {
-          pdfBlob = convertExcelToPdfBlob(item);
+          pdfBlob = await convertExcelToPdfServer(item);
         }
         const baseName = item.name.substring(0, item.name.lastIndexOf('.')) || `excel_file_${idx + 1}`;
         zip.file(`${baseName}.pdf`, pdfBlob);
-      });
+      }
 
       setProcessingProgress(70);
       const content = await zip.generateAsync({ type: 'blob' });
@@ -325,15 +235,15 @@ const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
   const faqs = [
     {
       q: "How to convert Excel spreadsheets to PDF with exact colors and formatting?",
-      a: "Upload your XLS, XLSX, or CSV spreadsheets into ILoveFiles Excel to PDF Converter. Our smart renderer automatically extracts original sheet header colors, cell background fills, and font styling directly into your PDF document."
+      a: "Upload your XLS, XLSX, or CSV spreadsheets into ILoveFiles Excel to PDF Converter. Our server engine processes your sheets using LibreOffice to retain exact fonts, table styling, cell background fills, and multi-page layouts."
     },
     {
       q: "Are my confidential financial Excel files safe?",
-      a: "Yes, 100%! All conversions are executed locally inside your browser RAM. Your files are never uploaded or stored on any server."
+      a: "Yes, 100%! Files are temporarily processed for conversion and immediately deleted from the server upon download."
     },
     {
       q: "Can I convert multiple workbook sheets into a single PDF document?",
-      a: "Yes! You can choose to convert all workbook sheets into a single multi-page PDF document or select specific individual sheets from the dropdown."
+      a: "Yes! LibreOffice automatically compiles all active sheets into a single structured multi-page PDF."
     },
     {
       q: "Is there any limit on how many Excel files I can convert?",
@@ -395,7 +305,7 @@ const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
           </div>
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 text-xs text-gray-700 dark:text-gray-300">
             <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
-            <span>100% Free & Secure browser processing — No uploads needed</span>
+            <span>High-Fidelity LibreOffice Engine — Professional Formatting</span>
           </div>
         </div>
       ) : (
@@ -409,13 +319,12 @@ const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-gray-900 dark:text-white">{files.length} Excel File(s) Loaded</h4>
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Customize PDF orientation and document format</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Ready for automated server conversion</p>
                 </div>
               </div>
 
               {/* OPTIONS TOGGLES */}
               <div className="flex flex-wrap items-center gap-3 w-full xl:w-auto">
-                {/* Orientation Toggle */}
                 <div className="flex items-center bg-gray-100 dark:bg-black/40 rounded-xl p-1 border border-gray-200 dark:border-white/10 text-xs">
                   <button
                     onClick={() => setOrientation('landscape')}
@@ -431,7 +340,6 @@ const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
                   </button>
                 </div>
 
-                {/* Page Size Select */}
                 <div className="flex items-center bg-gray-100 dark:bg-black/40 border border-gray-200 dark:border-white/10 rounded-xl px-3 py-1.5 text-xs text-gray-700 dark:text-gray-300">
                   <span className="text-gray-500 dark:text-gray-400 mr-2">Page Size:</span>
                   <select
@@ -608,7 +516,7 @@ const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
             <div className="space-y-3 lg:col-span-2">
               <h3 className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 flex items-center gap-1.5">
                 <Eye className="w-4 h-4 text-violet-500" />
-                <span>Live PDF Output Preview (First 10 Rows)</span>
+                <span>Live Data Preview (First 10 Rows)</span>
               </h3>
               <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 p-4 rounded-2xl min-h-[250px] overflow-x-auto shadow-sm">
                 {previewData.rawRows && previewData.rawRows.length > 0 ? (
@@ -659,189 +567,111 @@ const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
         </div>
       )}
 
-      {/* 3. SEO & INFORMATIONAL CONTENT SECTION */}
+      {/* 3. ABOUT THIS TOOL */}
       <div className="mt-40 pt-8 border-t border-gray-200 dark:border-white/10 space-y-16">
-        
-        {/* Main Header */}
+
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-            Free Online <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">PDF to Excel Converter</span>
+            Convert Excel spreadsheets to <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-600 to-pink-600 dark:from-violet-400 dark:to-pink-400">PDF</span>
           </h2>
           <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Effortlessly transform PDF documents, financial statements, bank invoices, and data sheets into clean Microsoft Excel spreadsheets (<strong className="text-gray-900 dark:text-white">.xlsx</strong>) or CSV files. <strong className="text-gray-900 dark:text-white">ILoveFiles Smart PDF to Excel Converter</strong> utilizes lightning-fast local browser algorithms to extract tables with high precision without compromising your personal data security.
+            Turn .xlsx, .xls and .csv files into PDFs you can email, print or upload to a portal. The conversion is done with LibreOffice, so cell colours, borders, merged cells and number formats look the way they do in Excel.
           </p>
         </div>
 
-        {/* Feature Cards Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
             <Shield className="w-6 h-6 text-violet-600 dark:text-violet-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">100% Secure & Private</h4>
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Deleted after conversion</h4>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Processed directly inside your browser memory. No sensitive balance sheets or invoices are uploaded to external servers.
+              Your file is sent over HTTPS to our conversion server and deleted as soon as the PDF is sent back. We don&apos;t keep copies.
             </p>
           </div>
           <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
             <Zap className="w-6 h-6 text-amber-500" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Instant Table Extraction</h4>
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Keeps your formatting</h4>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Smart grid recognition logic isolates rows and columns in seconds with high data accuracy.
+              Fonts, fills, borders and merged cells are kept. Each sheet is fitted onto its own page so wide tables are not cut off.
             </p>
           </div>
           <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
             <Layers className="w-6 h-6 text-pink-600 dark:text-pink-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Batch PDF Conversion</h4>
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Several files at once</h4>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              Upload multiple PDF documents simultaneously and batch-export them into structured spreadsheets.
+              Add more than one spreadsheet and convert them in one go, then download each PDF separately.
             </p>
           </div>
           <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
             <Clock className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
-            <h4 className="text-base font-bold text-gray-900 dark:text-white">Unlimited Usage</h4>
+            <h4 className="text-base font-bold text-gray-900 dark:text-white">Free, no sign-up</h4>
             <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-              No registration, account sign-up, subscription fees, or hidden document conversion limits.
+              No account and no watermark on the PDF.
             </p>
           </div>
         </div>
 
-        {/* SECTION 1: HOW TO USE */}
         <div className="space-y-6 max-w-6xl mx-auto">
           <div className="text-center space-y-2">
             <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-              How to Convert PDF to Excel Online (Step-by-Step Guide)
+              How to convert Excel to PDF
             </h3>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Follow these simple steps to transform any static PDF table or report into an editable spreadsheet within seconds.
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
             <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-lg">
-                1
-              </div>
-              <h4 className="text-base font-bold text-gray-900 dark:text-white">Upload Your PDF File</h4>
+              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-lg">1</div>
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Add your spreadsheet</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Drag and drop your PDF documents into the conversion box or click "Select or Drag & Drop" to browse files from your computer or smartphone storage.
+                Drop an .xlsx, .xls or .csv file into the box above, or click it to pick a file from your computer or phone.
               </p>
             </div>
-
             <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-lg">
-                2
-              </div>
-              <h4 className="text-base font-bold text-gray-900 dark:text-white">Choose Extraction Settings</h4>
+              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-lg">2</div>
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Check the preview</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Select your preferred output format (.XLSX for Excel workbooks or .CSV for comma-delimited data) and toggle table-only extraction if required.
+                The preview shows the first rows of each sheet so you can confirm it is the right file before converting.
               </p>
             </div>
-
             <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-lg">
-                3
-              </div>
-              <h4 className="text-base font-bold text-gray-900 dark:text-white">Convert & Download</h4>
+              <div className="w-10 h-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-lg">3</div>
+              <h4 className="text-base font-bold text-gray-900 dark:text-white">Convert and download</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Click "Convert to Excel Now" to process your files instantly. Once processing completes, download your ready spreadsheets with a single click.
+                Press Convert. When it finishes, a Download button appears next to each file.
               </p>
             </div>
           </div>
         </div>
 
-        {/* SECTION 2: WHO IS THIS TOOL FOR (USE CASES) */}
         <div className="space-y-6 max-w-6xl mx-auto">
           <div className="text-center space-y-2">
             <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-              Who Can Benefit From PDF to Excel Conversion?
+              Good to know
             </h3>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Our conversion utility is tailored to empower professionals across various industries to handle tabular data seamlessly.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
-            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-              <h4 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-violet-600"></span>
-                <span>Finance Teams & Accountants</span>
-              </h4>
-              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Quickly parse bank statements, balance sheets, tax logs, and audit reports received in locked PDF formats into structured Excel rows for calculations and financial modeling.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-              <h4 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-pink-600"></span>
-                <span>Software Developers & Data Analysts</span>
-              </h4>
-              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Extract raw datasets embedded inside research reports, API documentation tables, or technical summaries into CSV format for data ingestion and database seeding.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-              <h4 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                <span>Students & Academic Researchers</span>
-              </h4>
-              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Convert statistical survey outputs, census charts, and institutional research papers into spreadsheets to formulate charts, graphs, and thesis calculations easily.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-3 shadow-sm">
-              <h4 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                <span>Business Owners & Managers</span>
-              </h4>
-              <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-                Migrate vendor invoices, product price catalogs, and inventory shipping lists from PDF format into operational inventory management spreadsheets without manual typing.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* SECTION 3: SUPPORTED FORMATS & TECHNICAL SPECS TABLE */}
-        <div className="space-y-6 max-w-6xl mx-auto">
-          <div className="text-center space-y-2">
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-              Supported Formats & Technical Specifications
-            </h3>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Review our compatibility metrics and technical file handling capabilities below.
-            </p>
           </div>
 
           <div className="bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 rounded-2xl overflow-hidden shadow-sm">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-white/[0.02]">
-                    <th className="p-4 text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Parameter</th>
-                    <th className="p-4 text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">Specification Details</th>
-                  </tr>
-                </thead>
                 <tbody className="divide-y divide-gray-200 dark:divide-white/5 text-[15px] text-gray-600 dark:text-gray-400">
                   <tr>
-                    <td className="p-4 font-semibold text-gray-900 dark:text-white">Input File Types</td>
-                    <td className="p-4">Standard PDF documents (.pdf), scanned text PDFs, digital reports</td>
+                    <td className="p-4 font-semibold text-gray-900 dark:text-white">Input files</td>
+                    <td className="p-4">.xlsx, .xls and .csv</td>
                   </tr>
                   <tr>
-                    <td className="p-4 font-semibold text-gray-900 dark:text-white">Output Spreadsheet Formats</td>
-                    <td className="p-4">Microsoft Excel (.xlsx) and Comma Separated Values (.csv)</td>
+                    <td className="p-4 font-semibold text-gray-900 dark:text-white">Output</td>
+                    <td className="p-4">One PDF per spreadsheet, each sheet on its own page</td>
                   </tr>
                   <tr>
-                    <td className="p-4 font-semibold text-gray-900 dark:text-white">Processing Environment</td>
-                    <td className="p-4">Client-side browser engine (RAM & WebAssembly powered)</td>
+                    <td className="p-4 font-semibold text-gray-900 dark:text-white">Where it is processed</td>
+                    <td className="p-4">On our conversion server (LibreOffice). Files are deleted right after conversion.</td>
                   </tr>
                   <tr>
-                    <td className="p-4 font-semibold text-gray-900 dark:text-white">File Size Limitation</td>
-                    <td className="p-4">No hard limits; handles multi-page corporate financial PDFs smoothly</td>
+                    <td className="p-4 font-semibold text-gray-900 dark:text-white">First conversion</td>
+                    <td className="p-4">If the server has been idle it can take up to a minute to start. Later conversions are quicker.</td>
                   </tr>
                   <tr>
-                    <td className="p-4 font-semibold text-gray-900 dark:text-white">Data Privacy & Retention</td>
-                    <td className="p-4">Zero server uploads; files are deleted immediately after session close</td>
+                    <td className="p-4 font-semibold text-gray-900 dark:text-white">Formulas and macros</td>
+                    <td className="p-4">The PDF shows the calculated values. Macros are not run.</td>
                   </tr>
                 </tbody>
               </table>
@@ -849,66 +679,46 @@ const convertExcelToPdfBlob = (item: ExcelFileItem): Blob => {
           </div>
         </div>
 
-        {/* SECTION 4: IN-DEPTH FAQ (10 QUESTIONS WITH SCHEMA FORMATTING) */}
         <div className="space-y-8 max-w-4xl mx-auto pt-4">
           <div className="text-center space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 text-violet-600 dark:text-violet-400 text-xs font-bold uppercase tracking-wider">
               <HelpCircle className="w-4 h-4" />
-              <span>Expert Answers</span>
+              <span>FAQ</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-white">
-              Frequently Asked Questions (FAQs)
+              Frequently asked questions
             </h3>
-            <p className="text-[15px] text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              Everything you need to know about our free online PDF to Excel conversion utility.
-            </p>
           </div>
 
           <div className="space-y-4">
             {[
               {
-                q: "How does the PDF to Excel converter work on ilovefiles?",
-                a: "Our online tool automatically scans your uploaded PDF files, detects structured tables, data rows, and text alignment, and converts them into clean, editable Microsoft Excel (.xlsx) or CSV format directly in your browser."
+                q: "Is my spreadsheet uploaded anywhere?",
+                a: "Yes, to our own conversion server, because a faithful Excel-to-PDF conversion needs LibreOffice, which cannot run inside a browser. The file travels over HTTPS and is deleted as soon as the PDF has been sent back to you. We do not store, read or share it."
               },
               {
-                q: "Are my sensitive financial documents and data secure?",
-                a: "Yes, 100%. All processing is executed locally inside your browser client memory. Your confidential PDF files and financial tables are never uploaded to any external server."
+                q: "Why does my wide sheet appear smaller in the PDF?",
+                a: "Each sheet is fitted onto a single page so no columns are cut off. For very wide sheets this makes the text smaller. If you need it larger, set a print area or split the sheet in Excel before converting."
               },
               {
-                q: "Will my original table formatting and columns be preserved?",
-                a: "Yes, our algorithm attempts to extract tabular data with high precision, keeping columns, numbers, text formatting, and multiple sheet structures intact."
+                q: "Can I convert a CSV file?",
+                a: "Yes. CSV files have no formatting, so the PDF will be a plain table."
               },
               {
-                q: "Can I convert multiple PDFs to Excel spreadsheets at once?",
-                a: "Absolutely! You can upload multiple PDF documents and batch-convert them all in a single click."
+                q: "Will charts and images be included?",
+                a: "Charts and pictures that are placed on the sheet are included in the PDF."
               },
               {
-                q: "Do I need to install any software or browser extensions?",
-                a: "No installation is required. ILoveFiles is a 100% web-based utility that operates seamlessly on Google Chrome, Safari, Firefox, and Microsoft Edge."
+                q: "Why is the first conversion slow?",
+                a: "The conversion server sleeps when nobody has used it for a while. The first request wakes it up, which can take up to a minute. After that, conversions usually take a few seconds."
               },
               {
-                q: "Is this PDF to Excel conversion tool completely free to use?",
-                a: "Yes, our tool is completely free with no hidden fees, subscriptions, trial periods, or mandatory user registration requirements."
-              },
-              {
-                q: "What is the maximum file size limit for uploads?",
-                a: "There are no rigid restrictions. However, performance depends on your device's browser memory when processing exceptionally large multi-hundred-page documents."
-              },
-              {
-                q: "Can I extract data from scanned image-based PDF files?",
-                a: "Our standard parser targets digital structured PDFs. For image-only scanned PDFs, OCR text recognition is recommended before tabular data extraction."
-              },
-              {
-                q: "How do I switch between .xlsx and .csv output formats?",
-                a: "You can easily select your preferred output format using the toggle controls available right above the conversion button before executing the task."
-              },
-              {
-                q: "Why is browser-based conversion better for privacy?",
-                a: "Since files never leave your computer or travel over the internet to a third-party server, there is zero risk of data interception, leakages, or unauthorized third-party archiving."
+                q: "Is it free?",
+                a: "Yes. There is no account, no watermark and no daily limit."
               }
             ].map((faq, idx) => (
-              <details 
-                key={idx} 
+              <details
+                key={idx}
                 className="group p-4.5 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 hover:border-violet-500/40 transition-all cursor-pointer shadow-sm [&_summary::-webkit-details-marker]:hidden"
               >
                 <summary className="flex items-center justify-between font-semibold text-gray-900 dark:text-white text-[15px] sm:text-[16px] list-none">

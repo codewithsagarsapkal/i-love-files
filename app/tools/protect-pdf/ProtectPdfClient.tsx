@@ -222,8 +222,8 @@ export default function ProtectPdfClient() {
       a: "Simply upload your document, choose a strong secret key or click 'Suggest Password', re-enter it, and click 'Protect PDF'. You will receive a fully encrypted protected pdf file in seconds."
     },
     {
-      q: "Can someone perform protected pdf unlock without password?",
-      a: "No standard tool can execute a protected pdf unlock without password if robust AES encryption was applied. To unpassword protect pdf or turn a protected pdf to unprotected state, valid authorization via the original key is necessary."
+      q: "Can someone open the PDF without the password?",
+      a: "Not with a strong password. The file is encrypted, so it can only be opened by someone who knows the password. Short or common passwords can be guessed, so use the Suggest Password button or a long passphrase."
     },
     {
       q: "How do I remove password protect pdf later?",
@@ -451,7 +451,7 @@ export default function ProtectPdfClient() {
 
                   <li className="flex items-start gap-2.5">
                     <span className="w-5 h-5 rounded-full bg-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-[11px] shrink-0 mt-0.5">3</span>
-                    <span>Universal Compatibility: Works seamlessly across Adobe Acrobat password protect PDF readers, Google Chrome, Foxit, and mobile PDF viewers.</span>
+                    <span>Works everywhere: the protected file opens in Adobe Reader, Chrome, Edge, Foxit and phone PDF viewers after the password is entered.</span>
                   </li>
 
                   <li className="flex items-start gap-2.5">
@@ -601,28 +601,6 @@ export default function ProtectPdfClient() {
               <h4 className="text-base font-bold text-gray-900 dark:text-white">Encrypt & Download</h4>
               <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
                 Click Protect PDF to process your document. Your new protected pdf file will be instantly ready for download free of cost.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* DETAILED COMPARISON & SECURITY BENEFITS */}
-        <div className="p-8 rounded-2xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-6 shadow-sm">
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-            Why Use Our Tool Over Adobe Acrobat Password Protect PDF or iLovePDF?
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            <div className="space-y-3">
-              <h4 className="text-base font-bold text-gray-900 dark:text-white">Client-Side Browser Privacy</h4>
-              <p>
-                Traditional tools like ilovepdf protect pdf or cloud file converters upload your sensitive PDFs to remote servers. Our client-side engine lets you password protect pdf online without uploading a single byte to external servers.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <h4 className="text-base font-bold text-gray-900 dark:text-white">Comprehensive Copy & Edit Protection</h4>
-              <p>
-                Easily protect pdf from editing and protect pdf from copying. Whether you need to protect pdf file with password for work, legal, or personal security, our solution locks permissions effectively.
               </p>
             </div>
           </div>

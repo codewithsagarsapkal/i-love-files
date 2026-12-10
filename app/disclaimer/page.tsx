@@ -66,7 +66,7 @@ export default function DisclaimerPage() {
           </div>
           <div className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal space-y-3 pl-11">
             <p>
-              I Love Files is a browser-centric utility platform and <strong>NOT a cloud storage, file backup, or recovery service</strong>. Because all file processing operations execute 100% locally within your web browser runtime, your files are never uploaded to any remote server, and we maintain zero cloud backups.
+              I Love Files is a browser-centric utility platform and <strong>NOT a cloud storage, file backup, or recovery service</strong>. Most tools run entirely in your web browser, so your files never leave your device. The few tools that use our conversion server delete the file as soon as the result is returned. We keep no copies or backups, so always keep your own original files.
             </p>
             <div className="p-4 rounded-xl bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/5 text-gray-700 dark:text-gray-300 flex items-center gap-2 font-medium text-sm">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />

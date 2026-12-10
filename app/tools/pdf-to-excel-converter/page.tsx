@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     },
   },
   alternates: {
-    canonical: 'https://ilovefiles.com/tools/pdf-to-excel-converter',
+    canonical: 'https://ilovefiles.in/tools/pdf-to-excel-converter',
   },
   openGraph: {
     title: 'Free PDF to Excel Converter Online - ilovefiles',
     description:
       'Instantly extract tables from PDF to editable Microsoft Excel (.xlsx) spreadsheets without registration or server uploads.',
-    url: 'https://ilovefiles.com/tools/pdf-to-excel-converter',
+    url: 'https://ilovefiles.in/tools/pdf-to-excel-converter',
     siteName: 'ilovefiles',
     locale: 'en_US',
     type: 'website',
@@ -54,7 +54,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   name: 'ilovefiles PDF to Excel Converter',
-  url: 'https://ilovefiles.com/tools/pdf-to-excel-converter',
+  url: 'https://ilovefiles.in/tools/pdf-to-excel-converter',
   description:
     'Free online web tool to convert PDF documents into editable Microsoft Excel spreadsheets (.xlsx and .csv) with client-side privacy.',
   applicationCategory: 'BusinessApplication',

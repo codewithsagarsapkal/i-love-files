@@ -38,14 +38,6 @@ export default function PdfCompressorPage() {
       },
       {
         '@type': 'Question',
-        name: 'How does this compare to Adobe PDF compressor, 11zon pdf compressor, or pi7 pdf compressor?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Unlike Adobe acrobat online pdf compressor, pi7 pdf compressor, or 11zon pdf compressor, our tool offers batch compression, instant ZIP downloads, and strict privacy without requiring signups.',
-        },
-      },
-      {
-        '@type': 'Question',
         name: 'Can I convert JPG to PDF and compress PDF size at the same time?',
         acceptedAnswer: {
           '@type': 'Answer',

@@ -38,14 +38,6 @@ export default function PdfToImagePage() {
       },
       {
         '@type': 'Question',
-        name: 'How does this compare to iLovePDF pdf to image, 11zon, or pi7 pdf to image?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Unlike iLovePDF, 11zon, or pi7 PDF to image tools that upload your files to server clouds, our engine works completely client-side inside your browser for maximum privacy and instant speed.',
-        },
-      },
-      {
-        '@type': 'Question',
         name: 'Is it safe to change PDF to image on I Love Files?',
         acceptedAnswer: {
           '@type': 'Answer',

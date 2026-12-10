@@ -4,7 +4,7 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
-  description: 'Understand how I Love Files protects your privacy with 100% client-side file processing, zero server storage, and Google AdSense compliance.',
+  description: 'How I Love Files handles your files and data: most tools run entirely in your browser, and the few that use a server delete your file right after conversion.',
   alternates: {
     canonical: '/privacy-policy',
   },
@@ -31,21 +31,21 @@ export default function PrivacyPolicyPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="p-4 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-1">
           <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-sm">
-            <Lock className="w-4 h-4" /> 100% Client-Side
+            <Lock className="w-4 h-4" /> Browser-first
           </div>
-          <p className="text-xs text-gray-500 dark:text-gray-400">Files process inside local browser memory.</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">Most tools never upload your file.</p>
         </div>
         <div className="p-4 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-1">
           <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
-            <EyeOff className="w-4 h-4" /> Zero Storage
+            <EyeOff className="w-4 h-4" /> No storage
           </div>
-          <p className="text-xs text-gray-500 dark:text-gray-400">Files are never uploaded, saved, or sold.</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">Files are never kept, read or sold.</p>
         </div>
         <div className="p-4 rounded-xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 space-y-1">
           <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-sm">
-            <Cookie className="w-4 h-4" /> Ad Standards
+            <Cookie className="w-4 h-4" /> Ads &amp; cookies
           </div>
-          <p className="text-xs text-gray-500 dark:text-gray-400">Fully compliant with Google AdSense rules.</p>
+          <p className="text-xs text-gray-500 dark:text-gray-400">Explained in section 4 below.</p>
         </div>
       </div>
 
@@ -65,23 +65,23 @@ export default function PrivacyPolicyPage() {
         {/* SECTION 2 */}
         <section className="space-y-3 pt-4 border-t border-gray-100 dark:border-white/5">
           <h2 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
-            2. File Handling & Zero-Upload Guarantee
+            2. How Your Files Are Handled
           </h2>
           <p className="text-[15px] leading-relaxed font-normal">
-            We prioritize the absolute security of your documents, images, and media files through a privacy-first engineering architecture:
+            We designed the site so that your files leave your device as rarely as possible:
           </p>
           <ul className="space-y-2.5 pt-1 text-[15px] font-normal">
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-              <span><strong className="text-gray-900 dark:text-white">Browser Processing:</strong> All file conversions, compression, and editing occur locally within your Web Browser using JavaScript and WebAssembly technologies.</span>
+              <span><strong className="text-gray-900 dark:text-white">Browser processing:</strong> Most tools (for example PDF merge, split, compress, protect and unlock, image compress, convert and resize, and video conversion) run entirely inside your web browser using JavaScript and WebAssembly. With these tools your file is never sent to us.</span>
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-              <span><strong className="text-gray-900 dark:text-white">No Cloud Uploads:</strong> Your files are never uploaded to, stored on, or transmitted across any remote server or cloud storage infrastructure.</span>
+              <span><strong className="text-gray-900 dark:text-white">Server processing for a few tools:</strong> Word to PDF, Excel to PDF and Webpage to Image cannot be done accurately inside a browser. For these, your file (or, for Webpage to Image, the page address) is sent over an encrypted HTTPS connection to our conversion server or to the screenshot service Microlink. Each tool page says so before you start.</span>
             </li>
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0 mt-0.5" />
-              <span><strong className="text-gray-900 dark:text-white">Zero Data Retention:</strong> Because no file data reaches our servers, we cannot inspect, read, copy, or retain any of your processed files.</span>
+              <span><strong className="text-gray-900 dark:text-white">No retention:</strong> Files sent to our conversion server are deleted automatically as soon as the converted file has been returned to you. We do not open, read, copy, share or sell your files, and we keep no backups.</span>
             </li>
           </ul>
         </section>

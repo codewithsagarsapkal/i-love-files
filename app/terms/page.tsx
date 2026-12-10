@@ -41,7 +41,7 @@ export default function TermsPage() {
         <div className="space-y-1">
           <h3 className="font-bold text-base text-gray-900 dark:text-amber-300">Quick Summary</h3>
           <p className="text-[15px] leading-relaxed font-normal text-gray-700 dark:text-amber-200/90">
-            By using I Love Files (<span className="font-semibold">ilovefiles.in</span>), you agree to our terms. All tools are 100% free with unlimited access. We respect your complete data privacy and process files directly inside your browser without uploading or storing your documents.
+            By using I Love Files (<span className="font-semibold">ilovefiles.in</span>), you agree to our terms. All tools are 100% free with unlimited access. Most tools process files directly inside your browser. The few that need a server (Word to PDF, Excel to PDF and Webpage to Image) delete your file right after conversion. See the Privacy Policy for details.
           </p>
         </div>
       </div>

@@ -19,9 +19,6 @@ export const metadata: Metadata = {
     'image resizer in pixels',
     'simple image resizer',
     'bulk image resizer',
-    'pi7 image resize',
-    'ip7 image resizer',
-    'adobe image resizer',
     'ai image resizer',
     'image dimension resizer',
     'ilovefiles image resizer'

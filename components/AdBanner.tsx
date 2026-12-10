@@ -44,7 +44,7 @@ export default function AdBanner({
         ref={adRef}
         className="adsbygoogle"
         style={style || { display: 'block', width: '100%', height: '100%' }}
-        data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" // Apni AdSense Publisher ID
+        data-ad-client="ca-pub-9634982923123722"
         data-ad-slot={slotId}
         data-ad-format={format}
         data-full-width-responsive="true"

@@ -330,10 +330,6 @@ export default function SplitPdfClient() {
     {
       q: "Can I split PDF pages into individual separate files?",
       a: "Yes. Select 'Separate PDFs (ZIP)' mode, and our tool will generate an individual PDF for each selected page packed inside a download-ready ZIP archive."
-    },
-    {
-      q: "How is this different from Adobe PDF Split or iLovePDF?",
-      a: "While adobe pdf split requires software installation and i love pdf split processes files on cloud servers, iLoveFiles runs 100% locally in your browser for instant speed and max privacy."
     }
   ];
 
@@ -678,19 +674,6 @@ export default function SplitPdfClient() {
               <p className="text-xs text-gray-600 dark:text-gray-400">Click <strong>Split Selected</strong> and download your new PDF document instantly.</p>
             </div>
           </div>
-        </div>
-
-        {/* DETAILED CONTENT & ALTERNATIVES COMPARISON */}
-        <div className="space-y-4">
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-            The Best Free Online PDF Splitter Tool
-          </h3>
-          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            Whether you are looking for an alternative to <strong>adobe pdf split</strong> or popular services like <strong>ilovepdf pdf split</strong> and <strong>i love pdf split pages</strong>, <strong>ilovefiles</strong> gives you a lighter, completely free solution. Many users searching for <strong>i love pdf split</strong> prefer our client-side processing because it works without waiting for file uploads or queue delays.
-          </p>
-          <p className="text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal">
-            In business and daily workflows, negotiation books like <em>"PDF Never Split the Difference"</em> teach us to make careful decisions. Similarly, when handling document management, using a trusted <strong>pdf splitter free</strong> ensures that you only share the exact pages required without compromising sensitive information in rest of the file.
-          </p>
         </div>
 
         {/* ACCORDION FAQ SECTION */}
