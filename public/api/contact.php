@@ -1,14 +1,17 @@
 <?php
 /**
  * Contact form endpoint for the static site on Hostinger.
- * Receives JSON {name, email, subject, message, website} and emails it to support via Resend.
+ * Receives JSON {name, email, subject, message, website} and emails it to the
+ * support mailbox with PHP mail(), which Hostinger sends through its own mail servers.
  *
- * The Resend API key is NOT stored here (this file is public in the repo and in public_html).
- * Create this file on the server, one level ABOVE public_html:
- *   domains/ilovefiles.in/ilovefiles-config.php
- *   <?php return ['resend_api_key' => 're_xxx'];
- * For local testing the RESEND_API_KEY environment variable is used instead.
+ * No API key or password is needed. Requirements on Hostinger:
+ * - the mailbox in SUPPORT_EMAIL must exist (hPanel > Emails), because Hostinger only
+ *   sends mail() whose From address is a real mailbox on the domain;
+ * - shared hosting allows about 100 mail() messages a day, plenty for a contact form.
  */
+
+const SUPPORT_EMAIL = 'support@ilovefiles.in';
+const SITE_NAME = 'I Love Files';
 
 header('Content-Type: application/json; charset=utf-8');
 header('X-Content-Type-Options: nosniff');
@@ -41,12 +44,14 @@ if (!empty($data['website'])) {
     respond(200, ['success' => true]);
 }
 
+// Trim, cap length and remove characters that could break mail headers.
 $clean = fn($v, int $max) => mb_substr(trim(str_replace(["\r", "\0"], '', (string)($v ?? ''))), 0, $max);
-$name    = $clean($data['name'] ?? '', 100);
-$email   = $clean($data['email'] ?? '', 200);
-$subject = preg_replace('/\s+/', ' ', $clean($data['subject'] ?? '', 150));
+$oneLine = fn(string $v) => trim(preg_replace('/\s+/', ' ', $v));
+
+$name    = $oneLine($clean($data['name'] ?? '', 100));
+$email   = $oneLine($clean($data['email'] ?? '', 200));
+$subject = $oneLine($clean($data['subject'] ?? '', 150));
 $message = $clean($data['message'] ?? '', 5000);
-$name    = preg_replace('/\s+/', ' ', $name);
 
 if ($name === '' || $email === '' || $message === '') {
     respond(400, ['error' => 'All required fields must be filled.']);
@@ -72,53 +77,33 @@ if (count($hits) >= 5) {
 $hits[] = $now;
 @file_put_contents($rateFile, implode(',', $hits), LOCK_EX);
 
-// Load the API key from outside the web root, or from the environment.
-$apiKey = getenv('RESEND_API_KEY') ?: '';
-$configFile = dirname(__DIR__, 2) . '/ilovefiles-config.php';
-if ($apiKey === '' && is_file($configFile)) {
-    $config = require $configFile;
-    $apiKey = is_array($config) ? (string)($config['resend_api_key'] ?? '') : '';
-}
-if ($apiKey === '') {
-    error_log('contact.php: Resend API key is not configured.');
-    respond(500, ['error' => 'Email service is not configured. Please email support@ilovefiles.in directly.']);
-}
+// Plain-text email: nothing the visitor types is ever rendered as HTML.
+$body = "New message from the contact form on ilovefiles.in\n\n"
+    . "Name:    {$name}\n"
+    . "Email:   {$email}\n"
+    . 'Subject: ' . ($subject !== '' ? $subject : 'N/A') . "\n"
+    . 'Sent:    ' . gmdate('Y-m-d H:i') . " UTC\n"
+    . "\n----------------------------------------\n\n"
+    . $message . "\n";
 
-$h = fn($v) => htmlspecialchars($v, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-$html = '<h3>New Contact Form Submission</h3>'
-    . '<p><strong>Name:</strong> ' . $h($name) . '</p>'
-    . '<p><strong>Email:</strong> ' . $h($email) . '</p>'
-    . '<p><strong>Subject:</strong> ' . $h($subject !== '' ? $subject : 'N/A') . '</p>'
-    . '<p><strong>Message:</strong></p>'
-    . '<p style="background:#f4f4f4;padding:10px;border-radius:5px;">' . nl2br($h($message)) . '</p>';
+$mailSubject = '[Contact Form] ' . ($subject !== '' ? $subject : 'New Inquiry') . ' from ' . $name;
+$encodedSubject = mb_encode_mimeheader($mailSubject, 'UTF-8', 'B', "\r\n");
 
-$payload = json_encode([
-    'from'     => 'I Love Files Contact <support@ilovefiles.in>',
-    'to'       => ['support@ilovefiles.in'],
-    'reply_to' => $email,
-    'subject'  => '[Contact Form] ' . ($subject !== '' ? $subject : 'New Inquiry') . ' from ' . $name,
-    'html'     => $html,
+$headers = implode("\r\n", [
+    'From: ' . mb_encode_mimeheader(SITE_NAME . ' Contact', 'UTF-8', 'B') . ' <' . SUPPORT_EMAIL . '>',
+    'Reply-To: ' . $email,
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=UTF-8',
+    'Content-Transfer-Encoding: 8bit',
+    'X-Mailer: ilovefiles-contact',
 ]);
 
-$ch = curl_init('https://api.resend.com/emails');
-curl_setopt_array($ch, [
-    CURLOPT_POST           => true,
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_TIMEOUT        => 15,
-    CURLOPT_HTTPHEADER     => [
-        'Authorization: Bearer ' . $apiKey,
-        'Content-Type: application/json',
-    ],
-    CURLOPT_POSTFIELDS     => $payload,
-]);
-$result = curl_exec($ch);
-$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-$curlError = curl_error($ch);
-curl_close($ch);
+// -f sets the envelope sender so bounces go to the support mailbox.
+$sent = @mail(SUPPORT_EMAIL, $encodedSubject, $body, $headers, '-f' . SUPPORT_EMAIL);
 
-if ($result === false || $status < 200 || $status >= 300) {
-    error_log('contact.php: Resend failed (' . $status . ') ' . $curlError . ' ' . substr((string)$result, 0, 300));
-    respond(502, ['error' => 'Could not send your message right now. Please email support@ilovefiles.in directly.']);
+if (!$sent) {
+    error_log('contact.php: mail() returned false');
+    respond(502, ['error' => 'Could not send your message right now. Please email ' . SUPPORT_EMAIL . ' directly.']);
 }
 
 respond(200, ['success' => true]);

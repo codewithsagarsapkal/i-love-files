@@ -33,7 +33,6 @@
     "razorpay": "^2.9.8",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "resend": "^6.22.0",
     "xlsx": "^0.18.5",
     "xlsx-js-style": "^1.2.0"
   },
