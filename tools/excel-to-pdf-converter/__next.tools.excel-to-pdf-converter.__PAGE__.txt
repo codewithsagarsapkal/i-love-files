@@ -1,0 +1,33 @@
+1:"$Sreact.fragment"
+3:I[44171,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js","/_next/static/chunks/2blhjc892_az_.js","/_next/static/chunks/3ba42ossxrsqi.js","/_next/static/chunks/09rkrnpp11dzo.js","/_next/static/chunks/24_s1an2-2pma.js","/_next/static/chunks/3osaex9-h__ww.js"],"default"]
+4:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"OutletBoundary"]
+5:"$Sreact.suspense"
+9:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"ViewportBoundary"]
+a:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"MetadataBoundary"]
+2:T437,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my spreadsheet uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"Yes, to our own conversion server, because a faithful Excel-to-PDF conversion needs LibreOffice, which cannot run inside a browser. The file travels over HTTPS and is deleted as soon as the PDF has been sent back to you. We do not store, read or share it."}},{"@type":"Question","name":"Why does my wide sheet appear smaller in the PDF?","acceptedAnswer":{"@type":"Answer","text":"Each sheet is fitted onto a single page so no columns are cut off. For very wide sheets this makes the text smaller. If you need it larger, set a print area or split the sheet in Excel before converting."}},{"@type":"Question","name":"Can I convert a CSV file?","acceptedAnswer":{"@type":"Answer","text":"Yes. CSV files have no formatting, so the PDF will be a plain table."}},{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no account, no watermark and no daily limit."}}]}8:X
+17:X
+17:C
+0:{"buildId":"HR72dAMUw99xVE3pAZLTE","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{}]],[["$","script","script-0",{"src":"/_next/static/chunks/3ba42ossxrsqi.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/09rkrnpp11dzo.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/24_s1an2-2pma.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/3osaex9-h__ww.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#060911","media":"(prefers-color-scheme: dark)"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Free Excel to PDF Converter Online - iLoveFiles"}],["$","meta","1",{"name":"description","content":"Convert XLSX, XLS and CSV spreadsheets to PDF for free. Cell colours, borders and merged cells are kept. No sign-up, no watermark."}],["$","link","2",{"rel":"author","href":"https://technosagar.in/"}],["$","meta","3",{"name":"author","content":"Techno Sagar"}],["$","link","4",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","5",{"name":"keywords","content":"I Love Files,ilovefiles,PDF converter online,compress PDF free,merge PDF files,image format converter,HEIC to JPG,compress image online,free online PDF tools,secure browser file processing"}],["$","meta","6",{"name":"creator","content":"Techno Sagar"}],["$","meta","7",{"name":"publisher","content":"I Love Files"}],["$","meta","8",{"name":"robots","content":"index, follow"}],["$","meta","9",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","10",{"name":"google-adsense-account","content":"ca-pub-9634982923123722"}],["$","link","11",{"rel":"canonical","href":"https://ilovefiles.in/tools/excel-to-pdf-converter"}],["$","meta","12",{"name":"google-site-verification","content":"08loZJ_ToNV1V0lO0GZ97JYpbgFmrq5A8MbaShH5Yp4"}],["$","meta","13",{"property":"og:title","content":"Free Excel to PDF Converter Online - iLoveFiles"}],["$","meta","14",{"property":"og:description","content":"Convert XLSX, XLS and CSV spreadsheets to PDF with the original formatting. Free, no sign-up."}],["$","meta","15",{"property":"og:url","content":"https://ilovefiles.in/tools/excel-to-pdf-converter"}],["$","meta","16",{"property":"og:site_name","content":"iLoveFiles"}],"$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12"]}]}]}],"$L13"]}],"isPartial":"$@14","staleTime":"$8","varyParams":null},{"rsc":"$L15","isPartial":"$@16","staleTime":"$8","varyParams":"$17"},{"rsc":"$L18","isPartial":"$@19","staleTime":"$8","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@1a","rootVaryParams":null,"needsRuntimeRequest":"$@1b"}
+1c:I[27201,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"IconMark"]
+1d:I[39756,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+1e:I[37457,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+6:null
+b:["$","meta","17",{"property":"og:type","content":"website"}]
+c:["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}]
+d:["$","meta","19",{"name":"twitter:title","content":"Free Excel to PDF Converter Online | iLoveFiles"}]
+e:["$","meta","20",{"name":"twitter:description","content":"Convert XLSX, XLS and CSV spreadsheets to PDF with the original formatting."}]
+f:["$","link","21",{"rel":"shortcut icon","href":"/icon.svg"}]
+10:["$","link","22",{"rel":"icon","href":"/icon.svg"}]
+11:["$","link","23",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}]
+12:["$","$L1c","24",{}]
+13:["$","meta",null,{"name":"next-size-adjust","content":""}]
+15:["$","$1","c",{"children":[null,["$","$L1d",null,{"parallelRouterKey":"children","template":["$","$L1e",null,{}]}]]}]
+18:["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/2blhjc892_az_.js","async":true}]],["$","div",null,{"className":"w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6","children":["$","div",null,{"className":"grid grid-cols-1  gap-6 items-start","children":[false,["$","main",null,{"className":"w-full min-w-0 space-y-8","children":[["$","$L1d",null,{"parallelRouterKey":"children","template":["$","$L1e",null,{}]}],false]}],false]}]}]]}]
+1b:true
+8:300
+8:C
+1a:0
+14:"$undefined"
+16:"$undefined"
+19:"$undefined"
+7:"$undefined"

@@ -1,0 +1,35 @@
+1:"$Sreact.fragment"
+3:I[74539,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js","/_next/static/chunks/2blhjc892_az_.js","/_next/static/chunks/3kp3iiouf36xc.js"],"default"]
+4:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"OutletBoundary"]
+5:"$Sreact.suspense"
+9:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"ViewportBoundary"]
+a:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"MetadataBoundary"]
+2:T528,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"PDF password remove online free me kaise kare?","acceptedAnswer":{"@type":"Answer","text":"Aap simple steps me PDF file upload karke, password enter karke Unlock PDF button par click kar sakte hain. Aapki file browser me hi instantly decrypt ho jayegi."}},{"@type":"Question","name":"Aadhaar card PDF password remove aur bank statement PDF unlock kar sakte hain?","acceptedAnswer":{"@type":"Answer","text":"Haan, e-Aadhaar PDF, PAN card PDF, aur bank statement PDFs ka password enter karke unhe permanent unlock and save kiya ja sakta hai."}},{"@type":"Question","name":"Kya PDF password remove without knowing password possible hai?","acceptedAnswer":{"@type":"Answer","text":"Agar PDF me edit/print restriction hai (Owner Password), to ye tool usse bina password ke instantly remove kar deta hai. Lekin agar PDF open karne ke liye User Password set hai, to legal/security standards ke mutabiq correct password enter karna zaroori hai."}},{"@type":"Question","name":"Kya ye PDF password remover tool secure hai?","acceptedAnswer":{"@type":"Answer","text":"Bilkul! Ye tool 100% client-side WebAssembly engine par kaam karta hai. Aapki files server par upload nahi hoti, isliye aapka private data completely safe rehta hai."}}]}8:X
+19:X
+19:C
+0:{"buildId":"HR72dAMUw99xVE3pAZLTE","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{}]],[["$","script","script-0",{"src":"/_next/static/chunks/3kp3iiouf36xc.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#060911","media":"(prefers-color-scheme: dark)"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Free PDF Password Remover Online - iLoveFiles"}],["$","meta","1",{"name":"description","content":"Instant free PDF password remover online. Remove password protection, restrictions, and security from e-Aadhaar, bank statements, and protected PDF files safely in your browser."}],["$","link","2",{"rel":"author","href":"https://technosagar.in/"}],["$","meta","3",{"name":"author","content":"Techno Sagar"}],["$","link","4",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","5",{"name":"keywords","content":"I Love Files,ilovefiles,PDF converter online,compress PDF free,merge PDF files,image format converter,HEIC to JPG,compress image online,free online PDF tools,secure browser file processing"}],["$","meta","6",{"name":"creator","content":"Techno Sagar"}],["$","meta","7",{"name":"publisher","content":"I Love Files"}],["$","meta","8",{"name":"robots","content":"index, follow"}],["$","meta","9",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","10",{"name":"google-adsense-account","content":"ca-pub-9634982923123722"}],["$","link","11",{"rel":"canonical","href":"https://ilovefiles.in/tools/unlock-pdf"}],["$","meta","12",{"name":"google-site-verification","content":"08loZJ_ToNV1V0lO0GZ97JYpbgFmrq5A8MbaShH5Yp4"}],["$","meta","13",{"property":"og:title","content":"Free PDF Password Remover Online - iLoveFiles"}],["$","meta","14",{"property":"og:description","content":"Remove PDF password online free. Decrypt protected PDFs, bank statements, and Aadhaar card PDFs directly in your browser."}],"$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14"]}]}]}],"$L15"]}],"isPartial":"$@16","staleTime":"$8","varyParams":null},{"rsc":"$L17","isPartial":"$@18","staleTime":"$8","varyParams":"$19"},{"rsc":"$L1a","isPartial":"$@1b","staleTime":"$8","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@1c","rootVaryParams":null,"needsRuntimeRequest":"$@1d"}
+1e:I[27201,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"IconMark"]
+1f:I[39756,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+20:I[37457,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+6:null
+b:["$","meta","15",{"property":"og:url","content":"https://ilovefiles.in/tools/unlock-pdf"}]
+c:["$","meta","16",{"property":"og:type","content":"website"}]
+d:["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}]
+e:["$","meta","18",{"name":"twitter:title","content":"I Love Files - Fast, Private Image & PDF Tools"}]
+f:["$","meta","19",{"name":"twitter:description","content":"Convert, compress, and edit files instantly in your browser with 100% privacy."}]
+10:["$","meta","20",{"name":"twitter:image","content":"https://ilovefiles.in/og-image.jpg"}]
+11:["$","link","21",{"rel":"shortcut icon","href":"/icon.svg"}]
+12:["$","link","22",{"rel":"icon","href":"/icon.svg"}]
+13:["$","link","23",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}]
+14:["$","$L1e","24",{}]
+15:["$","meta",null,{"name":"next-size-adjust","content":""}]
+17:["$","$1","c",{"children":[null,["$","$L1f",null,{"parallelRouterKey":"children","template":["$","$L20",null,{}]}]]}]
+1a:["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/2blhjc892_az_.js","async":true}]],["$","div",null,{"className":"w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6","children":["$","div",null,{"className":"grid grid-cols-1  gap-6 items-start","children":[false,["$","main",null,{"className":"w-full min-w-0 space-y-8","children":[["$","$L1f",null,{"parallelRouterKey":"children","template":["$","$L20",null,{}]}],false]}],false]}]}]]}]
+1d:true
+8:300
+8:C
+1c:0
+16:"$undefined"
+18:"$undefined"
+1b:"$undefined"
+7:"$undefined"

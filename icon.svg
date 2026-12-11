@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <!-- Multi-color Rainbow AI Gradient -->
+    <linearGradient id="sparkleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3B30" />    <!-- Red -->
+      <stop offset="30%" stop-color="#FFCC00" />   <!-- Yellow -->
+      <stop offset="65%" stop-color="#34C759" />   <!-- Green -->
+      <stop offset="100%" stop-color="#007AFF" />  <!-- Blue -->
+    </linearGradient>
+  </defs>
+
+  <!-- Transparent 4-Point Star / Sparkle Icon -->
+  <path 
+    d="M 16 2 C 16 9.732, 9.732 16, 2 16 C 9.732 16, 16 22.268, 16 30 C 16 22.268, 22.268 16, 30 16 C 22.268 16, 16 9.732, 16 2 Z" 
+    fill="url(#sparkleGrad)" 
+  />
+</svg>

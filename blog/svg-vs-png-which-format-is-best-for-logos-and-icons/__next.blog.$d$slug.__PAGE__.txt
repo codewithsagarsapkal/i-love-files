@@ -1,0 +1,258 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],""]
+3:I[5014,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+c:X
+11:X
+11:C
+0:{"buildId":"HR72dAMUw99xVE3pAZLTE","data":[{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"SVG vs PNG: Which Image Format is Best for Web Logos, Icons, and Graphics?\",\"description\":\"Master web asset design and performance. Learn when to use vector SVG vs raster PNG formats for brand logos, UI icons, and transparent graphics to maximize crisp resolution, reduce DOM overhead, and boost Core Web Vitals.\",\"author\":{\"@type\":\"Person\",\"name\":\"iLoveFiles Team\"},\"datePublished\":\"2026-08-26\"}"}}],["$","div",null,{"className":"flex items-center justify-between","children":[["$","$L2",null,{"href":"/blog","className":"inline-flex items-center gap-2 text-[15px] font-medium text-gray-600 dark:text-gray-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors","children":[["$","$L3",null,{"iconNode":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]],"className":"lucide-arrow-left w-4 h-4"}]," Back to Blog"]}],["$","span",null,{"className":"inline-flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20","children":[["$","$L3",null,{"iconNode":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z","key":"oel41y"}],["path",{"d":"m9 12 2 2 4-4","key":"dzmm74"}]],"className":"lucide-shield-check w-3.5 h-3.5"}]," Verified Guide"]}]]}],["$","header",null,{"className":"p-6 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 shadow-sm space-y-6","children":[["$","div",null,{"className":"flex flex-wrap items-center gap-3","children":[["$","span",null,{"className":"px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 text-xs font-semibold tracking-wide uppercase flex items-center gap-1.5","children":[["$","$L3",null,{"iconNode":[["path",{"d":"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z","key":"vktsd0"}],["circle",{"cx":"7.5","cy":"7.5","r":".5","fill":"currentColor","key":"kqv944"}]],"className":"lucide-tag w-3 h-3"}],"SEO & Performance"]}],["$","span",null,{"className":"text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1","children":[["$","$L3",null,{"iconNode":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z","key":"1fyvmf"}]],"className":"lucide-book-open w-3.5 h-3.5"}]," Article"]}]]}],["$","h1",null,{"className":"text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight","children":"SVG vs PNG: Which Image Format is Best for Web Logos, Icons, and Graphics?"}],["$","p",null,{"className":"text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal","children":"Master web asset design and performance. Learn when to use vector SVG vs raster PNG formats for brand logos, UI icons, and transparent graphics to maximize crisp resolution, reduce DOM overhead, and boost Core Web Vitals."}],["$","div",null,{"className":"flex flex-wrap items-center gap-y-3 gap-x-6 text-[15px] text-gray-600 dark:text-gray-400 pt-4 border-t border-gray-100 dark:border-white/5 font-normal","children":[["$","span",null,{"className":"flex items-center gap-2","children":["$L4","$L5"]}],"$L6","$L7"]}]]}],"$L8","$L9"]}],null,"$La"]}],"isPartial":"$@b","staleTime":"$c","varyParams":null},{"rsc":"$Ld","isPartial":"$@e","staleTime":"$c","varyParams":null},{"rsc":"$Lf","isPartial":"$@10","staleTime":"$c","varyParams":"$11"},{"rsc":"$L12","isPartial":"$@13","staleTime":"$c","varyParams":"$11"}],"isUpgradeableISRFallback":false,"a":"$@14","rootVaryParams":null,"needsRuntimeRequest":"$@15"}
+17:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"OutletBoundary"]
+18:"$Sreact.suspense"
+1a:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"ViewportBoundary"]
+1b:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"MetadataBoundary"]
+1c:I[27201,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"IconMark"]
+1d:I[39756,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+1e:I[37457,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+4:["$","$L3",null,{"iconNode":[["path",{"d":"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2","key":"975kel"}],["circle",{"cx":"12","cy":"7","r":"4","key":"17ys0d"}]],"className":"lucide-user w-4 h-4 text-violet-600 dark:text-violet-400"}]
+5:["$","strong",null,{"className":"font-semibold text-gray-900 dark:text-white","children":"iLoveFiles Team"}]
+6:["$","span",null,{"className":"flex items-center gap-2","children":[["$","$L3",null,{"iconNode":[["path",{"d":"M8 2v3","key":"1ioesn"}],["path",{"d":"M16 2v3","key":"otl347"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2","key":"h1oib"}],["path",{"d":"M3 9h18","key":"1pudct"}]],"className":"lucide-calendar w-4 h-4 text-violet-600 dark:text-violet-400"}],"2026-08-26"]}]
+7:["$","span",null,{"className":"flex items-center gap-2","children":[["$","$L3",null,{"iconNode":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 6v6l4 2","key":"mmk7yg"}]],"className":"lucide-clock w-4 h-4 text-violet-600 dark:text-violet-400"}],"12 min read"]}]
+16:T4cd4,
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+      When building modern web applications, e-commerce storefronts, or corporate websites, choosing the correct graphic format for brand logos, navigation icons, and UI illustrations is a vital design decision. On modern High-DPI screens—such as Apple Retina displays, 4K monitors, and mobile OLED displays—a low-resolution graphic will look pixelated and unappealing.
+    </p>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+      However, simply exporting giant high-resolution images leads to bloated page sizes, slow mobile download speeds, and degraded **Google Core Web Vitals** scores. The debate between **SVG (Scalable Vector Graphics)** and **PNG (Portable Network Graphics)** comes down to understanding the fundamental differences between **vector math** and **raster pixel grids**. In this comprehensive guide, we will break down the technical architecture, performance trade-offs, security considerations, and best practices for both formats.
+    </p>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Understanding the Technical Architecture</h2>
+
+    <h3 class="text-lg font-bold text-violet-600 dark:text-violet-400 mt-6 mb-2">1. SVG (Scalable Vector Graphics): Mathematical Geometry</h3>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      SVG is an open-standard, XML-based vector graphics format maintained by the W3C. Instead of saving color pixel coordinates in a grid, an SVG file contains structured text code describing geometric primitives—such as points, lines, curves, polygons, and fill gradients.
+    </p>
+    <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl text-xs overflow-x-auto font-mono my-3"><code>&lt;!-- Example of a simple SVG Vector Icon --&gt;
+&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"&gt;
+  &lt;circle cx="12" cy="12" r="10" /&gt;
+  &lt;path d="M12 8v4l3 3" /&gt;
+&lt;/svg&gt;</code></pre>
+    <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 text-[15px] space-y-1 mb-4">
+      <li><strong class="text-gray-900 dark:text-white">Infinite Scalability:</strong> Because shapes are calculated mathematically using the <code class="bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-violet-600 dark:text-violet-400 font-mono text-xs">viewBox</code> coordinate space, an SVG can scale up to fill a 100-inch billboard or down to a 16px favicon with zero pixelation or quality loss.</li>
+      <li><strong class="text-gray-900 dark:text-white">Tiny File Sizes for Simple UI:</strong> A simple vector icon often takes up less than **1 KB to 3 KB** of bandwidth.</li>
+      <li><strong class="text-gray-900 dark:text-white">CSS & JavaScript Manipulability:</strong> When embedded inline within HTML, SVG elements can be styled dynamically using CSS classes (changing colors on hover, supporting dark mode, or animating paths with JavaScript).</li>
+    </ul>
+
+    <h3 class="text-lg font-bold text-pink-600 dark:text-pink-400 mt-6 mb-2">2. PNG (Portable Network Graphics): Fixed Pixel Grids</h3>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      PNG is a bitmap (raster) format introduced to replace GIF. It stores visual information as a grid of individual pixels, where each pixel is assigned explicit RGBA (Red, Green, Blue, Alpha transparency) color values.
+    </p>
+    <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 text-[15px] space-y-1 mb-4">
+      <li><strong class="text-gray-900 dark:text-white">Pixel-Perfect Complex Rendering:</strong> PNG excels at rendering photorealistic scenes, complex digital paintings, noise textures, and intricate gradients that would require millions of vector mathematical equations.</li>
+      <li><strong class="text-gray-900 dark:text-white">True Alpha Transparency:</strong> PNG-24 supports 256 levels of alpha transparency, enabling smooth anti-aliased edges over any background color.</li>
+      <li><strong class="text-gray-900 dark:text-white">Fixed Scale Constraint:</strong> Upscaling a 200px wide PNG file to 600px causes severe blurriness and pixelation because the browser must interpolate non-existent pixel data.</li>
+    </ul>
+
+    <div class="my-6 p-5 rounded-2xl bg-violet-50/80 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/50">
+      <p class="text-violet-700 dark:text-violet-300 font-bold mb-1 text-[15px]">⚡ Need to Convert or Compress Raster Images?</p>
+      <p class="text-gray-700 dark:text-gray-300 text-[15px] leading-relaxed">
+        Convert heavy PNG files to modern WebP or shrink transparent assets instantly inside your browser memory using our <a href="/tools/image-converter" class="text-violet-600 dark:text-violet-400 hover:underline font-bold">Universal Format Converter</a>.
+      </p>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Comprehensive Comparison Matrix: SVG vs PNG vs WebP</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Evaluate the technical specifications across all three popular graphics formats:
+    </p>
+
+    <div class="overflow-x-auto my-6">
+      <table class="w-full text-left text-[14px] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden">
+        <thead class="bg-gray-100 dark:bg-gray-800/60 text-gray-900 dark:text-white font-bold">
+          <tr>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">Feature Parameter</th>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">SVG (Vector)</th>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">PNG (Raster)</th>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">WebP (Raster Next-Gen)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">Scalability / Zooming</td>
+            <td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">Infinite (Zero Blur)</td>
+            <td class="p-3 text-red-500 font-medium">Limited (Pixelates when enlarged)</td>
+            <td class="p-3 text-red-500 font-medium">Limited (Pixelates when enlarged)</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">File Size (Simple Logos)</td>
+            <td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">Ultra Small (1 KB - 5 KB)</td>
+            <td class="p-3 text-amber-600 dark:text-amber-400">Medium (15 KB - 80 KB)</td>
+            <td class="p-3 text-emerald-600 dark:text-emerald-400">Small (8 KB - 30 KB)</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">File Size (Complex Artwork)</td>
+            <td class="p-3 text-red-500 font-medium">Very Heavy (Millions of nodes)</td>
+            <td class="p-3 text-amber-600 dark:text-amber-400">Large (200 KB+)</td>
+            <td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">Optimized (50 KB - 120 KB)</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">CSS / Dark Mode Styling</td>
+            <td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">Native (fill, stroke, color)</td>
+            <td class="p-3 text-red-500 font-medium">Requires CSS Filters only</td>
+            <td class="p-3 text-red-500 font-medium">Requires CSS Filters only</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">Animation Capability</td>
+            <td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">CSS Keyframes & GSAP</td>
+            <td class="p-3 text-red-500 font-medium">Static (APNG is heavy)</td>
+            <td class="p-3 text-emerald-600 dark:text-emerald-400">Native Animated WebP</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">Ideal Target Assets</td>
+            <td class="p-3">Logos, UI Icons, Diagrams</td>
+            <td class="p-3">Text Screenshots, UI Mockups</td>
+            <td class="p-3">Blog Photos, Hero Banners</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">The Superpower of SVG: Dynamic CSS Theme Integration</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      One of the main reasons front-end engineers prefer inline SVGs for navigation bars and UI components is seamless integration with modern CSS color variables and dark mode toggles:
+    </p>
+
+    <div class="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-800 my-6">
+      <h3 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">💡 Automatic Dark Mode Color Matching with <code class="text-violet-600 dark:text-violet-400">currentColor</code></h3>
+      <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed mb-3">
+        By setting the <code class="bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-violet-600 dark:text-violet-400 font-mono text-xs">fill</code> or <code class="bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-violet-600 dark:text-violet-400 font-mono text-xs">stroke</code> attribute of an inline SVG path to <code class="bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-violet-600 dark:text-violet-400 font-mono text-xs">currentColor</code>, the vector icon inherits the text color of its parent container automatically!
+      </p>
+      <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl text-xs overflow-x-auto font-mono"><code>/* CSS styling automatically changes icon color in dark mode */
+.btn-primary { color: #1e293b; }
+.dark .btn-primary { color: #f8fafc; }
+
+/* SVG automatically inherits color without loading a second image file */
+.btn-primary svg { stroke: currentColor; }</code></pre>
+    </div>
+
+    <div class="my-6 p-5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/50">
+      <p class="text-indigo-700 dark:text-indigo-300 font-bold mb-1 text-[15px]">📉 Compress Heavy PNG UI Assets:</p>
+      <p class="text-gray-700 dark:text-gray-300 text-[15px] leading-relaxed">
+        If you must use PNG format for detailed screenshots or logos with heavy glow effects, shrink their file sizes by up to 70% using our <a href="/tools/image-compressor" class="text-violet-600 dark:text-violet-400 hover:underline font-bold">Smart Image Compressor Tool</a>.
+      </p>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">When SVG Can Backfire: Performance & Security Caveats</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Despite its advantages, SVG is not a silver bullet for every image on the web. Here are two critical edge cases where using SVG can hurt your site:
+    </p>
+
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mt-6 mb-3">1. Complex Vector Inflation (DOM Node Overload)</h3>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      If a designer converts a detailed digital painting or 3D illustration with complex shading into an SVG using auto-trace tools, the resulting XML file might contain **50,000+ path nodes**.
+    </p>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      When embedded inline, the browser engine must parse every single coordinate node into the Document Object Model (DOM), causing the CPU to lock during painting phases. In such cases, exporting a compressed **WebP or PNG** file is significantly faster and lighter than an uncompressed 5 MB SVG!
+    </p>
+
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mt-6 mb-3">2. Cross-Site Scripting (XSS) Security Risks</h3>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Because SVG files are XML markup, they can legally execute JavaScript code via <code class="bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-violet-600 dark:text-violet-400 font-mono text-xs">&lt;script&gt;</code> tags or <code class="bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-violet-600 dark:text-violet-400 font-mono text-xs">onload</code> event listeners!
+    </p>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Allowing end-users to upload un-sanitized SVG files (e.g., user profile avatars) opens your web server to malicious script injections. Always sanitize user-uploaded vector files using tools like DOMPurify or force user uploads to convert into PNG/WebP format.
+    </p>
+
+    <div class="my-6 p-5 rounded-2xl bg-pink-50/80 dark:bg-pink-950/30 border border-pink-200 dark:border-pink-800/50">
+      <p class="text-pink-700 dark:text-pink-300 font-bold mb-1 text-[15px]">📐 Resize Images for Exact Display Widths:</p>
+      <p class="text-gray-700 dark:text-gray-300 text-[15px] leading-relaxed">
+        Scale down oversized digital photos or screenshots before embedding them into documentation using our <a href="/tools/image-resizer" class="text-violet-600 dark:text-violet-400 hover:underline font-bold">Client-Side Image Resizer</a>.
+      </p>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Impact on Google Core Web Vitals</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Choosing the right format directly impacts your search performance metrics:
+    </p>
+
+    <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 text-[15px] space-y-2 mb-6">
+      <li>
+        <strong class="text-gray-900 dark:text-white">LCP (Largest Contentful Paint):</strong> Using a lightweight inline SVG logo in your website header allows the browser to render the header instantly without waiting for external network fetches.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">CLS (Cumulative Layout Shift):</strong> SVG elements utilizing explicit <code class="bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-violet-600 dark:text-violet-400 font-mono text-xs">viewBox</code> attributes allow browsers to calculate relative aspect ratios immediately, preventing page jumps during render.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">INP (Interaction to Next Paint):</strong> Avoid embedding huge SVGs with thousands of nodes, as re-calculating vector layouts during page scrolling can trigger frame drops and laggy UI response times.
+      </li>
+    </ul>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Actionable Decision Tree: SVG vs PNG</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+      <div class="p-5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50">
+        <h3 class="font-bold text-emerald-800 dark:text-emerald-300 text-[16px] mb-2">✅ Choose SVG When:</h3>
+        <ul class="list-disc pl-5 text-[14px] text-gray-700 dark:text-gray-300 space-y-1">
+          <li>Designing company brand logos and header headers</li>
+          <li>Creating navigation bar icons and UI buttons</li>
+          <li>Building vector infographics with flat colors</li>
+          <li>You need dynamic CSS hover effects or dark mode theme toggling</li>
+        </ul>
+      </div>
+      <div class="p-5 rounded-2xl bg-pink-50/80 dark:bg-pink-950/30 border border-pink-200 dark:border-pink-800/50">
+        <h3 class="font-bold text-pink-800 dark:text-pink-300 text-[16px] mb-2">✅ Choose PNG When:</h3>
+        <ul class="list-disc pl-5 text-[14px] text-gray-700 dark:text-gray-300 space-y-1">
+          <li>Publishing screenshots containing crisp UI text</li>
+          <li>Displaying artwork with complex textures or realistic drop-shadows</li>
+          <li>Creating social media preview cards (Open Graph images)</li>
+          <li>Accepting user profile photo uploads securely</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="my-6 p-5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50">
+      <p class="text-emerald-700 dark:text-emerald-300 font-bold mb-1 text-[15px]">📄 Need Images Combined into PDF Documents?</p>
+      <p class="text-gray-700 dark:text-gray-300 text-[15px] leading-relaxed">
+        Assemble PNG UI wireframes, PNG logos, and project documentation into a single printable report using our <a href="/tools/image-to-pdf" class="text-violet-600 dark:text-violet-400 hover:underline font-bold">Image to PDF Tool</a>.
+      </p>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Frequently Asked Questions (FAQs)</h2>
+
+    <div class="space-y-4 my-6">
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h4 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">How can I clean and shrink SVG files exported from Figma or Illustrator?</h4>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          Design tools often export hidden layers, editor metadata, and unnecessary comments. Run your SVG files through **SVGO** (SVG Optimizer) to strip unneeded code and reduce file sizes by 40% to 70%.
+        </p>
+      </div>
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h4 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">Can I use SVG for website favicon icons?</h4>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          Yes! Modern browsers support SVG favicons natively using <code class="bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded text-violet-600 dark:text-violet-400 font-mono text-xs">&lt;link rel="icon" type="image/svg+xml" href="/icon.svg"&gt;</code>, providing perfectly sharp browser tab icons across light and dark OS modes.
+        </p>
+      </div>
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h4 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">Is PNG better than WebP for transparent website logos?</h4>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          While PNG has universal support, **WebP with alpha transparency** is typically 25% smaller than PNG while maintaining crisp transparent backgrounds. Unless supporting legacy IE browsers, WebP or SVG is preferred.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Summary & Best Practices</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Optimizing web graphics requires matching the right asset format to the specific design use case. Use **SVG** for logos, icons, and dynamic UI elements that require scaling and dark mode styling. Use compressed **PNG or WebP** for complex raster graphics, screenshots, and photos. By following these principles, you will deliver a crisp visual experience while keeping your website lightning fast.
+    </p>
+  8:["$","div",null,{"className":"p-6 sm:p-10 rounded-3xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 shadow-sm","children":["$","div",null,{"className":"prose dark:prose-invert max-w-none \n            text-gray-700 dark:text-gray-300 \n            text-[15px] leading-relaxed \n            prose-headings:text-gray-900 dark:prose-headings:text-white \n            prose-headings:font-bold prose-headings:tracking-tight\n            prose-p:text-[15px] prose-p:leading-relaxed prose-p:font-normal\n            prose-li:text-[15px] prose-li:font-normal\n            prose-a:text-violet-600 dark:prose-a:text-violet-400 prose-a:no-underline hover:prose-a:underline\n            prose-strong:text-gray-900 dark:prose-strong:text-white\n            prose-code:text-violet-600 dark:prose-code:text-violet-300 prose-code:bg-violet-50 dark:prose-code:bg-violet-500/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none\n            space-y-5","dangerouslySetInnerHTML":{"__html":"$16"}}]}]
+9:["$","div",null,{"className":"p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-violet-500/10 via-pink-500/10 to-violet-500/10 border border-violet-500/20 flex flex-col sm:flex-row items-center justify-between gap-6","children":[["$","div",null,{"className":"space-y-1 text-center sm:text-left","children":[["$","h3",null,{"className":"text-lg font-bold text-gray-900 dark:text-white","children":["Written by ","iLoveFiles Team"]}],["$","p",null,{"className":"text-[15px] text-gray-600 dark:text-gray-400 font-normal","children":"Covering modern web tools, privacy workflows, and document utility guides."}]]}],["$","$L2",null,{"href":"/","className":"px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm transition-all shadow-md flex-shrink-0","children":"Try ILoveFiles Tools"}]]}]
+a:["$","$L17",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@19"}]}]
+d:["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#060911","media":"(prefers-color-scheme: dark)"}]]}],["$","div",null,{"hidden":true,"children":["$","$L1b",null,{"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"SVG vs PNG: Which Image Format is Best for Web Logos, Icons, and Graphics? | ILoveFiles Blog - iLoveFiles"}],["$","meta","1",{"name":"description","content":"Master web asset design and performance. Learn when to use vector SVG vs raster PNG formats for brand logos, UI icons, and transparent graphics to maximize crisp resolution, reduce DOM overhead, and boost Core Web Vitals."}],["$","link","2",{"rel":"author","href":"https://technosagar.in/"}],["$","meta","3",{"name":"author","content":"Techno Sagar"}],["$","link","4",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","5",{"name":"keywords","content":"I Love Files,ilovefiles,PDF converter online,compress PDF free,merge PDF files,image format converter,HEIC to JPG,compress image online,free online PDF tools,secure browser file processing"}],["$","meta","6",{"name":"creator","content":"Techno Sagar"}],["$","meta","7",{"name":"publisher","content":"I Love Files"}],["$","meta","8",{"name":"robots","content":"index, follow"}],["$","meta","9",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","10",{"name":"google-adsense-account","content":"ca-pub-9634982923123722"}],["$","link","11",{"rel":"canonical","href":"https://ilovefiles.in"}],["$","meta","12",{"name":"google-site-verification","content":"08loZJ_ToNV1V0lO0GZ97JYpbgFmrq5A8MbaShH5Yp4"}],["$","meta","13",{"property":"og:title","content":"SVG vs PNG: Which Image Format is Best for Web Logos, Icons, and Graphics?"}],["$","meta","14",{"property":"og:description","content":"Master web asset design and performance. Learn when to use vector SVG vs raster PNG formats for brand logos, UI icons, and transparent graphics to maximize crisp resolution, reduce DOM overhead, and boost Core Web Vitals."}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"property":"article:published_time","content":"2026-08-26"}],["$","meta","17",{"property":"article:author","content":"iLoveFiles Team"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"SVG vs PNG: Which Image Format is Best for Web Logos, Icons, and Graphics?"}],["$","meta","20",{"name":"twitter:description","content":"Master web asset design and performance. Learn when to use vector SVG vs raster PNG formats for brand logos, UI icons, and transparent graphics to maximize crisp resolution, reduce DOM overhead, and boost Core Web Vitals."}],["$","link","21",{"rel":"shortcut icon","href":"/icon.svg"}],["$","link","22",{"rel":"icon","href":"/icon.svg"}],["$","link","23",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}],["$","$L1c","24",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+f:["$","$1","c",{"children":[null,["$","$L1d",null,{"parallelRouterKey":"children","template":["$","$L1e",null,{}]}]]}]
+12:["$","$1","c",{"children":[null,["$","$L1d",null,{"parallelRouterKey":"children","template":["$","$L1e",null,{}]}]]}]
+15:true
+19:null
+c:300
+c:C
+14:0
+e:"$undefined"
+10:"$undefined"
+13:"$undefined"
+b:"$undefined"

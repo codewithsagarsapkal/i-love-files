@@ -1,0 +1,176 @@
+1:"$Sreact.fragment"
+2:I[80492,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"ThemeProvider"]
+3:I[79520,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],""]
+4:I[62319,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+5:I[39756,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+6:I[37457,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+7:I[36768,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js","/_next/static/chunks/0hdnj0vo2d3t3.js"],"default"]
+8:I[5014,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+12:I[68027,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default",1]
+:HL["/_next/static/chunks/3h_5kj2-9m105.css","style"]
+:HL["/_next/static/media/797e433ab948586e-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/caa3a2e1cccd8315-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+10:X
+0:{"P":null,"c":["","blog","how-to-convert-jpg-to-pdf-high-quality"],"q":"","i":false,"f":[[["",{"children":["blog",{"children":[["slug","how-to-convert-jpg-to-pdf-high-quality","d",[]],{"children":["__PAGE__",{},"$undefined","$undefined",4608]},"$undefined","$undefined",4608]},"$undefined","$undefined",4608]},"$undefined","$undefined",4624],[["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3h_5kj2-9m105.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3fntmmi971322.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/_next/static/chunks/3pvia2v64doi2.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__variable","children":["$","body",null,{"suppressHydrationWarning":true,"className":"min-h-screen flex flex-col justify-between antialiased bg-white text-gray-900 dark:bg-[#060911] dark:text-gray-100 transition-colors duration-200","children":["$","$L2",null,{"attribute":"class","defaultTheme":"light","enableSystem":false,"disableTransitionOnChange":true,"children":[["$","$L3",null,{"src":"https://www.googletagmanager.com/gtag/js?id=G-M8MCRQVFDK","strategy":"afterInteractive"}],["$","$L3",null,{"id":"google-analytics","strategy":"afterInteractive","children":"\n              window.dataLayer = window.dataLayer || [];\n              function gtag(){dataLayer.push(arguments);}\n              gtag('js', new Date());\n              gtag('config', 'G-M8MCRQVFDK');\n            "}],["$","$L3",null,{"async":true,"src":"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9634982923123722","crossOrigin":"anonymous","strategy":"afterInteractive"}],["$","$L4",null,{}],["$","main",null,{"className":"flex-grow","children":["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L7",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","footer",null,{"className":"border-t border-gray-200 dark:border-white/10 bg-slate-950 text-gray-400 mt-20","children":[["$","div",null,{"className":"border-b border-gray-200 dark:border-white/5 py-8 bg-violet-500/5","children":["$","div",null,{"className":"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left","children":[["$","div",null,{"className":"flex items-center justify-center md:justify-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/5","children":[["$","div",null,{"className":"p-2.5 rounded-xl bg-violet-500/10 text-violet-400 shrink-0","children":["$","$L8",null,{"ref":"$undefined","iconNode":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z","key":"oel41y"}],["path",{"d":"m9 12 2 2 4-4","key":"dzmm74"}]],"className":"lucide-shield-check w-5 h-5"}]}],["$","div",null,{"children":[["$","h4",null,{"className":"text-white font-semibold text-sm sm:text-base","children":"Private by Design"}],["$","p",null,{"className":"text-xs sm:text-sm text-gray-400 mt-0.5 font-normal","children":"Most tools run inside your browser."}]]}]]}],["$","div",null,{"className":"flex items-center justify-center md:justify-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/5","children":[["$","div",null,{"className":"p-2.5 rounded-xl bg-pink-500/10 text-pink-400 shrink-0","children":["$","$L8",null,{"ref":"$undefined","iconNode":[["path",{"d":"M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z","key":"1v7up4"}]],"className":"lucide-zap w-5 h-5"}]}],["$","div",null,{"children":[["$","h4",null,{"className":"text-white font-semibold text-sm sm:text-base","children":"Ultra Fast Speed"}],["$","p",null,{"className":"text-xs sm:text-sm text-gray-400 mt-0.5 font-normal","children":"No upload queue for in-browser tools."}]]}]]}],["$","div",null,{"className":"flex items-center justify-center md:justify-start gap-3 p-3 rounded-2xl bg-white/5 border border-white/5","children":["$L9","$La"]}]]}]}],"$Lb","$Lc"]}]]}]}]}]]}],{"children":["$Ld",{"children":["$Le",{"children":["$Lf",{},null,false,null]},null,false,"$10"]},null,false,"$10"]},null,false,null],"$L11",false]],"m":"$undefined","G":["$12",["$L13"]],"S":true,"h":null,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"HR72dAMUw99xVE3pAZLTE"}
+14:I[22016,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],""]
+18:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"OutletBoundary"]
+19:"$Sreact.suspense"
+1b:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"ViewportBoundary"]
+1d:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"MetadataBoundary"]
+9:["$","div",null,{"className":"p-2.5 rounded-xl bg-indigo-500/10 text-indigo-400 shrink-0","children":["$","$L8",null,{"ref":"$undefined","iconNode":[["rect",{"width":"18","height":"11","x":"3","y":"11","rx":"2","ry":"2","key":"1w4ew1"}],["path",{"d":"M7 11V7a5 5 0 0 1 10 0v4","key":"fwvmzm"}]],"className":"lucide-lock w-5 h-5"}]}]
+a:["$","div",null,{"children":[["$","h4",null,{"className":"text-white font-semibold text-sm sm:text-base","children":"Nothing Stored"}],["$","p",null,{"className":"text-xs sm:text-sm text-gray-400 mt-0.5 font-normal","children":"We never keep your files."}]]}]
+b:["$","div",null,{"className":"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8","children":[["$","div",null,{"className":"space-y-4 sm:col-span-2 md:col-span-1","children":[["$","$L14",null,{"href":"/","className":"inline-flex items-center gap-2 text-xl font-black text-white tracking-tight group","children":[["$","div",null,{"className":"p-1.5 rounded-lg bg-violet-500/10 text-violet-400 group-hover:scale-110 transition-transform","children":["$","$L8",null,{"ref":"$undefined","iconNode":[["path",{"d":"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z","key":"1s2grr"}],["path",{"d":"M20 2v4","key":"1rf3ol"}],["path",{"d":"M22 4h-4","key":"gwowj6"}],["circle",{"cx":"4","cy":"20","r":"2","key":"6kqj1y"}]],"className":"lucide-sparkles w-5 h-5"}]}],["$","span",null,{"children":"I Love Files"}]]}],["$","p",null,{"className":"text-xs sm:text-sm text-gray-400 leading-relaxed font-normal","children":"Your privacy-first platform for fast and free online PDF & image utilities. Compress, convert, and organize right in your browser."}]]}],["$","div",null,{"className":"space-y-3","children":[["$","h3",null,{"className":"text-xs font-bold uppercase tracking-wider text-white","children":"PDF Tools"}],["$","ul",null,{"className":"space-y-2 text-xs sm:text-sm font-normal","children":[["$","li",null,{"children":["$","$L14",null,{"href":"/tools/pdf-merger","className":"hover:text-violet-400 transition-colors","children":"PDF Merger"}]}],["$","li",null,{"children":["$","$L14",null,{"href":"/tools/pdf-splitter","className":"hover:text-violet-400 transition-colors","children":"PDF Splitter"}]}],["$","li",null,{"children":["$","$L14",null,{"href":"/tools/pdf-compressor","className":"hover:text-violet-400 transition-colors","children":"PDF Compressor"}]}],["$","li",null,{"children":["$","$L14",null,{"href":"/tools/image-to-pdf","className":"hover:text-violet-400 transition-colors","children":"Image to PDF"}]}],["$","li",null,{"children":["$","$L14",null,{"href":"/tools/pdf-to-image","className":"hover:text-violet-400 transition-colors","children":"PDF to Image"}]}]]}]]}],["$","div",null,{"className":"space-y-3","children":[["$","h3",null,{"className":"text-xs font-bold uppercase tracking-wider text-white","children":"Image Tools"}],["$","ul",null,{"className":"space-y-2 text-xs sm:text-sm font-normal","children":[["$","li",null,{"children":["$","$L14",null,{"href":"/tools/image-compressor","className":"hover:text-violet-400 transition-colors","children":"Smart Compressor"}]}],["$","li",null,{"children":["$","$L14",null,{"href":"/tools/image-converter","className":"hover:text-violet-400 transition-colors","children":"Format Converter"}]}],["$","li",null,{"children":["$","$L14",null,{"href":"/tools/image-resizer","className":"hover:text-violet-400 transition-colors","children":"Resizer & Cropper"}]}],["$","li",null,{"children":["$","$L14",null,{"href":"/tools/exif-cleaner","className":"hover:text-violet-400 transition-colors","children":"EXIF Privacy Cleaner"}]}]]}]]}],["$","div",null,{"className":"space-y-3","children":[["$","h3",null,{"className":"text-xs font-bold uppercase tracking-wider text-white","children":"Company"}],["$","ul",null,{"className":"space-y-2 text-xs sm:text-sm font-normal","children":[["$","li",null,{"children":["$","$L14",null,{"href":"/about","className":"hover:text-violet-400 transition-colors","children":"About Us"}]}],["$","li",null,{"children":["$","$L14",null,{"href":"/contact","className":"hover:text-violet-400 transition-colors","children":"Contact Us"}]}],["$","li",null,{"children":["$","$L14",null,{"href":"/#tools","className":"hover:text-violet-400 transition-colors","children":"All Tools"}]}],["$","li",null,{"children":["$","$L14",null,{"href":"/blog","className":"hover:text-violet-400 transition-colors","children":"Blog & News"}]}]]}]]}],["$","div",null,{"className":"space-y-3","children":[["$","h3",null,{"className":"text-xs font-bold uppercase tracking-wider text-white","children":"Legal"}],["$","ul",null,{"className":"space-y-2 text-xs sm:text-sm font-normal","children":[["$","li",null,{"children":["$","$L14",null,{"href":"/privacy-policy","className":"hover:text-violet-400 transition-colors","children":"Privacy Policy"}]}],"$L15","$L16"]}]]}]]}]
+c:["$","div",null,{"className":"border-t border-white/5 py-6 bg-slate-950/80","children":["$","div",null,{"className":"max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs sm:text-sm font-normal text-center md:text-left","children":[["$","p",null,{"children":["© ",2026," I Love Files. All rights reserved."]}],["$","p",null,{"className":"text-gray-400","children":["Developed and maintained by"," ",["$","a",null,{"href":"https://technosagar.in/","target":"_blank","rel":"noopener noreferrer","className":"text-violet-400 font-semibold hover:underline hover:text-violet-300 transition-colors","children":"Techno Sagar"}]]}],["$","p",null,{"className":"flex items-center justify-center gap-1.5 text-gray-500","children":["Made with ",["$","$L8",null,{"ref":"$undefined","iconNode":[["path",{"d":"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5","key":"mvr1a0"}]],"className":"lucide-heart w-4 h-4 text-pink-500 fill-pink-500 inline"}]," for fast file workflows"]}]]}]}]
+d:["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+e:["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L6",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+f:["$","$1","c",{"children":["$L17",null,["$","$L18",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]]}]
+11:["$","$1","h",{"children":[null,["$","$L1b",null,{"children":"$L1c"}],["$","div",null,{"hidden":true,"children":["$","$L1d",null,{"children":["$","$19",null,{"name":"Next.Metadata","children":"$L1e"}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+13:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/3h_5kj2-9m105.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+10:C
+15:["$","li",null,{"children":["$","$L14",null,{"href":"/terms","className":"hover:text-violet-400 transition-colors","children":"Terms of Service"}]}]
+16:["$","li",null,{"children":["$","$L14",null,{"href":"/disclaimer","className":"hover:text-violet-400 transition-colors","children":"Disclaimer"}]}]
+17:["$","article",null,{"className":"max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"How to Convert JPG to PDF Online in High Quality (Complete Resolution Guide)\",\"description\":\"Convert scanned images, JPGs, PNGs, and photos to a professional PDF document with custom margins, paper sizing, and zero pixelation.\",\"author\":{\"@type\":\"Person\",\"name\":\"iLoveFiles Team\"},\"datePublished\":\"2026-09-19\"}"}}],["$","div",null,{"className":"flex items-center justify-between","children":[["$","$L14",null,{"href":"/blog","className":"inline-flex items-center gap-2 text-[15px] font-medium text-gray-600 dark:text-gray-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors","children":[["$","$L8",null,{"ref":"$undefined","iconNode":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]],"className":"lucide-arrow-left w-4 h-4"}]," Back to Blog"]}],["$","span",null,{"className":"inline-flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20","children":[["$","$L8",null,{"ref":"$undefined","iconNode":"$0:f:0:1:0:props:children:1:props:children:props:children:props:children:5:props:children:0:props:children:props:children:0:props:children:0:props:children:props:iconNode","className":"lucide-shield-check w-3.5 h-3.5"}]," Verified Guide"]}]]}],["$","header",null,{"className":"p-6 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 shadow-sm space-y-6","children":[["$","div",null,{"className":"flex flex-wrap items-center gap-3","children":[["$","span",null,{"className":"px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 text-xs font-semibold tracking-wide uppercase flex items-center gap-1.5","children":[["$","$L8",null,{"ref":"$undefined","iconNode":[["path",{"d":"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z","key":"vktsd0"}],["circle",{"cx":"7.5","cy":"7.5","r":".5","fill":"currentColor","key":"kqv944"}]],"className":"lucide-tag w-3 h-3"}],"Image & PDF Conversion"]}],["$","span",null,{"className":"text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1","children":[["$","$L8",null,{"ref":"$undefined","iconNode":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z","key":"1fyvmf"}]],"className":"lucide-book-open w-3.5 h-3.5"}]," Article"]}]]}],["$","h1",null,{"className":"text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight","children":"How to Convert JPG to PDF Online in High Quality (Complete Resolution Guide)"}],["$","p",null,{"className":"text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal","children":"Convert scanned images, JPGs, PNGs, and photos to a professional PDF document with custom margins, paper sizing, and zero pixelation."}],["$","div",null,{"className":"flex flex-wrap items-center gap-y-3 gap-x-6 text-[15px] text-gray-600 dark:text-gray-400 pt-4 border-t border-gray-100 dark:border-white/5 font-normal","children":[["$","span",null,{"className":"flex items-center gap-2","children":[["$","$L8",null,{"ref":"$undefined","iconNode":[["path",{"d":"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2","key":"975kel"}],["circle",{"cx":"12","cy":"7","r":"4","key":"17ys0d"}]],"className":"lucide-user w-4 h-4 text-violet-600 dark:text-violet-400"}],["$","strong",null,{"className":"font-semibold text-gray-900 dark:text-white","children":"iLoveFiles Team"}]]}],["$","span",null,{"className":"flex items-center gap-2","children":[["$","$L8",null,{"ref":"$undefined","iconNode":[["path",{"d":"M8 2v3","key":"1ioesn"}],["path",{"d":"M16 2v3","key":"otl347"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2","key":"h1oib"}],["path",{"d":"M3 9h18","key":"1pudct"}]],"className":"lucide-calendar w-4 h-4 text-violet-600 dark:text-violet-400"}],"2026-09-19"]}],"$L1f"]}]]}],"$L20","$L21"]}]
+1f:["$","span",null,{"className":"flex items-center gap-2","children":[["$","$L8",null,{"ref":"$undefined","iconNode":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 6v6l4 2","key":"mmk7yg"}]],"className":"lucide-clock w-4 h-4 text-violet-600 dark:text-violet-400"}],"10 min read"]}]
+22:T2a66,
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+      Converting standalone photos, mobile document scans, or design mockups into polished PDF documents is a frequent daily requirement. Whether submitting identity documents, sending signed contracts, or compiling photos into an electronic portfolio, standard image uploads (JPG/PNG) are often rejected by official portals that require structured PDF uploads.
+    </p>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+      Converting images to PDF involves more than simply changing the file extension. Proper conversion requires correct DPI scaling, proper page boundaries, aspect ratio preservation, and appropriate compression. This guide outlines how to convert images to clean, high-quality PDFs without losing sharpness or risking cloud privacy leaks.
+    </p>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Under the Hood: How Image Raster Embedding Works in PDF Structures</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      When an image file (JPG or PNG) is converted into a PDF, the conversion engine wraps the raw image bitstream into an internal PDF object called an <strong>XObject Subtype /Image</strong>. Understanding this structure helps prevent common document distortion issues:
+    </p>
+
+    <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 text-[15px] space-y-3 mb-6">
+      <li>
+        <strong class="text-gray-900 dark:text-white">DCTDecode Filter Pass-Through:</strong> Standard JPEG files use Discrete Cosine Transform (DCT) compression. High-quality converters insert the raw JPEG data stream directly into the PDF using a <code class="text-sm bg-gray-100 dark:bg-gray-800 px-1 py-0.5 rounded text-violet-600 dark:text-violet-400">/DCTDecode</code> stream filter, preventing quality loss from re-encoding.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">FlateDecode Stream Compression:</strong> PNG images (which use lossless zlib compression) are encapsulated using the <code class="text-sm bg-gray-100 dark:bg-gray-800 px-1 py-0.5 rounded text-violet-600 dark:text-violet-400">/FlateDecode</code> filter, maintaining transparent backgrounds and sharp text details.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Coordinate Transformation Matrix (CTM):</strong> PDF pages use a 72-point-per-inch coordinate grid. The converter calculates a CTM matrix to scale raw pixel dimensions (e.g., 3000x4000 pixels) to physical page dimensions (e.g., 595x842 points for A4 size) without aspect ratio distortion.
+      </li>
+    </ul>
+
+    <div class="my-6 p-5 rounded-2xl bg-violet-50/80 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/50">
+      <p class="text-violet-700 dark:text-violet-300 font-bold mb-1 text-[15px]">💡 Quick Productivity Shortcut:</p>
+      <p class="text-gray-700 dark:text-gray-300 text-[15px] leading-relaxed">
+        Convert your images, receipts, or photos into a clean PDF instantly with custom margins and page formats using our private <a href="/tools/image-to-pdf" class="text-violet-600 dark:text-violet-400 hover:underline font-bold">JPG to PDF Converter</a>.
+      </p>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Image Source Formats: JPG vs PNG vs WEBP in PDF Conversion</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Different source image formats behave differently during PDF generation:
+    </p>
+
+    <div class="overflow-x-auto my-6">
+      <table class="w-full text-left text-[14px] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden">
+        <thead class="bg-gray-100 dark:bg-gray-800/60 text-gray-900 dark:text-white font-bold">
+          <tr>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">Source Format</th>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">Compression Type</th>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">Best PDF Use Case</th>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">PDF Output Size</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">JPG / JPEG</td>
+            <td class="p-3">Lossy (DCT Compression)</td>
+            <td class="p-3">Camera photos, color document scans</td>
+            <td class="p-3 font-medium text-emerald-600 dark:text-emerald-400">Compact (300 KB – 1.5 MB)</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">PNG</td>
+            <td class="p-3">Lossless (Zip/Flate)</td>
+            <td class="p-3">Scanned text documents, line art, diagrams</td>
+            <td class="p-3 font-medium text-amber-600 dark:text-amber-400">Moderate (1 MB – 4 MB)</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">WEBP / TIFF</td>
+            <td class="p-3">Modern Hybrid / Lossless</td>
+            <td class="p-3">High-resolution graphics, web artwork</td>
+            <td class="p-3">Variable based on DPI settings</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Step-by-Step Blueprint: Converting JPGs to PDF with Optimal Page Sizing</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Follow these steps to produce clean, high-resolution PDFs from image files:
+    </p>
+
+    <ol class="list-decimal pl-6 text-gray-700 dark:text-gray-300 text-[15px] space-y-3 mb-6">
+      <li>
+        <strong class="text-gray-900 dark:text-white">Step 1: Upload Source Images</strong><br />
+        Drag and drop your images into the converter interface. You can select single photos or batch-select dozens of pages at once.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Step 2: Pre-Process Large Images</strong><br />
+        If you are converting high-resolution 4K or 20 MP camera photos, consider resizing them using our free <a href="/tools/image-resizer" class="text-violet-600 dark:text-violet-400 hover:underline font-bold">Image Resizer Tool</a> to prevent unnecessarily huge output PDF file sizes.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Step 3: Select Page Orientation & Margins</strong><br />
+        Choose your target page size (e.g., A4 or US Letter). Choose <em>Portrait</em> or <em>Landscape</em> orientation, or select <em>Auto-Detect</em> to let the tool match page orientation to each image automatically.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Step 4: Reorder Image Thumbnails</strong><br />
+        Drag image thumbnails to adjust page sequence so your output PDF follows the correct logical order.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Step 5: Generate and Download the PDF</strong><br />
+        Click <em>Convert to PDF</em>. The WebAssembly HTML5 canvas engine embeds image bitstreams into the PDF file structure locally in RAM for immediate download.
+      </li>
+    </ol>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Troubleshooting Common Image-to-PDF Conversion Issues</h2>
+
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mt-6 mb-3">1. Why did the converted PDF turn out blurry?</h3>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Blurry PDF output typically results from low-resolution source images or forced upscaling. Ensure source images have a minimum resolution of 1920x1080 pixels (or 300 DPI) for document scans to maintain sharp text rendering.
+    </p>
+
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mt-6 mb-3">2. How can I extract images back out of a PDF?</h3>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      If you need to recover original image files from a compiled PDF document, use our fast <a href="/tools/pdf-to-image" class="text-violet-600 dark:text-violet-400 hover:underline font-bold">PDF to JPG Converter</a> to extract high-resolution JPEGs page by page.
+    </p>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Frequently Asked Questions (FAQs)</h2>
+
+    <div class="space-y-4 my-6">
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h4 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">Are my personal photo scans or identity cards uploaded to a remote server?</h4>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          No. All image encoding and PDF generation happen 100% locally in your browser memory using WebAssembly. Your photos and sensitive documents are never uploaded to remote servers.
+        </p>
+      </div>
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h4 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">Can I combine multiple JPG files into a single multi-page PDF?</h4>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          Yes! You can upload dozens of image files simultaneously, arrange their order, and compile them into a single multi-page PDF document.
+        </p>
+      </div>
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h4 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">How do I keep document page margins consistent?</h4>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          Select standard margin presets (e.g., Small, Medium, or None) in the converter options. Setting uniform margins ensures consistent framing across all pages.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Conclusion & Final Takeaways</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Converting images to PDF provides a clean, standardized format for sharing documents across different operating systems. By paying attention to image resolution, page dimensions, and using private client-side conversion tools, you can generate clean PDFs while keeping your personal photos and data secure.
+    </p>
+  20:["$","div",null,{"className":"p-6 sm:p-10 rounded-3xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 shadow-sm","children":["$","div",null,{"className":"prose dark:prose-invert max-w-none \n            text-gray-700 dark:text-gray-300 \n            text-[15px] leading-relaxed \n            prose-headings:text-gray-900 dark:prose-headings:text-white \n            prose-headings:font-bold prose-headings:tracking-tight\n            prose-p:text-[15px] prose-p:leading-relaxed prose-p:font-normal\n            prose-li:text-[15px] prose-li:font-normal\n            prose-a:text-violet-600 dark:prose-a:text-violet-400 prose-a:no-underline hover:prose-a:underline\n            prose-strong:text-gray-900 dark:prose-strong:text-white\n            prose-code:text-violet-600 dark:prose-code:text-violet-300 prose-code:bg-violet-50 dark:prose-code:bg-violet-500/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none\n            space-y-5","dangerouslySetInnerHTML":{"__html":"$22"}}]}]
+21:["$","div",null,{"className":"p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-violet-500/10 via-pink-500/10 to-violet-500/10 border border-violet-500/20 flex flex-col sm:flex-row items-center justify-between gap-6","children":[["$","div",null,{"className":"space-y-1 text-center sm:text-left","children":[["$","h3",null,{"className":"text-lg font-bold text-gray-900 dark:text-white","children":["Written by ","iLoveFiles Team"]}],["$","p",null,{"className":"text-[15px] text-gray-600 dark:text-gray-400 font-normal","children":"Covering modern web tools, privacy workflows, and document utility guides."}]]}],["$","$L14",null,{"href":"/","className":"px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm transition-all shadow-md flex-shrink-0","children":"Try ILoveFiles Tools"}]]}]
+1c:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#060911","media":"(prefers-color-scheme: dark)"}]]
+23:I[27201,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"IconMark"]
+1a:null
+1e:[["$","title","0",{"children":"How to Convert JPG to PDF Online in High Quality (Complete Resolution Guide) | ILoveFiles Blog - iLoveFiles"}],["$","meta","1",{"name":"description","content":"Convert scanned images, JPGs, PNGs, and photos to a professional PDF document with custom margins, paper sizing, and zero pixelation."}],["$","link","2",{"rel":"author","href":"https://technosagar.in/"}],["$","meta","3",{"name":"author","content":"Techno Sagar"}],["$","link","4",{"rel":"manifest","href":"/manifest.webmanifest","crossOrigin":"$undefined"}],["$","meta","5",{"name":"keywords","content":"I Love Files,ilovefiles,PDF converter online,compress PDF free,merge PDF files,image format converter,HEIC to JPG,compress image online,free online PDF tools,secure browser file processing"}],["$","meta","6",{"name":"creator","content":"Techno Sagar"}],["$","meta","7",{"name":"publisher","content":"I Love Files"}],["$","meta","8",{"name":"robots","content":"index, follow"}],["$","meta","9",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","10",{"name":"google-adsense-account","content":"ca-pub-9634982923123722"}],["$","link","11",{"rel":"canonical","href":"https://ilovefiles.in"}],["$","meta","12",{"name":"google-site-verification","content":"08loZJ_ToNV1V0lO0GZ97JYpbgFmrq5A8MbaShH5Yp4"}],["$","meta","13",{"property":"og:title","content":"How to Convert JPG to PDF Online in High Quality (Complete Resolution Guide)"}],["$","meta","14",{"property":"og:description","content":"Convert scanned images, JPGs, PNGs, and photos to a professional PDF document with custom margins, paper sizing, and zero pixelation."}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"property":"article:published_time","content":"2026-09-19"}],["$","meta","17",{"property":"article:author","content":"iLoveFiles Team"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"How to Convert JPG to PDF Online in High Quality (Complete Resolution Guide)"}],["$","meta","20",{"name":"twitter:description","content":"Convert scanned images, JPGs, PNGs, and photos to a professional PDF document with custom margins, paper sizing, and zero pixelation."}],["$","link","21",{"rel":"shortcut icon","href":"/icon.svg"}],["$","link","22",{"rel":"icon","href":"/icon.svg"}],["$","link","23",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}],["$","$L23","24",{}]]

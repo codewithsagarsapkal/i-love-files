@@ -1,0 +1,37 @@
+1:"$Sreact.fragment"
+3:I[34800,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js","/_next/static/chunks/2blhjc892_az_.js","/_next/static/chunks/0fd6g666qvvmx.js","/_next/static/chunks/3osaex9-h__ww.js","/_next/static/chunks/09rkrnpp11dzo.js"],"default"]
+4:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"OutletBoundary"]
+5:"$Sreact.suspense"
+9:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"ViewportBoundary"]
+a:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"MetadataBoundary"]
+2:T5ea,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert a Word document to PDF for free?","acceptedAnswer":{"@type":"Answer","text":"Add your .doc or .docx file in the box above, press Convert, and download the PDF when it is ready. It is free and needs no account."}},{"@type":"Question","name":"Is my document uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"Yes, to our own conversion server, because an accurate Word-to-PDF conversion needs LibreOffice, which cannot run in a browser. The file travels over HTTPS and is deleted as soon as the PDF has been sent back. We do not store, read or share it."}},{"@type":"Question","name":"Will my original document formatting and fonts change?","acceptedAnswer":{"@type":"Answer","text":"In most documents, no. Layout, tables, images and page breaks are kept. If your document uses an unusual custom font that is not installed on our server, a similar font is used instead."}},{"@type":"Question","name":"Why is the first conversion slow?","acceptedAnswer":{"@type":"Answer","text":"The conversion server sleeps when nobody has used it for a while. The first request wakes it up, which can take up to a minute. After that, conversions usually take a few seconds."}},{"@type":"Question","name":"Does iLoveFiles keep copies of my files?","acceptedAnswer":{"@type":"Answer","text":"No. The uploaded document and the generated PDF are deleted from the server as soon as the download has been sent."}}]}8:X
+1b:X
+1b:C
+0:{"buildId":"HR72dAMUw99xVE3pAZLTE","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{}]],[["$","script","script-0",{"src":"/_next/static/chunks/0fd6g666qvvmx.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/3osaex9-h__ww.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/09rkrnpp11dzo.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#060911","media":"(prefers-color-scheme: dark)"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Free Word to PDF Converter Online - iLoveFiles"}],["$","meta","1",{"name":"description","content":"Convert Word documents (DOC and DOCX) to PDF for free. Fonts, tables, images and page breaks are kept. No sign-up, no watermark."}],["$","link","2",{"rel":"author","href":"https://technosagar.in/"}],["$","meta","3",{"name":"author","content":"Techno Sagar"}],["$","link","4",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","5",{"name":"keywords","content":"I Love Files,ilovefiles,PDF converter online,compress PDF free,merge PDF files,image format converter,HEIC to JPG,compress image online,free online PDF tools,secure browser file processing"}],["$","meta","6",{"name":"creator","content":"Techno Sagar"}],["$","meta","7",{"name":"publisher","content":"I Love Files"}],["$","meta","8",{"name":"robots","content":"index, follow"}],["$","meta","9",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","10",{"name":"google-adsense-account","content":"ca-pub-9634982923123722"}],["$","link","11",{"rel":"canonical","href":"https://ilovefiles.in/tools/word-to-pdf"}],["$","meta","12",{"name":"google-site-verification","content":"08loZJ_ToNV1V0lO0GZ97JYpbgFmrq5A8MbaShH5Yp4"}],"$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15","$L16"]}]}]}],"$L17"]}],"isPartial":"$@18","staleTime":"$8","varyParams":null},{"rsc":"$L19","isPartial":"$@1a","staleTime":"$8","varyParams":"$1b"},{"rsc":"$L1c","isPartial":"$@1d","staleTime":"$8","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@1e","rootVaryParams":null,"needsRuntimeRequest":"$@1f"}
+20:I[27201,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"IconMark"]
+21:I[39756,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+22:I[37457,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+6:null
+b:["$","meta","13",{"property":"og:title","content":"Free Word to PDF Converter Online - iLoveFiles"}]
+c:["$","meta","14",{"property":"og:description","content":"Turn DOC and DOCX files into PDFs with the original layout. Free, no sign-up."}]
+d:["$","meta","15",{"property":"og:url","content":"https://ilovefiles.in/tools/word-to-pdf"}]
+e:["$","meta","16",{"property":"og:site_name","content":"iLoveFiles"}]
+f:["$","meta","17",{"property":"og:type","content":"website"}]
+10:["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}]
+11:["$","meta","19",{"name":"twitter:title","content":"Free Word to PDF Converter Online | iLoveFiles"}]
+12:["$","meta","20",{"name":"twitter:description","content":"Turn DOC and DOCX files into PDFs with the original layout."}]
+13:["$","link","21",{"rel":"shortcut icon","href":"/icon.svg"}]
+14:["$","link","22",{"rel":"icon","href":"/icon.svg"}]
+15:["$","link","23",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}]
+16:["$","$L20","24",{}]
+17:["$","meta",null,{"name":"next-size-adjust","content":""}]
+19:["$","$1","c",{"children":[null,["$","$L21",null,{"parallelRouterKey":"children","template":["$","$L22",null,{}]}]]}]
+1c:["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/2blhjc892_az_.js","async":true}]],["$","div",null,{"className":"w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6","children":["$","div",null,{"className":"grid grid-cols-1  gap-6 items-start","children":[false,["$","main",null,{"className":"w-full min-w-0 space-y-8","children":[["$","$L21",null,{"parallelRouterKey":"children","template":["$","$L22",null,{}]}],false]}],false]}]}]]}]
+1f:true
+8:300
+8:C
+1e:0
+18:"$undefined"
+1a:"$undefined"
+1d:"$undefined"
+7:"$undefined"

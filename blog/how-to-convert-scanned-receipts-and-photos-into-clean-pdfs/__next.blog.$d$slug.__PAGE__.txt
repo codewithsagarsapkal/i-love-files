@@ -1,0 +1,214 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],""]
+3:I[5014,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+c:X
+11:X
+11:C
+0:{"buildId":"HR72dAMUw99xVE3pAZLTE","data":[{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"How to Convert Scanned Receipts, Notes, and Photos into Organized PDFs\",\"description\":\"Master paperless document management. Learn how to digitize physical receipts, textbook notes, tax invoices, and identity cards into clean, searchable, print-ready PDF files using smart camera techniques and client-side web tools.\",\"author\":{\"@type\":\"Person\",\"name\":\"iLoveFiles Team\"},\"datePublished\":\"2026-08-28\"}"}}],["$","div",null,{"className":"flex items-center justify-between","children":[["$","$L2",null,{"href":"/blog","className":"inline-flex items-center gap-2 text-[15px] font-medium text-gray-600 dark:text-gray-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors","children":[["$","$L3",null,{"iconNode":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]],"className":"lucide-arrow-left w-4 h-4"}]," Back to Blog"]}],["$","span",null,{"className":"inline-flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20","children":[["$","$L3",null,{"iconNode":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z","key":"oel41y"}],["path",{"d":"m9 12 2 2 4-4","key":"dzmm74"}]],"className":"lucide-shield-check w-3.5 h-3.5"}]," Verified Guide"]}]]}],["$","header",null,{"className":"p-6 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 shadow-sm space-y-6","children":[["$","div",null,{"className":"flex flex-wrap items-center gap-3","children":[["$","span",null,{"className":"px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 text-xs font-semibold tracking-wide uppercase flex items-center gap-1.5","children":[["$","$L3",null,{"iconNode":[["path",{"d":"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z","key":"vktsd0"}],["circle",{"cx":"7.5","cy":"7.5","r":".5","fill":"currentColor","key":"kqv944"}]],"className":"lucide-tag w-3 h-3"}],"PDF Tools"]}],["$","span",null,{"className":"text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1","children":[["$","$L3",null,{"iconNode":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z","key":"1fyvmf"}]],"className":"lucide-book-open w-3.5 h-3.5"}]," Article"]}]]}],["$","h1",null,{"className":"text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight","children":"How to Convert Scanned Receipts, Notes, and Photos into Organized PDFs"}],["$","p",null,{"className":"text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal","children":"Master paperless document management. Learn how to digitize physical receipts, textbook notes, tax invoices, and identity cards into clean, searchable, print-ready PDF files using smart camera techniques and client-side web tools."}],["$","div",null,{"className":"flex flex-wrap items-center gap-y-3 gap-x-6 text-[15px] text-gray-600 dark:text-gray-400 pt-4 border-t border-gray-100 dark:border-white/5 font-normal","children":[["$","span",null,{"className":"flex items-center gap-2","children":["$L4","$L5"]}],"$L6","$L7"]}]]}],"$L8","$L9"]}],null,"$La"]}],"isPartial":"$@b","staleTime":"$c","varyParams":null},{"rsc":"$Ld","isPartial":"$@e","staleTime":"$c","varyParams":null},{"rsc":"$Lf","isPartial":"$@10","staleTime":"$c","varyParams":"$11"},{"rsc":"$L12","isPartial":"$@13","staleTime":"$c","varyParams":"$11"}],"isUpgradeableISRFallback":false,"a":"$@14","rootVaryParams":null,"needsRuntimeRequest":"$@15"}
+17:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"OutletBoundary"]
+18:"$Sreact.suspense"
+1a:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"ViewportBoundary"]
+1b:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"MetadataBoundary"]
+1c:I[27201,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"IconMark"]
+1d:I[39756,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+1e:I[37457,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+4:["$","$L3",null,{"iconNode":[["path",{"d":"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2","key":"975kel"}],["circle",{"cx":"12","cy":"7","r":"4","key":"17ys0d"}]],"className":"lucide-user w-4 h-4 text-violet-600 dark:text-violet-400"}]
+5:["$","strong",null,{"className":"font-semibold text-gray-900 dark:text-white","children":"iLoveFiles Team"}]
+6:["$","span",null,{"className":"flex items-center gap-2","children":[["$","$L3",null,{"iconNode":[["path",{"d":"M8 2v3","key":"1ioesn"}],["path",{"d":"M16 2v3","key":"otl347"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2","key":"h1oib"}],["path",{"d":"M3 9h18","key":"1pudct"}]],"className":"lucide-calendar w-4 h-4 text-violet-600 dark:text-violet-400"}],"2026-08-28"]}]
+7:["$","span",null,{"className":"flex items-center gap-2","children":[["$","$L3",null,{"iconNode":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 6v6l4 2","key":"mmk7yg"}]],"className":"lucide-clock w-4 h-4 text-violet-600 dark:text-violet-400"}],"12 min read"]}]
+16:T3900,
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+      In today’s fast-paced digital environment, capturing physical paper documents using smartphone cameras has become second nature. Whether you are snapping photos of tax receipts for business expense reports, digitizing handwritten classroom notes, or archiving legal contracts, mobile photos provide instant capture convenience.
+    </p>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+      However, emailing or storing a dozen separate **JPEG or HEIC photo files** creates massive organizational friction. Individual images come in varying dimensions, lack searchable text, feature uneven background lighting, and frequently fail to print uniformly. Converting raw camera snapshots into structured, standardized **PDF documents** solves these challenges while creating professional digital archives.
+    </p>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Why PDF is Superior to Raw Camera JPEGs for Archival Workflows</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      While JPEG is an excellent format for photographic imagery, it lacks the document structural features required for business, academic, and accounting environments:
+    </p>
+
+    <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 text-[15px] space-y-3 mb-6">
+      <li>
+        <strong class="text-gray-900 dark:text-white">Multi-Page Single File Bundling:</strong>
+        Instead of attaching 25 separate photo files to an email, a PDF allows you to package all pages into one single sequential document with custom page ordering.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Standardized Page Geometry (A4 / US Letter):</strong>
+        Smartphones capture photos at varying aspect ratios (4:3, 16:9). A PDF tool normalizes these images onto standard paper sizes with uniform margins, guaranteeing perfect physical printing.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Cross-Platform Layout Consistency:</strong>
+        A PDF renders identically across Windows PCs, Macs, iPhones, Android devices, and standalone e-readers without aspect ratio warping.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Searchability via OCR:</strong>
+        When photos are converted into a searchable PDF, Optical Character Recognition (OCR) overlays an invisible text layer over the image pixels, allowing you to highlight, search, and copy handwritten or printed text.
+      </li>
+    </ul>
+
+    <div class="my-6 p-5 rounded-2xl bg-violet-50/80 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/50">
+      <p class="text-violet-700 dark:text-violet-300 font-bold mb-1 text-[15px]">🖼️ Convert Camera Photos to PDF Instantly:</p>
+      <p class="text-gray-700 dark:text-gray-300 text-[15px] leading-relaxed">
+        Transform raw JPEG, PNG, or HEIC camera snapshots into print-ready PDF files directly inside your browser memory using our fast <a href="/tools/image-to-pdf" class="text-violet-600 dark:text-violet-400 hover:underline font-bold">Client-Side Image to PDF Converter</a>.
+      </p>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Comparison Matrix: Raw Photos vs. Standardized PDF Bundles</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Compare how different media formats handle document management tasks:
+    </p>
+
+    <div class="overflow-x-auto my-6">
+      <table class="w-full text-left text-[14px] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden">
+        <thead class="bg-gray-100 dark:bg-gray-800/60 text-gray-900 dark:text-white font-bold">
+          <tr>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">Feature Criterion</th>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">Raw Camera JPEGs</th>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">Standardized PDF Document</th>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">Searchable PDF (OCR)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">Multi-Page Handling</td>
+            <td class="p-3 text-red-500 font-medium">1 File per Page (Cluttered)</td>
+            <td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">Unlimited Pages in 1 File</td>
+            <td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">Unlimited Pages in 1 File</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">Print Consistency</td>
+            <td class="p-3 text-amber-600 dark:text-amber-400">Variable (May stretch or clip)</td>
+            <td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">100% Exact A4 / Letter Fit</td>
+            <td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">100% Exact A4 / Letter Fit</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">Text Searchability</td>
+            <td class="p-3 text-red-500 font-medium">None (Pixels only)</td>
+            <td class="p-3 text-red-500 font-medium">None (Visual vector container)</td>
+            <td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">Full Text Search & Highlight</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">Password Security</td>
+            <td class="p-3 text-red-500 font-medium">Not Supported Natively</td>
+            <td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">AES-256 Bit Encryption</td>
+            <td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">AES-256 Bit Encryption</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Mobile Photography Masterclass: 5 Rules for Sharp Scans</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      The quality of your converted PDF file depends heavily on the initial photo capture quality. Follow these five shooting rules before converting images:
+    </p>
+
+    <div class="space-y-4 my-6">
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h3 class="font-bold text-gray-900 dark:text-white text-[16px] mb-1">1. Maximize Surface Background Contrast</h3>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          Place white paper documents on a dark wooden desk or black tablecloth. This extreme contrast enables automatic border detection software to crop unneeded background noise perfectly.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h3 class="font-bold text-gray-900 dark:text-white text-[16px] mb-1">2. Eliminate Mobile Phone Shadows</h3>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          Holding your phone directly above paper under overhead lights creates harsh hand and device shadows. Angle the paper toward side ambient window light, or use 2x optical zoom while holding the phone slightly back to eliminate shadows.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h3 class="font-bold text-gray-900 dark:text-white text-[16px] mb-1">3. Select the Right Resolution (DPI)</h3>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          For standard text receipts and notes, **150 DPI to 300 DPI** provides ideal clarity without inflating file size. Avoid taking 48-Megapixel RAW camera photos, as they create unnecessarily heavy 15 MB image files for a simple 1-page receipt!
+        </p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h3 class="font-bold text-gray-900 dark:text-white text-[16px] mb-1">4. Apply Grayscale or B&W Threshold Filtering</h3>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          Converting color photos of text into **grayscale or high-contrast binary black & white** strips yellow paper tints and background noise, reducing PDF file size by up to **80%** while improving readability.
+        </p>
+      </div>
+    </div>
+
+    <div class="my-6 p-5 rounded-2xl bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800/50">
+      <p class="text-indigo-700 dark:text-indigo-300 font-bold mb-1 text-[15px]">📂 Need to Combine Scanned Batches?</p>
+      <p class="text-gray-700 dark:text-gray-300 text-[15px] leading-relaxed">
+        If you have generated multiple PDF files across different days, seamlessly combine them into a master multi-page archive using our <a href="/tools/pdf-merger" class="text-violet-600 dark:text-violet-400 hover:underline font-bold">Client-Side PDF Merger</a>.
+      </p>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Unlocking the Power of Optical Character Recognition (OCR)</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      When you convert a photo into a standard PDF, the computer still treats the document as an image wrapped inside a PDF container. **OCR technology** changes this by analyzing visual glyph patterns and mapping them to ASCII and Unicode text characters.
+    </p>
+
+    <div class="p-5 rounded-2xl bg-gray-50 dark:bg-gray-800/60 border border-gray-200 dark:border-gray-800 my-6">
+      <h3 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">💡 How Searchable PDF/A Layers Work</h3>
+      <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+        An OCR engine places an invisible, transparent text layer directly over the corresponding image pixel coordinates. When you select text with your mouse or search for keywords using <kbd class="bg-gray-200 dark:bg-gray-700 px-1.5 py-0.5 rounded text-xs font-mono">Ctrl + F</kbd>, the browser highlights the hidden text layer while displaying the crisp underlying photo!
+      </p>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Privacy Alert: Why In-Browser Local Processing is Mandatory</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Scanned paper receipts and legal identity documents contain sensitive financial information—such as credit card digits, home addresses, signature stamps, and Social Security / National ID numbers.
+    </p>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Uploading these sensitive photo assets to cloud-based online converter servers exposes your data to server logging and third-party data collection risks. Using **iLoveFiles**, all image-to-PDF transformations execute locally inside your browser memory using WebAssembly (WASM). Your photos never leave your device RAM, guaranteeing complete GDPR privacy compliance.
+    </p>
+
+    <div class="my-6 p-5 rounded-2xl bg-pink-50/80 dark:bg-pink-950/30 border border-pink-200 dark:border-pink-800/50">
+      <p class="text-pink-700 dark:text-pink-300 font-bold mb-1 text-[15px]">⚡ Compress Large PDF Documents:</p>
+      <p class="text-gray-700 dark:text-gray-300 text-[15px] leading-relaxed">
+        If your scanned photo PDF is too large to send over email attachments, shrink its file size instantly without losing text clarity using our <a href="/tools/pdf-compressor" class="text-violet-600 dark:text-violet-400 hover:underline font-bold">Client-Side PDF Compression Tool</a>.
+      </p>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Frequently Asked Questions (FAQs)</h2>
+
+    <div class="space-y-4 my-6">
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h4 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">Can I convert HEIC photos taken on an iPhone into a PDF?</h4>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          Yes! Modern browser-based converters automatically convert iPhone HEIC formats into standardized canvas bitstream frames before compiling them into standard PDF page objects.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h4 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">How can I reduce the file size of an image-heavy PDF?</h4>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          You can reduce file size by downsizing image dimensions before conversion, lowering the JPEG compression quality factor to 75%, or converting full-color camera photos to grayscale.
+        </p>
+      </div>
+
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h4 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">What is the best page layout setting when converting multiple photos?</h4>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          Selecting **"Fit Image to Page (A4 Portrait)"** with small 10mm margins ensures that images of varying camera aspect ratios align uniformly on printable pages.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Summary & Best Practices</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Digitizing physical paper assets is essential for modern business and academic productivity. By following smart mobile camera capture practices, selecting proper page dimensions, applying local in-browser WebAssembly conversion tools, and protecting files with client-side encryption, you transform paper clutter into a clean, secure digital archive.
+    </p>
+  8:["$","div",null,{"className":"p-6 sm:p-10 rounded-3xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 shadow-sm","children":["$","div",null,{"className":"prose dark:prose-invert max-w-none \n            text-gray-700 dark:text-gray-300 \n            text-[15px] leading-relaxed \n            prose-headings:text-gray-900 dark:prose-headings:text-white \n            prose-headings:font-bold prose-headings:tracking-tight\n            prose-p:text-[15px] prose-p:leading-relaxed prose-p:font-normal\n            prose-li:text-[15px] prose-li:font-normal\n            prose-a:text-violet-600 dark:prose-a:text-violet-400 prose-a:no-underline hover:prose-a:underline\n            prose-strong:text-gray-900 dark:prose-strong:text-white\n            prose-code:text-violet-600 dark:prose-code:text-violet-300 prose-code:bg-violet-50 dark:prose-code:bg-violet-500/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none\n            space-y-5","dangerouslySetInnerHTML":{"__html":"$16"}}]}]
+9:["$","div",null,{"className":"p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-violet-500/10 via-pink-500/10 to-violet-500/10 border border-violet-500/20 flex flex-col sm:flex-row items-center justify-between gap-6","children":[["$","div",null,{"className":"space-y-1 text-center sm:text-left","children":[["$","h3",null,{"className":"text-lg font-bold text-gray-900 dark:text-white","children":["Written by ","iLoveFiles Team"]}],["$","p",null,{"className":"text-[15px] text-gray-600 dark:text-gray-400 font-normal","children":"Covering modern web tools, privacy workflows, and document utility guides."}]]}],["$","$L2",null,{"href":"/","className":"px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm transition-all shadow-md flex-shrink-0","children":"Try ILoveFiles Tools"}]]}]
+a:["$","$L17",null,{"children":["$","$18",null,{"name":"Next.MetadataOutlet","children":"$@19"}]}]
+d:["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#060911","media":"(prefers-color-scheme: dark)"}]]}],["$","div",null,{"hidden":true,"children":["$","$L1b",null,{"children":["$","$18",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"How to Convert Scanned Receipts, Notes, and Photos into Organized PDFs | ILoveFiles Blog - iLoveFiles"}],["$","meta","1",{"name":"description","content":"Master paperless document management. Learn how to digitize physical receipts, textbook notes, tax invoices, and identity cards into clean, searchable, print-ready PDF files using smart camera techniques and client-side web tools."}],["$","link","2",{"rel":"author","href":"https://technosagar.in/"}],["$","meta","3",{"name":"author","content":"Techno Sagar"}],["$","link","4",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","5",{"name":"keywords","content":"I Love Files,ilovefiles,PDF converter online,compress PDF free,merge PDF files,image format converter,HEIC to JPG,compress image online,free online PDF tools,secure browser file processing"}],["$","meta","6",{"name":"creator","content":"Techno Sagar"}],["$","meta","7",{"name":"publisher","content":"I Love Files"}],["$","meta","8",{"name":"robots","content":"index, follow"}],["$","meta","9",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","10",{"name":"google-adsense-account","content":"ca-pub-9634982923123722"}],["$","link","11",{"rel":"canonical","href":"https://ilovefiles.in"}],["$","meta","12",{"name":"google-site-verification","content":"08loZJ_ToNV1V0lO0GZ97JYpbgFmrq5A8MbaShH5Yp4"}],["$","meta","13",{"property":"og:title","content":"How to Convert Scanned Receipts, Notes, and Photos into Organized PDFs"}],["$","meta","14",{"property":"og:description","content":"Master paperless document management. Learn how to digitize physical receipts, textbook notes, tax invoices, and identity cards into clean, searchable, print-ready PDF files using smart camera techniques and client-side web tools."}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"property":"article:published_time","content":"2026-08-28"}],["$","meta","17",{"property":"article:author","content":"iLoveFiles Team"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"How to Convert Scanned Receipts, Notes, and Photos into Organized PDFs"}],["$","meta","20",{"name":"twitter:description","content":"Master paperless document management. Learn how to digitize physical receipts, textbook notes, tax invoices, and identity cards into clean, searchable, print-ready PDF files using smart camera techniques and client-side web tools."}],["$","link","21",{"rel":"shortcut icon","href":"/icon.svg"}],["$","link","22",{"rel":"icon","href":"/icon.svg"}],["$","link","23",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}],["$","$L1c","24",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+f:["$","$1","c",{"children":[null,["$","$L1d",null,{"parallelRouterKey":"children","template":["$","$L1e",null,{}]}]]}]
+12:["$","$1","c",{"children":[null,["$","$L1d",null,{"parallelRouterKey":"children","template":["$","$L1e",null,{}]}]]}]
+15:true
+19:null
+c:300
+c:C
+14:0
+e:"$undefined"
+10:"$undefined"
+13:"$undefined"
+b:"$undefined"

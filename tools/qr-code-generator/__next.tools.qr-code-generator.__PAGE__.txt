@@ -1,0 +1,36 @@
+1:"$Sreact.fragment"
+3:I[54850,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js","/_next/static/chunks/2blhjc892_az_.js","/_next/static/chunks/1be8tqp42vrtn.js","/_next/static/chunks/1de2zuufhlf8a.js"],"default"]
+4:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"OutletBoundary"]
+5:"$Sreact.suspense"
+9:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"ViewportBoundary"]
+a:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"MetadataBoundary"]
+2:T45c,{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are the generated QR codes free and permanent?","acceptedAnswer":{"@type":"Answer","text":"Yes! All QR codes generated on ilovefiles are 100% free, static, and will never expire. You can use them for personal or commercial projects indefinitely."}},{"@type":"Question","name":"Are my input details safe and private?","acceptedAnswer":{"@type":"Answer","text":"Absolutely. All QR code generation is performed locally inside your browser client memory. No Wi-Fi passwords, text, or links are ever sent to external cloud servers."}},{"@type":"Question","name":"Can I customize the colors and size of my QR code?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can easily select custom foreground and background colors as well as adjust the output resolution/size before downloading."}},{"@type":"Question","name":"What format can I download the QR code in?","acceptedAnswer":{"@type":"Answer","text":"You can download your custom QR code as a high-resolution PNG image directly ready for printing or digital sharing."}}]}8:X
+1a:X
+1a:C
+0:{"buildId":"HR72dAMUw99xVE3pAZLTE","data":[{"rsc":["$","$1","c",{"children":[[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"$2"}}],["$","$L3",null,{}]],[["$","script","script-0",{"src":"/_next/static/chunks/1be8tqp42vrtn.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/1de2zuufhlf8a.js","async":true}]],["$","$L4",null,{"children":["$","$5",null,{"name":"Next.MetadataOutlet","children":"$@6"}]}]]}],"isPartial":"$@7","staleTime":"$8","varyParams":null},{"rsc":["$","$1","h",{"children":[null,["$","$L9",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#060911","media":"(prefers-color-scheme: dark)"}]]}],["$","div",null,{"hidden":true,"children":["$","$La",null,{"children":["$","$5",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Free QR Code Generator Online - iLoveFiles"}],["$","meta","1",{"name":"description","content":"Generate free, custom, and permanent QR codes for URLs, Wi-Fi, Text, Email, and Phone numbers. Download high-resolution PNG images with zero limits and 100% privacy."}],["$","meta","2",{"name":"author","content":"ilovefiles"}],["$","link","3",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","4",{"name":"keywords","content":"QR code generator,free QR code maker,custom QR code,wifi QR code generator,download QR code PNG,ilovefiles tools"}],["$","meta","5",{"name":"creator","content":"ilovefiles"}],["$","meta","6",{"name":"publisher","content":"ilovefiles"}],["$","meta","7",{"name":"robots","content":"index, follow"}],["$","meta","8",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","9",{"name":"google-adsense-account","content":"ca-pub-9634982923123722"}],["$","link","10",{"rel":"canonical","href":"https://ilovefiles.in/tools/qr-code-generator"}],["$","meta","11",{"name":"google-site-verification","content":"08loZJ_ToNV1V0lO0GZ97JYpbgFmrq5A8MbaShH5Yp4"}],["$","meta","12",{"property":"og:title","content":"Free QR Code Generator Online - iLoveFiles"}],["$","meta","13",{"property":"og:description","content":"Create custom, permanent QR codes instantly. Support for URLs, Wi-Fi passwords, vCards, and plain text with zero server tracking."}],["$","meta","14",{"property":"og:url","content":"https://ilovefiles.in/tools/qr-code-generator"}],["$","meta","15",{"property":"og:site_name","content":"ilovefiles"}],["$","meta","16",{"property":"og:locale","content":"en_US"}],["$","meta","17",{"property":"og:image","content":"https://ilovefiles.in/og-image.jpg"}],["$","meta","18",{"property":"og:image:width","content":"1200"}],"$Lb","$Lc","$Ld","$Le","$Lf","$L10","$L11","$L12","$L13","$L14","$L15"]}]}]}],"$L16"]}],"isPartial":"$@17","staleTime":"$8","varyParams":null},{"rsc":"$L18","isPartial":"$@19","staleTime":"$8","varyParams":"$1a"},{"rsc":"$L1b","isPartial":"$@1c","staleTime":"$8","varyParams":null}],"isUpgradeableISRFallback":false,"a":"$@1d","rootVaryParams":null,"needsRuntimeRequest":"$@1e"}
+1f:I[27201,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"IconMark"]
+20:I[39756,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+21:I[37457,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+6:null
+b:["$","meta","19",{"property":"og:image:height","content":"630"}]
+c:["$","meta","20",{"property":"og:image:alt","content":"ilovefiles Free QR Code Generator Tool"}]
+d:["$","meta","21",{"property":"og:type","content":"website"}]
+e:["$","meta","22",{"name":"twitter:card","content":"summary_large_image"}]
+f:["$","meta","23",{"name":"twitter:title","content":"Free QR Code Generator | ilovefiles"}]
+10:["$","meta","24",{"name":"twitter:description","content":"Generate custom high-res QR codes for Wi-Fi, links, and text. Fast, browser-based, and permanent."}]
+11:["$","meta","25",{"name":"twitter:image","content":"https://ilovefiles.in/og-image.jpg"}]
+12:["$","link","26",{"rel":"shortcut icon","href":"/icon.svg"}]
+13:["$","link","27",{"rel":"icon","href":"/icon.svg"}]
+14:["$","link","28",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}]
+15:["$","$L1f","29",{}]
+16:["$","meta",null,{"name":"next-size-adjust","content":""}]
+18:["$","$1","c",{"children":[null,["$","$L20",null,{"parallelRouterKey":"children","template":["$","$L21",null,{}]}]]}]
+1b:["$","$1","c",{"children":[[["$","script","script-0",{"src":"/_next/static/chunks/2blhjc892_az_.js","async":true}]],["$","div",null,{"className":"w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6","children":["$","div",null,{"className":"grid grid-cols-1  gap-6 items-start","children":[false,["$","main",null,{"className":"w-full min-w-0 space-y-8","children":[["$","$L20",null,{"parallelRouterKey":"children","template":["$","$L21",null,{}]}],false]}],false]}]}]]}]
+1e:true
+8:300
+8:C
+1d:0
+17:"$undefined"
+19:"$undefined"
+1c:"$undefined"
+7:"$undefined"

@@ -1,0 +1,178 @@
+1:"$Sreact.fragment"
+2:I[22016,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],""]
+3:I[5014,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+b:X
+10:X
+10:C
+0:{"buildId":"HR72dAMUw99xVE3pAZLTE","data":[{"rsc":["$","$1","c",{"children":[["$","article",null,{"className":"max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"How to Merge PDF Files Online Without Adobe Acrobat (Fast & Private Guide)\",\"description\":\"Combine multiple PDF documents, invoices, and certificates into a single unified file without expensive software or cloud security risks.\",\"author\":{\"@type\":\"Person\",\"name\":\"iLoveFiles Team\"},\"datePublished\":\"2026-09-18\"}"}}],["$","div",null,{"className":"flex items-center justify-between","children":[["$","$L2",null,{"href":"/blog","className":"inline-flex items-center gap-2 text-[15px] font-medium text-gray-600 dark:text-gray-400 hover:text-violet-600 dark:hover:text-violet-400 transition-colors","children":[["$","$L3",null,{"iconNode":[["path",{"d":"m12 19-7-7 7-7","key":"1l729n"}],["path",{"d":"M19 12H5","key":"x3x0zl"}]],"className":"lucide-arrow-left w-4 h-4"}]," Back to Blog"]}],["$","span",null,{"className":"inline-flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20","children":[["$","$L3",null,{"iconNode":[["path",{"d":"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z","key":"oel41y"}],["path",{"d":"m9 12 2 2 4-4","key":"dzmm74"}]],"className":"lucide-shield-check w-3.5 h-3.5"}]," Verified Guide"]}]]}],["$","header",null,{"className":"p-6 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 shadow-sm space-y-6","children":[["$","div",null,{"className":"flex flex-wrap items-center gap-3","children":[["$","span",null,{"className":"px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 text-xs font-semibold tracking-wide uppercase flex items-center gap-1.5","children":[["$","$L3",null,{"iconNode":[["path",{"d":"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z","key":"vktsd0"}],["circle",{"cx":"7.5","cy":"7.5","r":".5","fill":"currentColor","key":"kqv944"}]],"className":"lucide-tag w-3 h-3"}],"PDF Merging"]}],["$","span",null,{"className":"text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1","children":[["$","$L3",null,{"iconNode":[["path",{"d":"M12 5v16","key":"1f6ucr"}],["path",{"d":"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z","key":"1fyvmf"}]],"className":"lucide-book-open w-3.5 h-3.5"}]," Article"]}]]}],["$","h1",null,{"className":"text-2xl sm:text-4xl font-extrabold text-gray-900 dark:text-white leading-tight tracking-tight","children":"How to Merge PDF Files Online Without Adobe Acrobat (Fast & Private Guide)"}],["$","p",null,{"className":"text-[15px] text-gray-600 dark:text-gray-400 leading-relaxed font-normal","children":"Combine multiple PDF documents, invoices, and certificates into a single unified file without expensive software or cloud security risks."}],["$","div",null,{"className":"flex flex-wrap items-center gap-y-3 gap-x-6 text-[15px] text-gray-600 dark:text-gray-400 pt-4 border-t border-gray-100 dark:border-white/5 font-normal","children":[["$","span",null,{"className":"flex items-center gap-2","children":[["$","$L3",null,{"iconNode":[["path",{"d":"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2","key":"975kel"}],["circle",{"cx":"12","cy":"7","r":"4","key":"17ys0d"}]],"className":"lucide-user w-4 h-4 text-violet-600 dark:text-violet-400"}],"$L4"]}],"$L5","$L6"]}]]}],"$L7","$L8"]}],null,"$L9"]}],"isPartial":"$@a","staleTime":"$b","varyParams":null},{"rsc":"$Lc","isPartial":"$@d","staleTime":"$b","varyParams":null},{"rsc":"$Le","isPartial":"$@f","staleTime":"$b","varyParams":"$10"},{"rsc":"$L11","isPartial":"$@12","staleTime":"$b","varyParams":"$10"}],"isUpgradeableISRFallback":false,"a":"$@13","rootVaryParams":null,"needsRuntimeRequest":"$@14"}
+16:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"OutletBoundary"]
+17:"$Sreact.suspense"
+19:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"ViewportBoundary"]
+1a:I[97367,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"MetadataBoundary"]
+1b:I[27201,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"IconMark"]
+1c:I[39756,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+1d:I[37457,["/_next/static/chunks/3fntmmi971322.js","/_next/static/chunks/3pvia2v64doi2.js"],"default"]
+4:["$","strong",null,{"className":"font-semibold text-gray-900 dark:text-white","children":"iLoveFiles Team"}]
+5:["$","span",null,{"className":"flex items-center gap-2","children":[["$","$L3",null,{"iconNode":[["path",{"d":"M8 2v3","key":"1ioesn"}],["path",{"d":"M16 2v3","key":"otl347"}],["rect",{"x":"3","y":"3","width":"18","height":"18","rx":"2","key":"h1oib"}],["path",{"d":"M3 9h18","key":"1pudct"}]],"className":"lucide-calendar w-4 h-4 text-violet-600 dark:text-violet-400"}],"2026-09-18"]}]
+6:["$","span",null,{"className":"flex items-center gap-2","children":[["$","$L3",null,{"iconNode":[["circle",{"cx":"12","cy":"12","r":"10","key":"1mglay"}],["path",{"d":"M12 6v6l4 2","key":"mmk7yg"}]],"className":"lucide-clock w-4 h-4 text-violet-600 dark:text-violet-400"}],"11 min read"]}]
+15:T2cc4,
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+      Managing multiple separate PDF files—such as monthly bank statements, freelance billing receipts, academic transcripts, or project reports—can make document handling cumbersome. Sending dozens of separate attachments via email frustrates recipients and increases the likelihood of missing files.
+    </p>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+      While commercial tools like Adobe Acrobat offer file combining features behind expensive monthly subscriptions, modern client-side WebAssembly engines allow you to merge unlimited PDF files online for free directly inside your browser memory.
+    </p>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Under the Hood: How PDF Merging Works Technical Deep Dive</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Merging two or more PDF files is more complex than simple string concatenation. Every PDF contains an internal indirect object numbering scheme, cross-reference tables (XRef), and resource dictionaries. Merging multiple documents requires careful stream reconciliation:
+    </p>
+
+    <ul class="list-disc pl-6 text-gray-700 dark:text-gray-300 text-[15px] space-y-3 mb-6">
+      <li>
+        <strong class="text-gray-900 dark:text-white">Indirect Object Reference Mapping:</strong> PDF objects (fonts, images, content streams) use indirect identifiers like <code class="text-sm bg-gray-100 dark:bg-gray-800 px-1 py-0.5 rounded text-violet-600 dark:text-violet-400">12 0 R</code>. Merging documents requires renumbering these indirect references sequentially so object numbers from Document B do not overwrite those from Document A.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">XRef Table Generation:</strong> The cross-reference table allows readers to locate byte offsets of indirect objects instantly. The merge engine recalculates precise byte offsets and writes a updated consolidated XRef table at the document trailer.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Font Subset Deduplication:</strong> When merging files that use identical base fonts (e.g., Arial or Times New Roman), advanced engines deduplicate embedded font sub-tables to prevent file size bloat.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Catalog Tree Concatenation:</strong> The root page tree arrays (<code class="text-sm bg-gray-100 dark:bg-gray-800 px-1 py-0.5 rounded text-violet-600 dark:text-violet-400">/Pages</code>) from each input document are combined into a single unified root array while preserving proper parent-child relationships.
+      </li>
+    </ul>
+
+    <div class="my-6 p-5 rounded-2xl bg-violet-50/80 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800/50">
+      <p class="text-violet-700 dark:text-violet-300 font-bold mb-1 text-[15px]">💡 Quick Productivity Shortcut:</p>
+      <p class="text-gray-700 dark:text-gray-300 text-[15px] leading-relaxed">
+        Ready to combine your separate PDF files into a single structured document? Try our browser-native <a href="/tools/pdf-merger" class="text-violet-600 dark:text-violet-400 hover:underline font-bold">PDF Merger Tool</a>—100% private with zero file size restrictions.
+      </p>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Feature Comparison: Offline Software vs Cloud Converters vs Browser WASM</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Reviewing options for combining PDF files shows clear differences across security, speed, and overall convenience:
+    </p>
+
+    <div class="overflow-x-auto my-6">
+      <table class="w-full text-left text-[14px] text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-800 rounded-lg overflow-hidden">
+        <thead class="bg-gray-100 dark:bg-gray-800/60 text-gray-900 dark:text-white font-bold">
+          <tr>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">Feature Parameter</th>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">iLoveFiles (Browser WASM)</th>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">Traditional Cloud SaaS</th>
+            <th class="p-3 border-b border-gray-200 dark:border-gray-800">Desktop PDF Editors</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200 dark:divide-gray-800">
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">Server File Uploads</td>
+            <td class="p-3 text-emerald-600 dark:text-emerald-400 font-bold">Zero (100% Client-Side)</td>
+            <td class="p-3 text-red-500">Required (Remote Upload)</td>
+            <td class="p-3 text-emerald-600 dark:text-emerald-400 font-bold">None (Local Desktop)</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">Processing Latency</td>
+            <td class="p-3">Near-Instantaneous</td>
+            <td class="p-3">Dependent on Network Speed</td>
+            <td class="p-3">Instantaneous</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">Pricing Structure</td>
+            <td class="p-3 text-emerald-600 dark:text-emerald-400 font-bold">100% Free Forever</td>
+            <td class="p-3">Freemium / Monthly Subscriptions</td>
+            <td class="p-3">High License / Subscription Fees</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-gray-900 dark:text-white">Cross-Platform Support</td>
+            <td class="p-3">Windows, Mac, Mobile, Linux</td>
+            <td class="p-3">Any Web Browser</td>
+            <td class="p-3">OS Specific Installers</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Step-by-Step Blueprint: Merging PDF Files Privately</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Combining multiple documents into a single organized PDF takes just a few clicks:
+    </p>
+
+    <ol class="list-decimal pl-6 text-gray-700 dark:text-gray-300 text-[15px] space-y-3 mb-6">
+      <li>
+        <strong class="text-gray-900 dark:text-white">Step 1: Select or Drag Your Source PDF Files</strong><br />
+        Open the PDF Merger tool and upload all the PDF files you want to combine. You can add files individually or select multiple files at once.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Step 2: Arrange Document Sequence</strong><br />
+        Use drag-and-drop handles to order your documents correctly. Set your cover page or main document first, followed by supporting attachments, disclosures, or appendices.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Step 3: Preview Page Order and Orientation</strong><br />
+        Verify that all document pages appear in the correct sequence. If individual pages within a file are out of place or upside down, use our <a href="/tools/organize-pdf" class="text-violet-600 dark:text-violet-400 hover:underline font-bold">PDF Organizer</a> to fix them before final export.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Step 4: Execute the Client-Side Merge</strong><br />
+        Click <em>Merge PDF Documents</em>. The browser WebAssembly engine compiles object trees, updates indirect reference indices, and builds the merged file in seconds.
+      </li>
+      <li>
+        <strong class="text-gray-900 dark:text-white">Step 5: Download the Merged Document</strong><br />
+        Save the output file directly to your device memory without leaving server logs or data trails.
+      </li>
+    </ol>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Best Practices for Merging Complex PDF Documents</h2>
+
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mt-6 mb-3">1. Standardize Page Dimensions and Orientations</h3>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Merging files with mixed dimensions (e.g., combining A4 sheets with US Letter or landscape blueprints) can cause inconsistent document layouts. Check page orientations before merging to ensure a uniform appearance.
+    </p>
+
+    <h3 class="text-lg font-bold text-gray-900 dark:text-white mt-6 mb-3">2. Optimize Large Output File Sizes</h3>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Combining multiple high-DPI scanned documents can yield a merged PDF that exceeds email or application upload limits (such as 10 MB or 25 MB). If your output file is too large, use our client-side compression tools to optimize file size without sacrificing clarity.
+    </p>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Frequently Asked Questions (FAQs)</h2>
+
+    <div class="space-y-4 my-6">
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h4 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">Is my financial data safe when merging tax documents online?</h4>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          Yes! On iLoveFiles.in, PDF merging runs entirely in your local browser runtime via WebAssembly. Your sensitive files are never transmitted across network servers, protecting bank statements and tax records from exposure.
+        </p>
+      </div>
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h4 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">Can I merge scanned image files with standard text PDFs?</h4>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          Yes. You can convert scanned photos or images into PDFs first using our <a href="/tools/image-to-pdf" class="text-violet-600 dark:text-violet-400 hover:underline font-bold">JPG to PDF Converter</a>, then merge them alongside standard text documents.
+        </p>
+      </div>
+      <div class="p-4 rounded-xl bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-800">
+        <h4 class="font-bold text-gray-900 dark:text-white text-[16px] mb-2">Why did my merged PDF become so large?</h4>
+        <p class="text-[14px] text-gray-700 dark:text-gray-300 leading-relaxed">
+          If individual source PDFs contain high-resolution uncompressed images or duplicate embedded fonts, the combined file reflects that combined data size.
+        </p>
+      </div>
+    </div>
+
+    <h2 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mt-8 mb-4">Conclusion & Final Thoughts</h2>
+    <p class="text-[15px] text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+      Combining separate documents into a clean, unified PDF makes sharing and archiving easier. By leveraging browser-native WebAssembly merging tools, you can join files quickly and privately without paying for desktop software subscriptions or uploading confidential files to third-party servers.
+    </p>
+  7:["$","div",null,{"className":"p-6 sm:p-10 rounded-3xl bg-white dark:bg-white/[0.03] border border-gray-200/90 dark:border-white/5 shadow-sm","children":["$","div",null,{"className":"prose dark:prose-invert max-w-none \n            text-gray-700 dark:text-gray-300 \n            text-[15px] leading-relaxed \n            prose-headings:text-gray-900 dark:prose-headings:text-white \n            prose-headings:font-bold prose-headings:tracking-tight\n            prose-p:text-[15px] prose-p:leading-relaxed prose-p:font-normal\n            prose-li:text-[15px] prose-li:font-normal\n            prose-a:text-violet-600 dark:prose-a:text-violet-400 prose-a:no-underline hover:prose-a:underline\n            prose-strong:text-gray-900 dark:prose-strong:text-white\n            prose-code:text-violet-600 dark:prose-code:text-violet-300 prose-code:bg-violet-50 dark:prose-code:bg-violet-500/10 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:before:content-none prose-code:after:content-none\n            space-y-5","dangerouslySetInnerHTML":{"__html":"$15"}}]}]
+8:["$","div",null,{"className":"p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-violet-500/10 via-pink-500/10 to-violet-500/10 border border-violet-500/20 flex flex-col sm:flex-row items-center justify-between gap-6","children":[["$","div",null,{"className":"space-y-1 text-center sm:text-left","children":[["$","h3",null,{"className":"text-lg font-bold text-gray-900 dark:text-white","children":["Written by ","iLoveFiles Team"]}],["$","p",null,{"className":"text-[15px] text-gray-600 dark:text-gray-400 font-normal","children":"Covering modern web tools, privacy workflows, and document utility guides."}]]}],["$","$L2",null,{"href":"/","className":"px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-semibold text-sm transition-all shadow-md flex-shrink-0","children":"Try ILoveFiles Tools"}]]}]
+9:["$","$L16",null,{"children":["$","$17",null,{"name":"Next.MetadataOutlet","children":"$@18"}]}]
+c:["$","$1","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffffff","media":"(prefers-color-scheme: light)"}],["$","meta","3",{"name":"theme-color","content":"#060911","media":"(prefers-color-scheme: dark)"}]]}],["$","div",null,{"hidden":true,"children":["$","$L1a",null,{"children":["$","$17",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"How to Merge PDF Files Online Without Adobe Acrobat (Fast & Private Guide) | ILoveFiles Blog - iLoveFiles"}],["$","meta","1",{"name":"description","content":"Combine multiple PDF documents, invoices, and certificates into a single unified file without expensive software or cloud security risks."}],["$","link","2",{"rel":"author","href":"https://technosagar.in/"}],["$","meta","3",{"name":"author","content":"Techno Sagar"}],["$","link","4",{"rel":"manifest","href":"/manifest.webmanifest"}],["$","meta","5",{"name":"keywords","content":"I Love Files,ilovefiles,PDF converter online,compress PDF free,merge PDF files,image format converter,HEIC to JPG,compress image online,free online PDF tools,secure browser file processing"}],["$","meta","6",{"name":"creator","content":"Techno Sagar"}],["$","meta","7",{"name":"publisher","content":"I Love Files"}],["$","meta","8",{"name":"robots","content":"index, follow"}],["$","meta","9",{"name":"googlebot","content":"index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1"}],["$","meta","10",{"name":"google-adsense-account","content":"ca-pub-9634982923123722"}],["$","link","11",{"rel":"canonical","href":"https://ilovefiles.in"}],["$","meta","12",{"name":"google-site-verification","content":"08loZJ_ToNV1V0lO0GZ97JYpbgFmrq5A8MbaShH5Yp4"}],["$","meta","13",{"property":"og:title","content":"How to Merge PDF Files Online Without Adobe Acrobat (Fast & Private Guide)"}],["$","meta","14",{"property":"og:description","content":"Combine multiple PDF documents, invoices, and certificates into a single unified file without expensive software or cloud security risks."}],["$","meta","15",{"property":"og:type","content":"article"}],["$","meta","16",{"property":"article:published_time","content":"2026-09-18"}],["$","meta","17",{"property":"article:author","content":"iLoveFiles Team"}],["$","meta","18",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","19",{"name":"twitter:title","content":"How to Merge PDF Files Online Without Adobe Acrobat (Fast & Private Guide)"}],["$","meta","20",{"name":"twitter:description","content":"Combine multiple PDF documents, invoices, and certificates into a single unified file without expensive software or cloud security risks."}],["$","link","21",{"rel":"shortcut icon","href":"/icon.svg"}],["$","link","22",{"rel":"icon","href":"/icon.svg"}],["$","link","23",{"rel":"apple-touch-icon","href":"/apple-touch-icon.png"}],["$","$L1b","24",{}]]}]}]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}]
+e:["$","$1","c",{"children":[null,["$","$L1c",null,{"parallelRouterKey":"children","template":["$","$L1d",null,{}]}]]}]
+11:["$","$1","c",{"children":[null,["$","$L1c",null,{"parallelRouterKey":"children","template":["$","$L1d",null,{}]}]]}]
+14:true
+18:null
+b:300
+b:C
+13:0
+d:"$undefined"
+f:"$undefined"
+12:"$undefined"
+a:"$undefined"
