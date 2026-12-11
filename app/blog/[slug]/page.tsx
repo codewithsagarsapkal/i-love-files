@@ -33,7 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-// 2. Pre-render All Slugs at Build Time (SSG)
+// 2. Pre-render All Slugs at Build Time (SSG). Unknown slugs 404 (required for static export).
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }

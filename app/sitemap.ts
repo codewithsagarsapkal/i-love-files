@@ -68,3 +68,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogUrls,
   ];
 }
+// Generated once at build time (required for the static export).
+export const dynamic = 'force-static';

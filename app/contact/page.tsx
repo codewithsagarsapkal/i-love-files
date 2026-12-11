@@ -14,6 +14,7 @@ export default function ContactPage() {
     email: '',
     subject: '',
     message: '',
+    website: '', // honeypot: hidden from people, bots fill it
   });
 
   const [status, setStatus] = useState<{
@@ -33,7 +34,7 @@ export default function ContactPage() {
     setStatus({ type: 'loading', message: '' });
 
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch('/api/contact.php', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -41,14 +42,14 @@ export default function ContactPage() {
         body: JSON.stringify(formData),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (res.ok) {
         setStatus({
           type: 'success',
           message: 'Your message has been sent successfully! Our team will review it and reply soon.',
         });
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', subject: '', message: '', website: '' });
       } else {
         setStatus({
           type: 'error',
@@ -195,6 +196,11 @@ export default function ContactPage() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Honeypot field for spam bots; hidden from people and screen readers */}
+            <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+              <label htmlFor="website">Leave this field empty</label>
+              <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               
               {/* NAME INPUT */}

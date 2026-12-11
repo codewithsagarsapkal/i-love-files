@@ -1,0 +1,67 @@
+# ilovefiles.in - static Next.js export on Hostinger (Apache / LiteSpeed)
+
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+# /blog is both blog.html and a blog/ folder; don't redirect it to /blog/
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+AddType application/wasm .wasm
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 1. www -> non-www. HTTPS is forced by hPanel (Security > SSL > Force HTTPS),
+#    not here, so it keeps working if the Hostinger CDN is switched on.
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+
+# 2. Blog posts removed in the content cleanup -> closest remaining post
+RewriteRule ^blog/(webp-vs-png-vs-jpeg-vs-avif-image-format-guide|ultimate-guide-to-image-formats-webp-png-jpg-avif|ultimate-guide-web-image-optimization-webp-avif-compression)/?$ /blog/the-ultimate-guide-to-web-image-formats-webp-jpg-png [R=301,L]
+RewriteRule ^blog/(how-to-compress-pdf-on-mobile-free|ultimate-guide-pdf-engineering-compression-encryption-wasm-pdfjs)/?$ /blog/how-to-compress-pdf-without-losing-quality [R=301,L]
+RewriteRule ^blog/(mastering-pdf-workflows-merge-compress-convert-protect-guide|how-to-organize-pdf-pages-online-free)/?$ /blog/how-to-organize-split-and-merge-pdfs-for-business [R=301,L]
+RewriteRule ^blog/how-to-split-pdf-files-extract-pages/?$ /blog/how-to-remove-pages-from-pdf-and-split-pdf-files [R=301,L]
+RewriteRule ^blog/ultimate-developer-utility-guide-json-base64/?$ /blog [R=301,L]
+RewriteRule ^blog/pdf-security-guide-client-side-vs-cloud-tools/?$ /blog/why-client-side-file-processing-is-more-secure [R=301,L]
+
+# 3. Remove trailing slash: /about/ -> /about (canonical URLs have no slash)
+RewriteCond %{REQUEST_URI} !^/$
+RewriteCond %{REQUEST_URI} !^/(_next|api)/
+RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+# 4. Old ".html" URLs -> clean URLs (/about.html -> /about, /index.html -> /)
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/([^\s?]+)\.html[\s?]
+RewriteCond %1 !^404$
+RewriteRule ^ /%1 [R=301,L]
+
+# 5. Next.js prefetch files: the browser asks for "__next.tools.pdf-merger.__PAGE__.txt"
+#    but the export writes "__next.tools/pdf-merger/__PAGE__.txt" (routes are at most 2 levels deep)
+RewriteRule ^(.*)__next\.([^./]+)\.__PAGE__\.txt$ $1__next.$2/__PAGE__.txt [L]
+RewriteRule ^(.*)__next\.([^./]+)\.([^./]+)\.__PAGE__\.txt$ $1__next.$2/$3/__PAGE__.txt [L]
+
+# 6. Serve clean URLs from the exported .html files: /about -> about.html
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # JS/CSS/fonts only come from /_next/static and have hashed names -> cache for a year
+  <FilesMatch "\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # HTML always revalidates so new deploys show up immediately
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript application/json application/xml image/svg+xml application/wasm
+</IfModule>
