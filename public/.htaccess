@@ -12,6 +12,9 @@ AddType application/manifest+json .webmanifest
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# 0. Hide Git metadata (Hostinger's Git deployment keeps a .git folder in public_html)
+RewriteRule (^|/)\.git(/|$) - [F,L]
+
 # 1. www -> non-www. HTTPS is forced by hPanel (Security > SSL > Force HTTPS),
 #    not here, so it keeps working if the Hostinger CDN is switched on.
 RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]

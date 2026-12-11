@@ -1,0 +1,63 @@
+# Builds the static site on every push to main and publishes the result (out/)
+# to the `deploy` branch. Hostinger's Git deployment pulls that branch into
+# public_html, so a push to main goes live without uploading anything by hand.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Check the build has the files the server needs
+        run: |
+          for f in index.html 404.html .htaccess api/contact.php sitemap.xml robots.txt ads.txt; do
+            test -f "out/$f" || { echo "::error::missing out/$f"; exit 1; }
+          done
+
+      - name: Publish out/ to the deploy branch
+        env:
+          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          # Keep the branch history linear so Hostinger can always fast-forward (git pull).
+          if git clone --quiet --depth 1 --branch deploy "$REPO_URL" deploy-dir; then
+            echo "Updating existing deploy branch"
+          else
+            mkdir deploy-dir
+            git -C deploy-dir init --quiet -b deploy
+            git -C deploy-dir remote add origin "$REPO_URL"
+          fi
+          rsync -a --delete --exclude .git out/ deploy-dir/
+          cd deploy-dir
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed in the built site"
+            exit 0
+          fi
+          git commit --quiet -m "Deploy ${GITHUB_SHA::7}"
+          git push --quiet origin deploy
